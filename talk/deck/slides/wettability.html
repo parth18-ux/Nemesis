@@ -1,0 +1,11 @@
+<section id="wettability" class="alt">
+<p class="eyebrow">Result 5 · is contact angle the missing input?</p>
+<h2>Three independent tests say no</h2>
+<div class="row">
+<div class="card rise"><h3>Energy balance mean</h3><p>REF-H at its 117.8° static angle: RMSE <b>0.059 → 0.144</b>. At 165° it returns to 0.059.</p></div>
+<div class="card rise d1"><h3>707 external impacts</h3><p>cos θ<sub>adv</sub> as a GP input is significantly <b>worse</b>: 0.349 vs 0.221 (water only 0.434 vs 0.152).</p></div>
+<div class="card rise d2"><h3>Basilisk CFD</h3><p>At 117.8° CFD overpredicts REF-H by about <b>0.15</b> for 0 to 60 wt%. At 160° it matches.</p></div>
+</div>
+<p style="margin-top:32px">During impact REF-H spreads like a strongly non wetting surface: look at dynamic angle and contact line friction, not static angle.</p>
+<aside>The natural hypothesis was that REF-H fails because it is hydrophobic, not superhydrophobic, and the model has no wettability input. I tested that three ways. An energy balance mean with its literature static angle makes REF-H much worse. On the external dataset, adding the advancing angle as an input makes held out predictions significantly worse. And CFD with 117.8 degrees overpredicts spreading. All three say the same: the static angle is not what is missing. Caveat: 117.8 is from a related smooth sample in the literature, not confirmed to be REF-H.</aside>
+</section>

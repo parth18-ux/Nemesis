@@ -1,0 +1,14 @@
+<section id="cfd" class="foot">
+<p class="eyebrow">Result 6 · CFD as a low fidelity source</p>
+<h2>CFD alone gets within 0.11; added to the GP it does not help</h2>
+<div class="row" style="align-items:center">
+<div class="fig" style="flex:none"><img src="/_blob/e6b523ab7fcc08f2fdf486d577f81e48" alt="Two panels of beta max against Weber number. Lines are Basilisk CFD per fluid, dots are measured condition means. Left, textured surfaces with CFD at 160 degrees; right, REF-H with CFD at 117.8 degrees, where CFD lies above water and low glycerol data." style="width:1060px;height:480px"></div>
+<div class="col" style="justify-content:center">
+<p>Axisymmetric VOF, static angle, 90 runs, about 7 min on 4 cores.</p>
+<p>Water We 48: CFD 2.33, measured 2.38. Grid levels agree within about 1%.</p>
+<p>CFD prior + GP: 0.0435 (ns). CFD as input: 0.0405, slightly worse.</p>
+</div>
+</div>
+<p class="source">Lines: simulated. Dots: measured condition means. 3 of 90 runs dropped as splash tracker artifacts.</p>
+<aside>I ran Basilisk, axisymmetric two phase VOF with a static contact angle, over five fluids, six Weber numbers and three angles. It validates reasonably: 2.33 against 2.38 for water, and grid levels agree within one percent. With no training data, CFD predicts the textured surfaces to 0.108. But as a prior or an input to the GP it does not help: with fifteen hundred dense measurements, a texture blind prior adds bias faster than information. The right panel is the REF-H evidence from the previous slide.</aside>
+</section>

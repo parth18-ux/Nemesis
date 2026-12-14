@@ -1,0 +1,13 @@
+<section id="forest">
+<p class="eyebrow">Result 2 · five extensions under the same rule</p>
+<h2>Nothing improved accuracy significantly</h2>
+<div class="row" style="align-items:center">
+<div class="fig" style="flex:none"><img src="/_blob/6c62f1f400932d755b99640818d98be1" alt="Forest plot of the change in LOSO RMSE against the v2.1 GP with 95% intervals for ten models. Only XGBoost and CFD as an input have intervals above zero." style="width:900px;height:620px"></div>
+<div class="col" style="justify-content:center">
+<p>Laan mean, per fluid noise, measured SEM, energy balance, CFD prior: every interval includes zero.</p>
+<p>Orange marks intervals that exclude zero: XGBoost and CFD as an input, both <b>worse</b>.</p>
+<p class="small">With 12 surfaces, a gain of about 0.002 cannot be confirmed.</p>
+</div>
+</div>
+<aside>This is the honest part. I tested five families of extensions: a physics mean, heteroscedastic noise, measured SEM morphology, an energy balance with contact angle, and CFD. Each point is the change in held out RMSE with its interval. The best point estimates are about 0.002 better, but every interval includes zero. Only two differ significantly and both are worse. So the simple GP stays.</aside>
+</section>

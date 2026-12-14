@@ -1,0 +1,21 @@
+<section id="morphology">
+<p class="eyebrow">Result 4 · measured SEM morphology</p>
+<h2>Measuring the texture lets the GP see that REF-H is unfamiliar</h2>
+<div class="row" style="align-items:stretch">
+<div class="col">
+<div class="card rise"><h3>From the original 26 SEM TIFFs</h3><p>Pitch from autocorrelation; laser affected area from a fixed gradient threshold. No impact data used.</p></div>
+<div class="card rise d1"><h3>Bands are 42 to 144 µm wide</h3><p>Not the 30 and 45 µm assumed. S800 plateau fraction: 0.67 measured vs 0.93 proxy.</p></div>
+</div>
+<div class="col">
+<table class="t rise d2">
+<tr><th>Detecting REF-H (AUROC)</th><th>Score</th></tr>
+<tr><td>Mahalanobis, proxy inputs</td><td>0.48</td></tr>
+<tr><td>GP SD, proxy inputs</td><td>0.55</td></tr>
+<tr><td>GP SD, measured (thumbnails)</td><td>0.93</td></tr>
+<tr><td><b>GP SD, measured (TIFF)</b></td><td><b>0.95</b></td></tr>
+</table>
+<p class="small">LOSO accuracy unchanged (0.0398). Limit: no score finds which single impacts miss (AUROC about 0.5).</p>
+</div>
+</div>
+<aside>The v2.1 descriptors assumed a fixed laser track width. I measured the plateau fraction directly from the 26 original SEM images. The laser affected bands are 42 to 144 microns wide, much wider than assumed. Accuracy does not change, but now the smooth plate sits clearly outside the textured range, and the GP’s own standard deviation detects it with AUROC 0.95 instead of chance. Limit: it flags the surface, not individual bad predictions.</aside>
+</section>

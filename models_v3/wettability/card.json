@@ -1,0 +1,166 @@
+{
+ "version": "3.0.0",
+ "created": "2026-12-07T03:41:22Z",
+ "code_commit": "588e2d91dfcfa270927de78d4d360e160168d1a9",
+ "support": {
+  "D": [
+   0.00152239,
+   0.003166776
+  ],
+  "V": [
+   0.261,
+   4.068823365
+  ],
+  "Re": [
+   182.68583817812137,
+   11459.40736293384
+  ],
+  "We": [
+   2.2669451137125005,
+   646.8392385260807
+  ],
+  "rho": [
+   785.0,
+   1153.4
+  ],
+  "sigma": [
+   0.0212,
+   0.072
+  ],
+  "mu": [
+   0.0009180000000000001,
+   0.016829999999999998
+  ],
+  "theta": [
+   9.0,
+   171.03
+  ]
+ },
+ "name": "DI3 Wettability",
+ "role": "cross substrate predictor",
+ "target": "ln beta_max minus ln beta_PF(We, Re, theta_adv)",
+ "training_data": "Panjan et al. 2026, 707 impacts, 13 substrates, water advancing angle per surface",
+ "q": 2.394674800022656,
+ "q_rule": "pooled 90% order statistic of LOSO |z|",
+ "evidence": {
+  "loso_rmse": 0.1885308331119624,
+  "loso_cov90_nominal": 0.8359264497878359,
+  "vs_no_angle_gp": {
+   "delta": -0.03235928640269675,
+   "ci95": [
+    -0.052511248561828594,
+    0.04552270811538585
+   ],
+   "p_a_better": 0.916,
+   "surface_wins": "9/13"
+  },
+  "per_surface": {
+   "P:Alu": {
+    "n": 5,
+    "rmse": 0.12317982942730626,
+    "bias": -0.10098999369416677,
+    "cov90": 0.8
+   },
+   "P:Alu-Au": {
+    "n": 5,
+    "rmse": 0.059184441625539784,
+    "bias": -0.006688805305200374,
+    "cov90": 1.0
+   },
+   "P:Alu-FHib": {
+    "n": 5,
+    "rmse": 0.1450686245281266,
+    "bias": -0.12779072385533344,
+    "cov90": 0.8
+   },
+   "P:Alu-Hib": {
+    "n": 5,
+    "rmse": 0.05152554077724233,
+    "bias": -0.042481389516100566,
+    "cov90": 1.0
+   },
+   "P:Glass": {
+    "n": 5,
+    "rmse": 0.6209768085047407,
+    "bias": 0.6041925514729348,
+    "cov90": 0.0
+   },
+   "P:HPO": {
+    "n": 239,
+    "rmse": 0.10192175375315866,
+    "bias": 0.013887633178765273,
+    "cov90": 0.9790794979079498
+   },
+   "P:PEEK": {
+    "n": 5,
+    "rmse": 0.15782359090697476,
+    "bias": -0.11379963224580973,
+    "cov90": 0.6
+   },
+   "P:PEEK-Au": {
+    "n": 5,
+    "rmse": 0.16475111416291516,
+    "bias": -0.14770127566546426,
+    "cov90": 0.6
+   },
+   "P:PETG": {
+    "n": 4,
+    "rmse": 0.10111172197016693,
+    "bias": 0.06637072470538158,
+    "cov90": 1.0
+   },
+   "P:SHPO": {
+    "n": 178,
+    "rmse": 0.22630321471018394,
+    "bias": -0.13881627741440564,
+    "cov90": 0.6123595505617978
+   },
+   "P:SS": {
+    "n": 241,
+    "rmse": 0.21216894032640662,
+    "bias": 0.04771413623922721,
+    "cov90": 0.8796680497925311
+   },
+   "P:Ti": {
+    "n": 5,
+    "rmse": 0.10760557089438075,
+    "bias": -0.025543627611603358,
+    "cov90": 0.8
+   },
+   "P:Ti-Au": {
+    "n": 5,
+    "rmse": 0.19135204215948862,
+    "bias": 0.15836681901191932,
+    "cov90": 0.8
+   }
+  }
+ },
+ "limitations": [
+  "Not significantly better than the same GP without contact angle (wins 9 of 13 surfaces).",
+  "theta for non water liquids is the surface water angle (dataset limitation).",
+  "Pasandideh-Fard mean fails on hydrophilic glass and steel in water only tests."
+ ],
+ "state": {
+  "config": {
+   "features": [
+    "logRe",
+    "logWe",
+    "logD"
+   ],
+   "surface_re": false,
+   "hetero": false,
+   "mean": null,
+   "het_scale": false
+  },
+  "scalars": {
+   "ym": 0.05010777844933803,
+   "ys": 0.14045060672389156,
+   "A": null,
+   "n": 707,
+   "p": 3,
+   "nll": 275.0984062978834
+  },
+  "replicate_var_by_fluid": {},
+  "state_sha256": "ec3df3c08968eb050d26c6c8e1aeb7c4d68e5d2a3c597cbccf0eb3f4e5df2572"
+ }
+}

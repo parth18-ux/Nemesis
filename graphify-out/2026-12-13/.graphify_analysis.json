@@ -1,0 +1,323 @@
+{
+ "communities": {
+  "0": [
+   "argparse",
+   "calibrate",
+   "calibrate_inner",
+   "calibrate_qset",
+   "calibrate_rationale_1",
+   "calibrate_run",
+   "concurrent_futures",
+   "engine",
+   "engine_compare",
+   "engine_data",
+   "engine_fit",
+   "engine_glycerol",
+   "engine_make",
+   "engine_metrics",
+   "engine_order_quantile",
+   "engine_rationale_1",
+   "engine_run",
+   "hashlib",
+   "importlib",
+   "os",
+   "pandas",
+   "platform_export",
+   "platform_export_rationale_1",
+   "platform_export_run",
+   "platform_init",
+   "run",
+   "subprocess",
+   "sys",
+   "threadpoolctl",
+   "time"
+  ],
+  "1": [
+   "engine_bootstrap_delta",
+   "engine_rationale_56",
+   "external",
+   "external_loso",
+   "external_panjan",
+   "external_rationale_1",
+   "external_rationale_103",
+   "external_rationale_75",
+   "external_rmse",
+   "external_run",
+   "external_run_physics_wettability",
+   "external_run_refined",
+   "external_summarize",
+   "numpy",
+   "wetting",
+   "wetting_add_theta",
+   "wetting_angles",
+   "wetting_energymeangp",
+   "wetting_energymeangp_fit",
+   "wetting_energymeangp_info",
+   "wetting_energymeangp_init",
+   "wetting_energymeangp_predict",
+   "wetting_pasandideh",
+   "wetting_rationale_1",
+   "wetting_rationale_39"
+  ],
+  "2": [
+   "http_server",
+   "platform_engine",
+   "platform_engine_engine",
+   "platform_engine_engine_compare",
+   "platform_engine_engine_design",
+   "platform_engine_engine_frame",
+   "platform_engine_engine_init",
+   "platform_engine_engine_k",
+   "platform_engine_engine_phi_for",
+   "platform_engine_engine_predict",
+   "platform_engine_engine_raw",
+   "platform_engine_engine_recommend",
+   "platform_engine_engine_recommend_matrix",
+   "platform_engine_engine_recommend_pcov",
+   "platform_engine_engine_recommend_z",
+   "platform_engine_engine_record",
+   "platform_engine_fluid_family",
+   "platform_engine_rationale_1",
+   "platform_engine_rationale_127",
+   "platform_engine_rationale_141",
+   "platform_serve",
+   "platform_serve_rationale_1",
+   "uuid"
+  ],
+  "3": [
+   "active",
+   "active_cond_table",
+   "active_fit",
+   "active_ivr",
+   "active_kmat",
+   "active_post_cov",
+   "active_rationale_1",
+   "active_rationale_34",
+   "active_replay",
+   "active_run",
+   "gp",
+   "gp_rationale_1",
+   "gp_rationale_19",
+   "gp_replicate_var",
+   "scipy_linalg",
+   "scipy_optimize"
+  ],
+  "4": [
+   "candidates",
+   "candidates_image_descriptors",
+   "candidates_rationale_1",
+   "candidates_rationale_43",
+   "candidates_xgb",
+   "candidates_xgb_fit",
+   "candidates_xgb_info",
+   "candidates_xgb_predict",
+   "droplet_models",
+   "json",
+   "ood",
+   "ood_maha",
+   "ood_rationale_1",
+   "ood_run",
+   "ood_run_sub",
+   "sklearn_metrics"
+  ],
+  "5": [
+   "candidates_imagedescgp",
+   "candidates_imagedescgp_fit",
+   "candidates_imagedescgp_info",
+   "candidates_imagedescgp_init",
+   "candidates_imagedescgp_predict",
+   "candidates_imagedescgp_sub",
+   "candidates_rationale_20",
+   "gp_gp",
+   "gp_gp_fit",
+   "gp_gp_info",
+   "gp_gp_init",
+   "gp_gp_nlml",
+   "gp_gp_predict",
+   "gp_gp_r2",
+   "gp_gp_unpack",
+   "gp_laan"
+  ],
+  "6": [
+   "pil",
+   "scipy",
+   "sem_measure",
+   "sem_measure_img",
+   "sem_measure_is_tif",
+   "sem_measure_otsu",
+   "sem_measure_period",
+   "sem_measure_rationale_1",
+   "sem_measure_rationale_53",
+   "sem_measure_run",
+   "sem_measure_texmask"
+  ],
+  "7": [
+   "audit_weights",
+   "audit_weights_main",
+   "audit_weights_rationale_1",
+   "droplet_data",
+   "droplet_predict",
+   "init",
+   "init_rationale_1",
+   "pathlib"
+  ],
+  "8": [
+   "candidates_rationale_6",
+   "candidates_v21",
+   "candidates_v21_fit",
+   "candidates_v21_info",
+   "candidates_v21_init",
+   "candidates_v21_predict"
+  ],
+  "9": [
+   "platform_serve_make_handler",
+   "platform_serve_make_handler_do_get",
+   "platform_serve_make_handler_do_post",
+   "platform_serve_make_handler_log_message",
+   "platform_serve_make_handler_send"
+  ]
+ },
+ "cohesion": {
+  "0": 0.17011494252873563,
+  "1": 0.19666666666666666,
+  "2": 0.13043478260869565,
+  "3": 0.18333333333333332,
+  "4": 0.175,
+  "5": 0.24166666666666667,
+  "6": 0.2727272727272727,
+  "7": 0.25,
+  "8": 0.3333333333333333,
+  "9": 0.6
+ },
+ "gods": [
+  {
+   "id": "gp_gp",
+   "label": "GP",
+   "degree": 21
+  },
+  {
+   "id": "engine_data",
+   "label": "data()",
+   "degree": 16
+  },
+  {
+   "id": "external_run_refined",
+   "label": "run_refined()",
+   "degree": 13
+  },
+  {
+   "id": "platform_engine_engine",
+   "label": "Engine",
+   "degree": 12
+  },
+  {
+   "id": "engine_run",
+   "label": "run()",
+   "degree": 11
+  },
+  {
+   "id": "external_run",
+   "label": "run()",
+   "degree": 11
+  },
+  {
+   "id": "external_run_physics_wettability",
+   "label": "run_physics_wettability()",
+   "degree": 11
+  },
+  {
+   "id": "candidates_image_descriptors",
+   "label": "image_descriptors()",
+   "degree": 10
+  },
+  {
+   "id": "candidates_imagedescgp",
+   "label": "ImageDescGP",
+   "degree": 10
+  },
+  {
+   "id": "platform_export_run",
+   "label": "run()",
+   "degree": 10
+  }
+ ],
+ "surprises": [
+  {
+   "source": "run()",
+   "target": "image_descriptors()",
+   "source_files": [
+    "platform/export.py",
+    "candidates.py"
+   ],
+   "confidence": "EXTRACTED",
+   "relation": "calls",
+   "why": "connects across different repos/directories; bridges separate communities"
+  },
+  {
+   "source": "run()",
+   "target": "ImageDescGP",
+   "source_files": [
+    "platform/export.py",
+    "candidates.py"
+   ],
+   "confidence": "EXTRACTED",
+   "relation": "calls",
+   "why": "connects across different repos/directories; bridges separate communities"
+  },
+  {
+   "source": "run()",
+   "target": "data()",
+   "source_files": [
+    "platform/export.py",
+    "engine.py"
+   ],
+   "confidence": "EXTRACTED",
+   "relation": "calls",
+   "why": "connects across different repos/directories"
+  },
+  {
+   "source": "run()",
+   "target": "order_quantile()",
+   "source_files": [
+    "platform/export.py",
+    "engine.py"
+   ],
+   "confidence": "EXTRACTED",
+   "relation": "calls",
+   "why": "connects across different repos/directories"
+  },
+  {
+   "source": "EnergyMeanGP",
+   "target": "GP",
+   "source_files": [
+    "wetting.py",
+    "gp.py"
+   ],
+   "confidence": "INFERRED",
+   "relation": "uses",
+   "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+  }
+ ],
+ "questions": [
+  {
+   "type": "bridge_node",
+   "question": "Why does `GP` connect `Community 5` to `Community 1`, `Community 3`, `Community 4`?",
+   "why": "High betweenness centrality (0.120) - this node is a cross-community bridge."
+  },
+  {
+   "type": "verify_inferred",
+   "question": "Are the 2 inferred relationships involving `GP` (e.g. with `ImageDescGP` and `EnergyMeanGP`) actually correct?",
+   "why": "`GP` has 2 INFERRED edges - model-reasoned connections that need verification."
+  },
+  {
+   "type": "low_cohesion",
+   "question": "Should `Community 2` be split into smaller, more focused modules?",
+   "why": "Cohesion score 0.13043478260869565 - nodes in this community are weakly interconnected."
+  },
+  {
+   "type": "bridge_node",
+   "question": "Why does `V21` connect `Community 8` to `Community 4`?",
+   "why": "High betweenness centrality (0.064) - this node is a cross-community bridge."
+  }
+ ]
+}

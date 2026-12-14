@@ -1,0 +1,9 @@
+<section id="question">
+<p class="eyebrow">The question</p>
+<h2 style="width:1500px">Random splits test interpolation. Designers need prediction on a surface that does not exist yet.</h2>
+<div class="row" style="margin-top:24px">
+<div class="card rise"><h3>Usual practice</h3><p>80/20 random split. Every surface and most replicate conditions are in training. Published GP on this dataset: R² 0.993, no uncertainty.</p></div>
+<div class="card rise d1" style="border:3px solid var(--blue-bright)"><h3>This work</h3><p>Hold out one whole surface at a time. Judge the model on surfaces it never saw, and report when its uncertainty can be trusted.</p></div>
+</div>
+<aside>Earlier ML on this dataset used random splits. With five replicates per condition and every surface present in training, that measures interpolation. The designer’s question is different: a surface that has never been made. So every number in this talk is on a held out surface.</aside>
+</section>

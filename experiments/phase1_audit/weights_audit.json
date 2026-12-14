@@ -1,0 +1,166 @@
+{
+  "baseline": {
+    "n": 1498,
+    "L_bytes": 8982008,
+    "L_bytes_expected": 8982008,
+    "sha256_ok": true,
+    "X_matches_training_inputs": 0.0,
+    "max_abs_LLt_minus_K": 1.000213245561099e-10,
+    "max_abs_alpha_recompute": 2.6485480475457734e-12,
+    "kernel": {
+      "type": "matern",
+      "nu": 1.5,
+      "length_scale": [
+        9.387836278020101,
+        8.521013294551757,
+        12.723686961160642,
+        25.170771642212863,
+        23.797553429849373
+      ],
+      "amplitude": 11.644080828135017,
+      "noise": 0.002374787945565327
+    },
+    "A": null,
+    "q": 1.6445826902187324,
+    "refh_rmse_recomputed": 0.059095767288284536,
+    "refh_coverage_recomputed": 0.616,
+    "refh_stored": {
+      "rmse": 0.05909576728821398,
+      "coverage": 0.616,
+      "mean_width": 0.08228486041965845
+    },
+    "export_warnings": []
+  },
+  "matern52": {
+    "n": 1498,
+    "L_bytes": 8982008,
+    "L_bytes_expected": 8982008,
+    "sha256_ok": true,
+    "X_matches_training_inputs": 0.0,
+    "max_abs_LLt_minus_K": 1.0000489325534545e-10,
+    "max_abs_alpha_recompute": 1.4175327578413999e-12,
+    "kernel": {
+      "type": "matern",
+      "nu": 2.5,
+      "length_scale": [
+        3.124670291029028,
+        2.7419144507454694,
+        3.8070659814960064,
+        7.741167433804957,
+        7.018828290560036
+      ],
+      "amplitude": 2.1232073062454524,
+      "noise": 0.002554497834583678
+    },
+    "A": null,
+    "q": 1.6714306555357947,
+    "refh_rmse_recomputed": 0.058950845710011586,
+    "refh_coverage_recomputed": 0.632,
+    "refh_stored": {
+      "rmse": 0.058950845709980965,
+      "coverage": 0.632,
+      "mean_width": 0.08378752482734401
+    },
+    "export_warnings": []
+  },
+  "structured": {
+    "n": 1498,
+    "L_bytes": 8982008,
+    "L_bytes_expected": 8982008,
+    "sha256_ok": true,
+    "X_matches_training_inputs": 0.0,
+    "max_abs_LLt_minus_K": 1.0000111849706173e-10,
+    "max_abs_alpha_recompute": 2.34123831432953e-12,
+    "kernel": {
+      "type": "structured",
+      "length_scale": [
+        2.8561545385083376,
+        2.333293854103477,
+        4.557494180493544,
+        2.531524279310235,
+        1.9982279934978837
+      ],
+      "amplitudes": [
+        0.9665882116501903,
+        9.999999999999997e-06,
+        0.035429411867733115
+      ],
+      "noise": 0.002377119010156601
+    },
+    "A": null,
+    "q": 1.606592605554222,
+    "refh_rmse_recomputed": 0.06206264922721194,
+    "refh_coverage_recomputed": 0.576,
+    "refh_stored": {
+      "rmse": 0.06206264922721033,
+      "coverage": 0.576,
+      "mean_width": 0.08543597564551825
+    },
+    "export_warnings": [
+      "The optimal value found for dimension 1 of parameter k1__amplitudes is close to the specified lower bound 1e-05. Decreasing the bound and calling fit again may find a better value."
+    ]
+  },
+  "physics_residual": {
+    "n": 1498,
+    "L_bytes": 8982008,
+    "L_bytes_expected": 8982008,
+    "sha256_ok": true,
+    "X_matches_training_inputs": 0.0,
+    "max_abs_LLt_minus_K": 1.000044491661356e-10,
+    "max_abs_alpha_recompute": 7.72715225139109e-13,
+    "kernel": {
+      "type": "matern",
+      "nu": 1.5,
+      "length_scale": [
+        4.833602661591166,
+        4.080919871794491,
+        6.206949589696618,
+        12.364308570881445,
+        11.83521196467133
+      ],
+      "amplitude": 3.402049960050852,
+      "noise": 0.0053619321294666065
+    },
+    "A": 1.1396184356267127,
+    "q": 1.6287066235621759,
+    "refh_rmse_recomputed": 0.059278574212003596,
+    "refh_coverage_recomputed": 0.608,
+    "refh_stored": {
+      "rmse": 0.05927857421197228,
+      "coverage": 0.608,
+      "mean_width": 0.08154519586114166
+    },
+    "export_warnings": []
+  },
+  "sem_gp": {
+    "n": 1498,
+    "L_bytes": 8982008,
+    "L_bytes_expected": 8982008,
+    "sha256_ok": true,
+    "X_matches_training_inputs": 0.0,
+    "max_abs_LLt_minus_K": 1.000195481992705e-10,
+    "max_abs_alpha_recompute": 2.3512303215511565e-12,
+    "kernel": {
+      "type": "matern",
+      "nu": 1.5,
+      "length_scale": [
+        9.092856328912662,
+        8.1634551120898,
+        12.877793847043026,
+        26.584915821956137,
+        23.310369829280788
+      ],
+      "amplitude": 11.738954861207722,
+      "noise": 0.0024667891933806106
+    },
+    "A": null,
+    "q": 1.6448536269514722,
+    "refh_rmse_recomputed": 0.06478868590792049,
+    "refh_coverage_recomputed": 0.592,
+    "refh_stored": {
+      "rmse": 0.06478868590710594,
+      "coverage": 0.592
+    },
+    "export_warnings": []
+  }
+}

@@ -1,0 +1,50 @@
+\documentclass[10pt]{article}
+\input{style}
+\begin{document}
+\thispagestyle{empty}
+\newgeometry{margin=1.5cm}
+\fbox{\begin{minipage}[t][25.3cm][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}\centering
+\vspace{1.6cm}
+\includegraphics[width=2.8cm]{logo-000.png}\par\vspace{0.4cm}
+{\small Thapar Institute of Engineering \& Technology, Patiala}\par\vspace{1.6cm}
+{\sffamily\bfseries\footnotesize\color{navy}R\,E\,S\,E\,A\,R\,C\,H\quad P\,A\,P\,E\,R\quad (\,U\,P\,D\,A\,T\,E\,D\quad E\,D\,I\,T\,I\,O\,N\,)}\par\vspace{0.5cm}
+{\sffamily\bfseries\fontsize{30}{36}\selectfont\color{navy}Droplet Intelligence}\par\vspace{0.4cm}
+{\color{navy}\rule{2.2cm}{2pt}}\par\vspace{0.6cm}
+{\large\bfseries Physics-informed Gaussian-process prediction of\\maximum spreading on laser-textured surfaces never\\seen in training}\par\vspace{0.5cm}
+{\small\itshape Dimensionless inputs, surface-held-out validation, calibrated uncertainty, and\\image and video measurement front ends}\par\vspace{0.5cm}
+{\small\itshape December 2026 update: Droplet Intelligence 3.0, with measured SEM morphology, per-fluid calibration,\\wettability and CFD tests, active learning and the v3 software platform (Section 17)}\par
+\vfill
+{\footnotesize S\,U\,B\,M\,I\,T\,T\,E\,D\quad B\,Y}\par\vspace{0.2cm}
+{\Large\bfseries Parth Sharma}\par\vspace{0.1cm}
+{\small Thapar Institute of Engineering \& Technology, Patiala, India}\par\vspace{1.2cm}
+\rule{0.85\linewidth}{0.4pt}\par\vspace{0.2cm}
+{\footnotesize Prepared for the 2nd International Conference on Advanced Scientific Computing and Machine Learning (ASCML 2027),\\BITS Pilani, 21--23 January 2027, Abstract ID 16.\\
+Original edition: Interfacial Phenomena in Droplets 2026, IISc Bengaluru, 5--7 October 2026}\par\vspace{1cm}
+\end{minipage}}
+\restoregeometry
+\newpage
+\thispagestyle{fancy}\fancyfoot{}
+\section*{About this edition}
+This edition keeps the October 2026 paper unchanged, page for page (Sections 1 to 16, Appendices A and B). The Droplet Intelligence 3.0 work done since then is added as a new \textbf{Section 17} (pages 20 onwards), with its own figures, tables and references [16]--[19]. All new numbers come from saved result files in the DI3 repository (branch \texttt{di3-dev}, folder \texttt{experiments/}). The same LOSO protocol, surface bootstrap (4,000 draws, seed 23) and decision rule are used, and the v2.1 baseline was refitted with the new code and reproduced the published numbers exactly (LOSO 0.03997, REF-H 0.0591).
+
+\subsection*{What is new}
+\begin{itemize}
+\item \textbf{17.1 Measured SEM morphology.} $\phi$ measured from the original SEM TIFFs with fixed settings, including measured pitch and laser band width (Table 9).
+\item \textbf{17.2 Uncertainty.} Heteroscedastic per-fluid noise, a surface random effect and nested per-fluid calibration. Water coverage rises from 76\% to 91\%.
+\item \textbf{17.3 Recognising an unfamiliar surface.} With measured $\phi$, the GP's own uncertainty separates REF-H from textured surfaces (AUROC 0.95).
+\item \textbf{17.4 Wettability.} Three independent tests (an energy balance, 707 external impacts of Panjan et al., and CFD) show that a static contact angle does not explain the REF-H errors.
+\item \textbf{17.5 CFD.} An axisymmetric Basilisk VOF model, used as a low fidelity source.
+\item \textbf{17.6 Active learning.} A replay of choosing the next surface to fabricate.
+\item \textbf{17.7 The deployed unified model.}
+\item \textbf{17.8 Software.} The v3 platform: installer, API, SEM upload, CFD job queue and tests.
+\item \textbf{17.9 Status of Table 8.} Which of the proposed directions have now been tested.
+\end{itemize}
+
+\subsection*{Points where newer results differ from the October text (flagged, not silently changed)}
+\begin{enumerate}
+\item \textbf{XGBoost LOSO RMSE (Table 5, §7).} The October value 0.0563 is a saved result from the earlier code. A rerun with the DI3 code and fixed hyperparameters gives \textbf{0.0603} (worst surface D50, 0.134). The conclusion is unchanged: XGBoost is significantly worse than the GP (difference $+0.0204$, 95\% interval $+0.0058$ to $+0.0362$).
+\item \textbf{Image $\phi$ (Table 3, §11).} The October reader (local standard deviation, Otsu threshold, 43$\times$) and the DI3 reader (local intensity gradient, fixed threshold, TIFFs at 100$\times$ and 350$\times$) give different $\phi$ on dense textures. For example, D50 is 0.217 in October and 0.025 in DI3, and D100 is 0.170 against 0.065. Both readers agree that the nominal Eq.~(3) is inaccurate. The DI3 measurement also checks itself: measured pitches agree with nominal values within 5\%. Neither reader has been validated against an independent profilometry measurement.
+\item \textbf{REF-H contact angle (§15).} The October text says the angle was assumed. DI3 uses 117.8° from a published measurement on a smooth hydrophobic sample from the same group. It has not been confirmed that this is the REF-H sample.
+\item \textbf{Section 16 future work.} Heteroscedastic noise, wettability as input and active learning have now been evaluated (Section 17.9). None improves LOSO accuracy significantly.
+\end{enumerate}
+\end{document}

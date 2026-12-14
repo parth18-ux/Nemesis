@@ -28,7 +28,9 @@ def doctor():
     try:
         from droplet.predict import Predictor
         P = Predictor(); [P.load(k) for k in P.release['candidates']]; ok('v2.1 weights (sha256)', True, f"{len(P.release['candidates'])} bundles")
-    except Exception as e: ok('v2.1 weights (sha256)', False, str(e)[:80])
+        from .parity import TOL, cases, worst
+        g = worst(P.predict); ok(f'v2.1 parity (tol {TOL:g})', g <= TOL, f'{len(cases())} cases, worst gap {g:.1e}')
+    except Exception as e: ok('v2.1 weights and parity', False, str(e)[:80])
     try:
         from .api.service import Service
         s = Service(); ok('DI3 model bundles (sha256)', True, f"unified, reliability, wettability {s.cu['version']}")
@@ -38,7 +40,8 @@ def doctor():
         t, r = data(); ok('Može data', len(t) == 1498 and len(r) == 125, f'{len(t)} + {len(r)} rows')
     except Exception as e: ok('Može data', False, str(e)[:80])
     ok('Panjan data', (ROOT / 'data_external' / 'panjan2026').exists(), 'data_external/panjan2026')
-    ok('SEM TIFFs', len(list((ROOT / 'data_external' / 'sem_tif').glob('*.tif*'))) == 26, 'data_external/sem_tif')
+    n = len(list((ROOT / 'data_external' / 'sem_tif').glob('*.tif*')))  # research only, kept out of git (DATA.md)
+    rows.append(('SEM TIFFs (research)', 'ok' if n == 26 else 'skip', f'{n} of 26 in data_external/sem_tif'))
     qcc = BASILISK / 'qcc'
     rows.append(('Basilisk qcc (CFD)', 'ok' if qcc.exists() else 'skip', str(qcc) if qcc.exists() else 'run: python -m di3.cli cfd-build'))
     for tool in ['gcc', 'make', 'flex', 'gawk']:

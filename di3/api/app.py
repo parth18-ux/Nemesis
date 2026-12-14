@@ -1,3 +1,4 @@
+import json
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -8,17 +9,24 @@ import structlog
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import ValidationError
 
-from .. import __version__, jobs
+from .. import V21, __version__, jobs
 from . import design as dz
 from . import explorer
-from .schemas import CFDIn, CompareIn, CurveIn, DesignIn, PredictIn, PredictOut, RecommendIn, WettabilityIn
+from .schemas import V21_MODELS, CFDIn, CompareIn, CurveIn, DesignIn, ImpactIn, ModelsIn, PredictIn, RecommendIn, WettabilityIn
 from .service import Service
 
 structlog.configure(processors=[structlog.contextvars.merge_contextvars, structlog.processors.add_log_level,
                                 structlog.processors.TimeStamper(fmt='iso'), structlog.processors.JSONRenderer()])
 log = structlog.get_logger()
 state = {}
+
+def v21():
+    if 'v21' not in state:
+        from droplet.predict import Predictor
+        state['v21'] = Predictor()
+    return state['v21']
 
 def svc():
     # loaded on first use as well as at startup, because serverless runtimes may skip lifespan events
@@ -64,11 +72,41 @@ def models():
 def surfaces():
     return svc().desc
 
-@app.post('/api/predict', response_model=PredictOut)
-def predict(p: PredictIn, response: Response):
-    try: r = svc().predict(p)
-    except KeyError as e: raise HTTPException(422, str(e.args[0])) from None
-    return stored('predict', p.model_dump(), r, response)
+def _predict(body: dict, model: str):
+    """v2.1 candidates go through the frozen v2.1 Predictor (parity exact); unified_laan is the experimental DI3 model."""
+    if model == 'unified_laan':
+        try: q = PredictIn(**body)
+        except ValidationError as e: raise RequestValidationError(e.errors()) from None
+        try: return svc().predict(q)
+        except KeyError as e: raise HTTPException(422, str(e.args[0])) from None
+    try: return v21().predict(body | {'model': model})
+    except (ValueError, KeyError) as e: raise HTTPException(422, str(e.args[0]) if e.args else 'invalid input') from None
+
+@app.post('/api/predict')
+def predict(p: ImpactIn, response: Response):
+    """v2.1 request fields: D_mm, V, rho, mu, sigma, surface, optional model (default baseline) and custom geometry."""
+    body = p.model_dump(exclude={'model'}, exclude_none=True)
+    return stored('predict', p.model_dump(exclude_none=True), _predict(body, p.model), response)
+
+@app.post('/api/compare')
+def compare_models(p: ModelsIn, response: Response):
+    """The same impact through every model."""
+    body = p.model_dump(exclude={'models', 'model'}, exclude_none=True)
+    out = [{'model': m, **_predict(body, m)} for m in p.models]
+    return stored('compare', p.model_dump(exclude_none=True), out, response)
+
+@app.get('/api/metadata')
+def metadata():
+    s = svc()
+    return {'version': __version__, 'default_model': 'baseline', 'release': v21().release,
+            'experimental': {'unified_laan': {k: s.cu[k] for k in ('name', 'version') if k in s.cu}}}
+
+RESULTS = {p.stem: p for d in (V21 / 'results', V21 / 'results' / 'sem') for p in d.glob('*.json')}
+
+@app.get('/api/results/{name}')
+def results(name: str):
+    if name not in RESULTS: raise HTTPException(404, f'unknown result; known: {", ".join(sorted(RESULTS))}')
+    return JSONResponse(json.loads(RESULTS[name].read_text()))
 
 @app.post('/api/predict/curve')
 def predict_curve(p: CurveIn, response: Response):
@@ -81,15 +119,16 @@ def predict_curve(p: CurveIn, response: Response):
                     'within': r['reliability']['status'] == 'within_validated_domain'})
     return stored('curve', p.model_dump(), out, response)
 
-@app.post('/api/wettability/predict', response_model=PredictOut)
+@app.post('/api/wettability')
+@app.post('/api/wettability/predict')
 def wettability(p: WettabilityIn, response: Response):
     return stored('wettability', p.model_dump(), svc().wettability(p), response)
 
-@app.post('/api/compare')
-def compare(p: CompareIn, response: Response):
+@app.post('/api/rank')
+def rank(p: CompareIn, response: Response):
     try: r = dz.compare(svc(), p)
     except KeyError as e: raise HTTPException(422, str(e.args[0])) from None
-    return stored('compare', p.model_dump(), r, response)
+    return stored('rank', p.model_dump(), r, response)
 
 @app.post('/api/design')
 def design(p: DesignIn, response: Response):
@@ -99,7 +138,23 @@ def design(p: DesignIn, response: Response):
 def recommend(p: RecommendIn, response: Response):
     return stored('recommend', p.model_dump(), dz.recommend(svc(), p), response)
 
+EXPERIMENTS = V21 / 'data' / 'experiments.csv'
+SORTABLE = ('row_id', 'surface', 'glycerol', 'D', 'V', 'Re', 'We', 'beta', 'phi', 'split')
+
 @app.get('/api/data')
+def data(surface: str | None = None, glycerol: int | None = None, split: Literal['textured', 'refh'] | None = None,
+         sort: Literal[SORTABLE] = 'row_id', desc: bool = False, page: Annotated[int, Query(ge=1)] = 1, per_page: Annotated[int, Query(ge=1, le=500)] = 50):
+    """The 1,623 Može et al. impacts: filter, sort, page."""
+    import pandas as pd
+    if 'exp' not in state: state['exp'] = pd.read_csv(EXPERIMENTS)
+    d = state['exp']
+    if surface: d = d[d.surface == surface]
+    if glycerol is not None: d = d[d.glycerol == glycerol]
+    if split: d = d[d.split == split]
+    d = d.sort_values(sort, ascending=not desc, kind='stable')
+    return {'total': len(d), 'page': page, 'per_page': per_page, 'rows': json.loads(d.iloc[(page - 1) * per_page: page * per_page].to_json(orient='records'))}
+
+@app.get('/api/datasets')
 def datasets():
     return {k: v | {'n_rows': len(explorer.frame(k))} for k, v in explorer.DATASETS.items()}
 
@@ -138,6 +193,7 @@ async def sem_measure(file: Annotated[UploadFile, File()], response: Response, m
               'spacing_um': spacing_um, 'crop_bottom_px': crop_bottom_px}
     return stored('sem', params, out, response)
 
+@app.post('/api/cfd', status_code=202)
 @app.post('/api/cfd/jobs', status_code=202)
 def cfd_submit(p: CFDIn):
     import os
@@ -153,12 +209,13 @@ def cfd_list():
     return jobs.recent('cfd')
 
 @app.get('/api/runs')
-def runs(kind: Literal['predict', 'curve', 'wettability', 'compare', 'design', 'recommend', 'sem', 'cfd'] | None = None,
+def runs(kind: Literal['predict', 'curve', 'wettability', 'compare', 'rank', 'design', 'recommend', 'sem', 'cfd'] | None = None,
          limit: Annotated[int, Query(ge=1, le=500)] = 50):
     return jobs.recent(kind, limit)
 
 @app.get('/api/runs/{rid}')
 @app.get('/api/cfd/jobs/{rid}')
+@app.get('/api/cfd/{rid}')
 def run_get(rid: str):
     r = jobs.get(rid)
     if r is None: raise HTTPException(404, 'no such run')

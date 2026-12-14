@@ -1,0 +1,149 @@
+[
+ {
+  "video": "DROP003",
+  "fluid": "oil 0.0966 Pa s",
+  "frames": 505,
+  "axis_x": 318,
+  "tip_y": 170,
+  "calibration": {
+   "px_per_mm": 21.208641968069337,
+   "width_px_median": 73.0,
+   "width_px_iqr": 6.5,
+   "rows": 38,
+   "dropper_run_rows": 67,
+   "ref_mm": 3.441993132323377
+  }
+ },
+ {
+  "video": "DROP012",
+  "fluid": "oil 0.0966 Pa s",
+  "frames": 483,
+  "axis_x": 262,
+  "tip_y": 51,
+  "calibration": null
+ },
+ {
+  "video": "DROP013",
+  "fluid": "oil 0.0966 Pa s",
+  "frames": 631,
+  "axis_x": 276,
+  "tip_y": 15,
+  "calibration": null
+ },
+ {
+  "video": "DROP014",
+  "fluid": "oil 0.0966 Pa s",
+  "frames": 637,
+  "axis_x": 234,
+  "tip_y": 25,
+  "calibration": null
+ },
+ {
+  "video": "DROP015",
+  "fluid": "oil 0.0966 Pa s",
+  "frames": 835,
+  "axis_x": 306,
+  "tip_y": 57,
+  "calibration": null
+ },
+ {
+  "video": "DROP016",
+  "fluid": "oil 0.498 Pa s",
+  "frames": 320,
+  "axis_x": 291,
+  "tip_y": 165,
+  "calibration": {
+   "px_per_mm": 17.7033821738017,
+   "width_px_median": 61.0,
+   "width_px_iqr": 9.5,
+   "rows": 38,
+   "dropper_run_rows": 134,
+   "ref_mm": 3.4456692738786763
+  }
+ },
+ {
+  "video": "DROP017",
+  "fluid": "oil 0.498 Pa s",
+  "frames": 705,
+  "axis_x": 298,
+  "tip_y": 85,
+  "calibration": null
+ },
+ {
+  "video": "DROP018",
+  "fluid": "oil 0.498 Pa s",
+  "frames": 793,
+  "axis_x": 284,
+  "tip_y": 203,
+  "calibration": {
+   "px_per_mm": 18.5798241845786,
+   "width_px_median": 64.0,
+   "width_px_iqr": 5.0,
+   "rows": 38,
+   "dropper_run_rows": 169,
+   "ref_mm": 3.4445966422610446
+  }
+ },
+ {
+  "video": "DROP019",
+  "fluid": "water",
+  "frames": 334,
+  "axis_x": 126,
+  "tip_y": 96,
+  "calibration": null
+ },
+ {
+  "video": "DROP020",
+  "fluid": "water",
+  "frames": 375,
+  "axis_x": 91,
+  "tip_y": 331,
+  "calibration": null
+ },
+ {
+  "video": "DROP021",
+  "fluid": "water",
+  "frames": 261,
+  "axis_x": 284,
+  "tip_y": 87,
+  "calibration": {
+   "px_per_mm": 13.319014582333574,
+   "width_px_median": 46.0,
+   "width_px_iqr": 1.0,
+   "rows": 38,
+   "dropper_run_rows": 88,
+   "ref_mm": 3.4537089598966797
+  }
+ },
+ {
+  "video": "DROP022",
+  "fluid": "water",
+  "frames": 409,
+  "axis_x": 91,
+  "tip_y": 334,
+  "calibration": null
+ },
+ {
+  "video": "DROP023",
+  "fluid": "water",
+  "frames": 452,
+  "axis_x": 268,
+  "tip_y": 295,
+  "calibration": {
+   "px_per_mm": 19.45617295775765,
+   "width_px_median": 67.0,
+   "width_px_iqr": 97.0,
+   "rows": 38,
+   "dropper_run_rows": 296,
+   "ref_mm": 3.4436371503001806
+  }
+ },
+ {
+  "video": "DROP024",
+  "fluid": "water",
+  "frames": 433,
+  "axis_x": 91,
+  "tip_y": 25,
+  "calibration": null
+ }
+]

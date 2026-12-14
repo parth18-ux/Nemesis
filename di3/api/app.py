@@ -92,7 +92,7 @@ def predict(p: ImpactIn, response: Response):
 def compare_models(p: ModelsIn, response: Response):
     """The same impact through every model."""
     body = p.model_dump(exclude={'models', 'model'}, exclude_none=True)
-    out = [{'model': m, **_predict(body, m)} for m in p.models]
+    out = [_predict(body, m) | {'model': m} for m in p.models]
     return stored('compare', p.model_dump(exclude_none=True), out, response)
 
 @app.get('/api/metadata')
@@ -142,7 +142,7 @@ EXPERIMENTS = V21 / 'data' / 'experiments.csv'
 SORTABLE = ('row_id', 'surface', 'glycerol', 'D', 'V', 'Re', 'We', 'beta', 'phi', 'split')
 
 @app.get('/api/data')
-def data(surface: str | None = None, glycerol: int | None = None, split: Literal['textured', 'refh'] | None = None,
+def data(surface: str | None = None, glycerol: int | None = None, split: Literal['textured', 'REF-H'] | None = None,
          sort: Literal[SORTABLE] = 'row_id', desc: bool = False, page: Annotated[int, Query(ge=1)] = 1, per_page: Annotated[int, Query(ge=1, le=500)] = 50):
     """The 1,623 Može et al. impacts: filter, sort, page."""
     import pandas as pd

@@ -14,7 +14,7 @@ def c():
     with TestClient(app) as client: yield client
 
 def test_index(c):
-    j = c.get('/api/data').json()
+    j = c.get('/api/datasets').json()
     assert j['moze']['n_rows'] == 1498 and j['panjan']['n_rows'] == 707 and j['cfd']['kind'] == 'simulated' and j['moze']['kind'] == 'measured'
 
 def test_filters_and_json_safe(c):

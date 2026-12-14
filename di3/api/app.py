@@ -14,7 +14,7 @@ from pydantic import ValidationError
 from .. import V21, __version__, jobs
 from . import design as dz
 from . import explorer
-from .schemas import V21_MODELS, CFDIn, CompareIn, CurveIn, DesignIn, ImpactIn, ModelsIn, PredictIn, RecommendIn, WettabilityIn
+from .schemas import CFDIn, CompareIn, CurveIn, DesignIn, ImpactIn, ModelsIn, PredictIn, RecommendIn, WettabilityIn
 from .service import Service
 
 structlog.configure(processors=[structlog.contextvars.merge_contextvars, structlog.processors.add_log_level,

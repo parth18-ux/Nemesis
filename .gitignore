@@ -13,13 +13,13 @@ var/
 *.fdb_latexmk
 # kept out of git (large raw data and weights; see DATA.md)
 data_external/sem_tif/
-package_v2.1/models/*.bin
+# v2.1 weights are committed (frozen bytes, checked against L_sha256)
 models_v3/archive/
 models_v3/di3_sem_gp.L.bin
 models_v3/di3_sem_gp.json
 web/node_modules/
 web/dist/
-web/tsconfig.tsbuildinfo
+web/public/models/*.L.bin
 venv/
 *.egg-info/
 .vercel/

@@ -257,7 +257,7 @@
         <p class="err" id="err" hidden></p>
         <div class="stats" id="phys"></div>
         <div class="chart" id="chart" role="img" aria-label="Predicted spreading versus impact velocity"></div>
-        <div style="display:grid;gap:12px"><div><button type="button" class="btn sm" id="compare-btn">Compare all five models</button></div><div id="compare-out" class="note">Same impact through every trained candidate. The other four models load on first use.</div></div>
+        <div style="display:grid;gap:12px"><div class="samples"><button type="button" class="btn sm" id="compare-btn">Compare all models</button><button type="button" class="btn sm" id="export-btn">Export prediction JSON</button><button type="button" class="btn sm" id="cite-btn">Copy citation</button></div><div id="compare-out" class="note">Same impact through every trained candidate. The five v2.1 models run here in your browser; the experimental Unified + Laan model runs on the server.</div><div class="chart" id="compare-plot" hidden></div><p class="note" id="api-check"></p></div>
       </div>
     </form>
   </div>
@@ -379,6 +379,9 @@
     <div class="filters">
       <div class="field"><label for="data-surface">Surface</label><select id="data-surface"></select></div>
       <div class="field"><label for="data-fluid">Glycerol</label><select id="data-fluid"><option value="all">All compositions</option><option value="0">Water</option><option value="20">20 wt%</option><option value="60">60 wt%</option><option value="78">78 wt%</option><option value="91">91 wt%</option></select></div>
+      <div class="field"><label for="data-split">Split</label><select id="data-split"><option value="all">Both</option><option value="textured">Textured</option><option value="REF-H">Smooth plate REF-H</option></select></div>
+      <div class="field"><label for="data-sort">Sort by</label><select id="data-sort"><option value="">Original order</option><option value="beta">Measured β, high first</option><option value="We">We, high first</option><option value="Re">Re, high first</option><option value="V">V, high first</option></select></div>
+      <button type="button" class="btn sm" id="data-csv">Download CSV</button>
       <div class="pager"><span id="data-count"></span></div>
     </div>
     <div class="tbl" id="data-table"></div>
@@ -585,9 +588,13 @@ async function workspace() {
   const ci = semSum.delta_vs_baseline_ci95;
   $('sem-decision').textContent = `Difference from the baseline: 95% paired surface bootstrap interval [${fmt(ci[0], 4)}, ${fmt(ci[1], 4)}]. It includes zero, so the default predictor stays the baseline GP.`;
 }
+function dataRows() {
+  const s = $('data-surface').value, f = $('data-fluid').value, sp = $('data-split').value, k = $('data-sort').value;
+  const rows = exps.filter(x => (s === 'all' || x.surface === s) && (f === 'all' || x.glycerol === Number(f)) && (sp === 'all' || x.split === sp));
+  return k ? rows.slice().sort((a, b) => b[k] - a[k]) : rows;
+}
 function renderData() {
-  const s = $('data-surface').value, f = $('data-fluid').value;
-  const rows = exps.filter(x => (s === 'all' || x.surface === s) && (f === 'all' || x.glycerol === Number(f)));
+  const rows = dataRows();
   const pages = Math.max(1, Math.ceil(rows.length / 15)); dataPage = Math.min(Math.max(dataPage, 0), pages - 1);
   $('data-count').textContent = rows.length.toLocaleString() + ' impacts';
   $('data-table').innerHTML = table(['Surface', 'Glycerol wt%', 'D₀ mm', 'V m/s', 'Re', 'We', 'Measured β'], rows.slice(dataPage * 15, dataPage * 15 + 15).map(x => [x.surface, x.glycerol, fmt(x.D * 1000, 3), fmt(x.V, 3), fmt(x.Re, 1), fmt(x.We, 2), fmt(x.beta, 4)]));
@@ -598,7 +605,12 @@ function renderSEM() {
   $('sem-views').innerHTML = [43, 100, 350].map(m => `<figure><img src="sem/${k}_${m}.jpg" alt="${k} SEM at ${m}× magnification" loading="lazy"><figcaption>${k} · ${m}×</figcaption></figure>`).join('');
   $('sem-desc').innerHTML = `<div><b>CNN φ</b><span>${fmt(d.phi, 3)}</span></div><div><b>CNN V<sub>tex</sub>, µm</b><span>${fmt(d.texvol, 2)}</span></div><div><b>Geometry φ</b><span>${fmt(stats.surfaces[k].phi, 3)}</span></div><div><b>Geometry V<sub>tex</sub>, µm</b><span>${fmt(stats.surfaces[k].texvol, 2)}</span></div>`;
 }
-$('data-surface').onchange = $('data-fluid').onchange = () => { dataPage = 0; renderData(); };
+$('data-surface').onchange = $('data-fluid').onchange = $('data-split').onchange = $('data-sort').onchange = () => { dataPage = 0; renderData(); };
+const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); URL.revokeObjectURL(a.href); };
+$('data-csv').onclick = () => { const cols = ['surface', 'glycerol', 'split', 'D', 'V', 'Re', 'We', 'beta']; download('droplet_impacts_Moze2025.csv', [cols.join(',')].concat(dataRows().map(x => cols.map(c => x[c]).join(','))).join('\n'), 'text/csv'); };
+const CITATION = 'Sharma, P. Droplet Intelligence: physics informed Gaussian process prediction of droplet spreading on unseen laser textured surfaces. ASCML 2027, BITS Pilani, abstract 16. Data: Može et al., Data in Brief 61 (2025) 111697, doi:10.17632/wsh8rxwd38.1';
+$('cite-btn').onclick = async () => { try { await navigator.clipboard.writeText(CITATION); $('cite-btn').textContent = 'Citation copied'; } catch (e) { $('compare-out').className = 'note'; $('compare-out').textContent = CITATION; } };
+$('export-btn').onclick = async () => { const kind = $('model').value || 'baseline', m = await loadModel(kind), p = payload(); download(`droplet_prediction_${p.surface}_${p.V}ms.json`, JSON.stringify({ app: 'Droplet Intelligence 3.0', model_version: release.version, input: p, prediction: m.predict(p, release), created: new Date().toISOString() }, null, 2), 'application/json'); };
 $('prev').onclick = () => { dataPage--; renderData(); };
 $('next').onclick = () => { dataPage++; renderData(); };
 $('sem-surface').onchange = renderSEM;
@@ -607,9 +619,17 @@ $('model').onchange = run;
 $('compare-btn').onclick = async () => {
   const out = $('compare-out'), btn = $('compare-btn'); btn.disabled = true; out.className = 'note'; out.textContent = 'Loading the candidate models…';
   try {
-    const rows = [];
-    for (const k of Object.keys(release.candidates)) { const m = await loadModel(k); const q = m.predict(payload(), release); rows.push(`<div><b>${SHORT[k]}</b><span>${fmt(q.beta_max, 3)}</span><small>${fmt(q.interval.lower, 2)} to ${fmt(q.interval.upper, 2)}</small></div>`); }
-    out.className = 'compare'; out.innerHTML = rows.join('');
+    const rows = [], pts = [], p = payload();
+    for (const k of Object.keys(release.candidates)) { const m = await loadModel(k); const q = m.predict(p, release); pts.push([SHORT[k], q.beta_max, q.interval.lower, q.interval.upper]); }
+    let api = null; try { const r = await fetch('/api/compare', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...p, models: ['baseline', 'unified_laan'] }) }); if (r.ok) api = await r.json(); } catch (e) {}
+    if (api) { const u = api[1]; pts.push(['Unified + Laan (experimental)', u.beta_max, u.interval90.lower, u.interval90.upper]);
+      $('api-check').textContent = `Server check: the API's baseline prediction differs from this browser's by ${Math.abs(api[0].beta_max - pts[0][1]).toExponential(1)}.`;
+    } else $('api-check').textContent = 'Server not reachable: the experimental Unified + Laan model is skipped. The five v2.1 models above ran offline.';
+    out.className = 'compare'; out.innerHTML = pts.map(([n, b, lo, hi]) => `<div><b>${n}</b><span>${fmt(b, 3)}</span><small>${fmt(lo, 2)} to ${fmt(hi, 2)}</small></div>`).join('');
+    const W = 760, H = 34 * pts.length + 40, l = 230, r = 30, x0 = Math.min(...pts.map(q => q[2])), x1 = Math.max(...pts.map(q => q[3])), pad = (x1 - x0) * .1 || .05;
+    const X = v => l + (v - x0 + pad) / (x1 - x0 + 2 * pad) * (W - l - r);
+    $('compare-plot').hidden = false;
+    $('compare-plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Predicted beta max and 90% interval for every model">${pts.map(([n, b, lo, hi], i) => { const y = 24 + i * 34; return `<text x="0" y="${y + 4}" fill="var(--muted)" font-size="12" font-family="IBM Plex Mono, monospace">${n.toUpperCase()}</text><line x1="${X(lo)}" x2="${X(hi)}" y1="${y}" y2="${y}" stroke="var(--accent)" stroke-opacity=".45" stroke-width="8"/><circle cx="${X(b)}" cy="${y}" r="5" fill="${i ? 'var(--accent)' : 'var(--fg)'}"/>`; }).join('')}<text x="${l}" y="${H - 4}" fill="var(--muted)" font-size="11" font-family="IBM Plex Mono, monospace">${fmt(x0 - pad, 2)}</text><text x="${W - r}" y="${H - 4}" text-anchor="end" fill="var(--muted)" font-size="11" font-family="IBM Plex Mono, monospace">${fmt(x1 + pad, 2)}  β_max</text></svg>`;
   } catch (e) { out.className = 'note'; out.textContent = 'Could not load a model: ' + e.message; }
   btn.disabled = false;
 };

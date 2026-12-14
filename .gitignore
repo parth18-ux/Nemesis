@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+records/
+graphify-out/.graphify_*
+di3/graphify-out/
+third_party/basilisk/
+var/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+# kept out of git (large raw data and weights; see DATA.md)
+data_external/sem_tif/
+package_v2.1/models/*.bin
+models_v3/archive/
+models_v3/di3_sem_gp.L.bin
+models_v3/di3_sem_gp.json
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+venv/
+*.egg-info/
+.vercel/

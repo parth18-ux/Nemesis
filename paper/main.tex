@@ -1,0 +1,130 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,caption,hyperref,microtype}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{colorlinks,linkcolor=black,citecolor=black,urlcolor=blue}
+\emergencystretch=3em
+\newcommand{\bmax}{\beta_{\max}}
+
+\title{Droplet Intelligence: Physics Informed Gaussian Process Prediction\\of Droplet Spreading on Unseen Laser Textured Surfaces}
+\author{Parth Sharma\\\small Thapar Institute of Engineering \& Technology, Patiala, India}
+\date{\small Paper v3.2 (13 December 2026) for the 2nd International Conference on Advanced Scientific Computing and Machine Learning (ASCML 2027), BITS Pilani, Abstract ID 16}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Machine learning models of the maximum spreading ratio $\bmax$ of impacting drops are usually scored on random splits, so every test surface is also a training surface. We ask the design question instead: how well can $\bmax$ be predicted on a laser textured surface that has never been seen? Using the public dataset of Mo\v{z}e et al.\ (1,498 impacts of water and water--glycerol drops on 12 laser channelled superhydrophobic surfaces, plus 125 on a smooth hydrophobic plate, REF-H), we hold out one surface at a time (LOSO) and compare models with a paired bootstrap over surfaces. A Mat\'ern 3/2 Gaussian process (GP) on $\ln Re$, $\ln We$, $\ln D_0$ and two texture descriptors reaches a LOSO RMSE of 0.040 in $\bmax$, significantly better than XGBoost rerun on the same inputs (0.060; 95\% interval of the difference $+0.006$ to $+0.036$). We then test five extensions: measured SEM morphology, heteroscedastic and hierarchical noise, wettability inputs (including 707 external impacts from Panjan et al.), axisymmetric CFD as a multi fidelity prior, and active learning. None improves LOSO accuracy significantly, and contact angle used as a free input makes predictions significantly worse. The gains are in reliability. Per fluid nested calibration raises water coverage of nominal 90\% intervals from 76\% to 91\%, and SEM measured plateau fractions let the GP's own uncertainty recognise REF-H as unfamiliar (AUROC 0.95, against 0.48 for a Mahalanobis score). Three independent tests (an energy balance mean, external data and CFD) show that REF-H's static contact angle does not explain its errors. In a replay, integrated variance reduction chooses surfaces that reach with 5 training surfaces the error random choice needs 8 for. The deployed v3.1 model combines TIFF measured morphology, per fluid noise and a surface random effect (LOSO 0.0387, not significantly different from v2.1) with nested per fluid intervals that cover 89.7 to 90.7\% of unseen surface impacts for every fluid.
+\end{abstract}
+\noindent\textbf{Keywords:} drop impact; maximum spreading; laser texturing; Gaussian process; leave one surface out; uncertainty calibration; Basilisk; active learning
+
+\section{Introduction}
+A drop hitting a solid spreads into a lamella, reaches a maximum diameter $D_{\max}$ and then recedes or rebounds. The ratio $\bmax = D_{\max}/D_0$ governs wetted area in spray cooling, printing, coating and anti icing \cite{josserand}. For Newtonian drops $\bmax$ depends on $Re=\rho V D_0/\mu$, $We=\rho V^2 D_0/\sigma$ and the surface. Laan et al.\ joined the viscous and capillary limits with a Pad\'e form in $P = We\,Re^{-2/5}$ \cite{laan}; energy balances such as Pasandideh-Fard et al.\ add a contact angle term \cite{pasandideh}. None of these describes laser texture, which changes the contact line and traps air.
+
+Mo\v{z}e et al.\ published 1,623 impacts on aluminium with nanosecond laser channels of six pitches and two depths and a smooth hydrophobic reference \cite{moze}. The same group fitted a GP with random 80/20 splits and no uncertainty \cite{jereb}, and a second study added contact angle inputs on 707 impacts \cite{panjan}. Random splits keep replicates and surfaces in training, so they measure interpolation. This paper (i) evaluates on unseen surfaces with a surface level bootstrap and a decision rule fixed in advance, (ii) tests five families of extensions under the same protocol, (iii) reports where the model stops being trustworthy and how to detect it, and (iv) releases a tested platform. No new experiments were performed; all impact data are from \cite{moze,panjan}. Earlier versions of this work were presented at IISc Bengaluru (October 2026).
+
+\section{Data and descriptors}
+The textured set has 1,498 impacts in 297 replicate conditions on surfaces S50 to S800 (channel depth about 6\,\textmu m) and D50 to D800 (about 25\,\textmu m), pitches 50 to 800\,\textmu m. REF-H has 125 impacts. Five fluids span 0 to 91\,wt\% glycerol (viscosity 0.94 to 151\,mPa\,s), with $Re$ 8.9 to 4,435 and $We$ 8.0 to 119.
+
+\textbf{Proxy descriptors (v2.1).} Each surface is described by a plateau fraction $\phi = [\max(s-w,0)/s]^2$ and a texture volume $V_{tex}=(1-\phi)h$, with fixed track widths $w$ of 30 and 45\,\textmu m for shallow and deep channels. REF-H has $\phi=1$, $V_{tex}=0$.
+
+\textbf{Measured descriptors (v3).} We measured $\phi$ directly from the 26 original SEM TIFFs (checked against the dataset's SHA256 manifest). The pitch comes from the image autocorrelation with one instrument constant; the laser affected area is the set of pixels whose local mean intensity gradient exceeds a fixed threshold, so no impact data are used. Measured pitches agree with nominal values within 5\%. The implied laser affected bands are 42 to 144\,\textmu m wide, far wider than the 30 and 45\,\textmu m assumed, so measured $\phi$ is much lower than the proxy on wide pitch surfaces (S800: 0.67 against 0.93). REF-H measures 0.984. Measured, derived and simulated quantities are stored separately.
+
+\textbf{External data.} Panjan et al.\ \cite{panjan} provide 707 impacts on 13 surfaces with static and advancing contact angles measured with water; only 93 rows fall inside the Mo\v{z}e input range.
+
+\section{Methods}
+\textbf{Protocol.} Each of the 12 textured surfaces is held out in turn; scaling, hyperparameters and any physics fit use the other 11 only. REF-H is predicted by models fitted on all textured surfaces; it was inspected during earlier development, so it is a stress test, not a blind test. Differences in LOSO RMSE against the v2.1 baseline are assessed by resampling the 12 surfaces (4,000 draws, seed 23). A candidate replaces the baseline only if the 95\% interval excludes zero. The v2.1 baseline was refitted with the new engine and reproduced the published numbers exactly (LOSO 0.03997, REF-H 0.0591).
+
+\textbf{Baseline GP.} $y=\ln\bmax$ is modelled on standardised $[\ln Re,\ln We,\ln D_0,\phi,V_{tex}]$ with a Mat\'ern 3/2 ARD kernel plus white noise, fitted by marginal likelihood \cite{rasmussen}. Predictions are $\exp(\mu)$ with 90\% intervals $\exp(\mu\pm q\sigma)$.
+
+\textbf{Extensions.} (1) Wettability: a Pasandideh-Fard energy mean with contact angle, $\cos\theta_{adv}$ as an input, and joint training with Panjan data. (2) Morphology: measured $\phi$ from thumbnails and from full resolution TIFFs, with optional Monte Carlo propagation of measurement uncertainty. (3) Uncertainty: per fluid heteroscedastic replicate noise, a surface random effect, a Laan mean, and nested calibration (132 inner fits) with pooled, per fluid (Mondrian) and surface maximum quantiles. (4) CFD: Basilisk \cite{popinet} axisymmetric two phase VOF with surface tension, gravity and a static contact angle on a no slip wall, swept over 5 fluids $\times$ 6 $We$ $\times$ 3 angles (117.8, 140, 160\textdegree); used as a GP mean or as an extra input. (5) Active learning: a replay over condition means in which a GP chooses the next surface by random choice, maximum variance or integrated variance reduction (IVR), with 2 test surfaces fixed per repeat and 12 repeats.
+
+\textbf{Reliability.} We score how well the GP predictive SD and a Mahalanobis distance separate REF-H from textured impacts (AUROC), and whether they identify the impacts the model misses.
+
+\section{Results}
+\subsection{Accuracy on unseen surfaces}
+\begin{table}[t]\centering\footnotesize\setlength\tabcolsep{4pt}
+\caption{LOSO and REF-H results. $\Delta$ is the change in LOSO RMSE against the v2.1 GP with the 95\% surface bootstrap interval ($\times10^{-3}$). Coverage is of nominal 90\% intervals.}
+\label{tab:main}
+\begin{tabular}{lcccccc}\toprule
+Model & LOSO RMSE & Worst (D50) & $\Delta$ [95\% CI] & REF-H RMSE & REF-H cov. \\\midrule
+v2.1 GP (baseline) & 0.0400 & 0.059 & -- & 0.0591 & 61.6\% \\
+XGBoost, same inputs & 0.0603 & 0.134 & $+20.4$ [$+5.8$, $+36.2$] & 0.0674 & 82.4\% \\
+GP without texture inputs & 0.0462 & 0.091 & $+6.3$ [$-2.6$, $+14.4$] & 0.0690 & 51.2\% \\
+Laan mean + GP & 0.0388 & 0.051 & $-1.2$ [$-3.0$, $+0.1$] & 0.0593 & 60.8\% \\
+Per fluid noise GP & 0.0402 & 0.065 & $+0.2$ [$-1.7$, $+2.1$] & 0.0619 & 56.8\% \\
+Surface random effect & 0.0402 & 0.060 & $+0.2$ [$0.0$, $+0.6$] & 0.0591 & 61.6\% \\
+Measured SEM, thumbnails & 0.0391 & 0.061 & $-0.8$ [$-5.2$, $+2.2$] & 0.0598 & 72.8\% \\
+Measured SEM, TIFF & 0.0398 & 0.063 & $-0.1$ [$-4.4$, $+3.0$] & 0.0600 & 77.6\% \\
+Measured SEM + per fluid noise & 0.0381 & 0.067 & $-1.8$ [$-6.8$, $+1.9$] & 0.0603 & 73.6\% \\
+Energy mean, REF-H at 117.8\textdegree & 0.0389 & 0.053 & $-1.0$ [$-2.9$, $+0.6$] & 0.1438 & 12.0\% \\
+CFD prior + GP & 0.0435 & 0.083 & $+3.5$ [$-1.4$, $+9.5$] & 0.1397 & 42.4\% \\
+CFD as GP input & 0.0405 & 0.061 & $+0.5$ [$+0.03$, $+1.0$] & 0.0890 & 77.6\% \\\midrule
+\textbf{Unified v3.1 (deployed)} & 0.0387 & 0.070 & $-1.3$ [$-6.5$, $+3.0$] & 0.0598 & 73.6\% \\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=.62\linewidth]{figs/f1_forest.pdf}
+\caption{Change in LOSO RMSE against the v2.1 GP. Orange intervals exclude zero. Only XGBoost (worse) and CFD as an input (slightly worse) differ significantly.}\label{fig:forest}\end{figure}
+
+The GP is significantly more accurate than XGBoost on unseen surfaces (Table~\ref{tab:main}, Fig.~\ref{fig:forest}). Rerunning XGBoost with fixed hyperparameters gave 0.060, against 0.056 in the earlier paper; the conclusion is unchanged. No extension significantly improves LOSO accuracy. The lowest point estimates (Laan mean 0.0388, measured SEM with per fluid noise 0.0381) have intervals that include zero, and with 12 surfaces a gain of about 0.002 cannot be confirmed. D50, the densest texture, is the worst surface for every model.
+
+\subsection{Calibrated uncertainty}
+\begin{figure}[t]\centering\includegraphics[width=.8\linewidth]{figs/f2_coverage.pdf}
+\caption{Coverage of 90\% intervals by fluid for the baseline GP, before and after per fluid nested calibration. Dashed line: 90\%.}\label{fig:cov}\end{figure}
+Nominal GP intervals cover 90.1\% of unseen surface impacts overall, but 76\% for water and 98\% for 91\,wt\% glycerol. Per fluid nested calibration, where every quantile is learned only from inner folds, brings every fluid to 90 to 91\% (overall 90.8\%, mean width 0.113 against 0.099) (Fig.~\ref{fig:cov}). A heteroscedastic GP alone does not achieve this: LOSO error is dominated by between surface bias, not replicate noise. On REF-H the same calibration helps water (36\% to 88\%) but not 20 and 60\,wt\%, so overall REF-H coverage only rises from 61.6\% to 65.6\%.
+
+\subsection{Measured morphology makes the model recognise an unfamiliar surface}
+With proxy descriptors REF-H looks ordinary: its GP SD barely separates it from textured impacts (AUROC 0.55; Mahalanobis 0.48). With measured $\phi$ the textured surfaces span 0.01 to 0.74 and REF-H sits clearly outside, so the GP SD separates it (AUROC 0.93 from thumbnails, 0.95 from TIFFs). Intervals widen where they should: REF-H coverage with per fluid calibration reaches 84.8\% (thumbnails), and 80.8\% with the pooled LOSO quantile on TIFF descriptors, while LOSO accuracy is unchanged. One limit is clear: neither score identifies which individual impacts will miss (AUROC about 0.5).
+
+\subsection{Wettability is not the missing variable for REF-H}
+Literature reports a static contact angle of 117.8\textdegree\ for a smooth hydrophobic sample from the same group (not confirmed to be the REF-H sample); the textured surfaces have advancing water angles of 162 to 167\textdegree. Three independent tests disagree with the hypothesis that this angle explains REF-H:
+\begin{enumerate}\itemsep0pt
+\item A Pasandideh-Fard energy mean with 117.8\textdegree\ raises REF-H RMSE from 0.059 to 0.144; with a textured like 165\textdegree\ it returns to 0.059.
+\item On Panjan data, LOSO with $\cos\theta_{adv}$ as a GP input is significantly worse than without it (0.349 against 0.221; water only 0.434 against 0.152). Using the angle only through the energy mean wins 7 of 13 surfaces but is not significant (0.233 against 0.152) and fails on hydrophilic glass and steel. Training jointly on Mo\v{z}e and Panjan data does not improve REF-H (at best 0.067, and only when REF-H is given a textured like 165\textdegree, against 0.059).
+\item Basilisk CFD with 117.8\textdegree\ overpredicts REF-H spreading by about 0.15 for 0 to 60\,wt\% glycerol; at 160\textdegree\ it matches (Section~\ref{sec:dyn}). A Cox--Voinov dynamic angle at 117.8\textdegree\ narrows the gap but does not close it.
+\end{enumerate}
+During impact, REF-H spreads like a strongly non wetting surface. This points to dynamic or advancing angle behaviour and contact line friction, which a static angle does not capture.
+
+\subsection{CFD as a low fidelity source}
+\begin{figure}[t]\centering\includegraphics[width=.8\linewidth]{figs/f3_cfd.pdf}
+\caption{Basilisk axisymmetric CFD (lines, simulated) against measured condition means (dots). Left: textured surfaces, CFD at 160\textdegree. Right: REF-H, CFD at 117.8\textdegree.}\label{fig:cfd}\end{figure}
+For water at $Re$ 2,900 and $We$ 48, CFD gives $\bmax$ 2.317, 2.329 and at least 2.306 at grid levels 8, 9 and 10, against a measured mean of 2.384 for 60 water impacts at $We$ 40 to 56. The 90 run sweep took about 7 minutes on 4 cores at level 8; 3 runs were discarded because the extent tracker counted ejected satellite drops. With no training data, CFD predicts the textured surfaces to RMSE 0.108, mostly by underpredicting, most strongly for 91\,wt\% glycerol (Fig.~\ref{fig:cfd}). As a GP prior it does not help (0.0435, not significant), and as an extra input it is slightly but significantly worse (0.0405). With 1,498 dense measurements, a texture blind prior adds bias faster than information.
+
+\subsection{Dynamic contact angle CFD}\label{sec:dyn}
+The CFD wall angle was extended with a Cox--Voinov law, $\theta_d^3=\theta^3\pm 9\,Ca_{cl}\ln(L/\ell)$, using the advancing angle while the contact line advances and a receding angle while it recedes ($\ln(L/\ell)=9$; receding 100\textdegree, assumed, since REF-H angles were not measured). With $\ln(L/\ell)=0$ the code reproduces the static runs exactly. Grid level 6 proved unusable (static runs crept outwards without stopping), so all runs use level 8. At 160\textdegree\ the dynamic angle leaves $\bmax$ unchanged (2.317 for water at $We$ 48). On the 55 REF-H impacts with $We$ 8 to 50 (20 runs, 5 fluids $\times$ $We$ 8, 15, 30, 50; simulated, interpolated in $\ln We$), RMSE is 0.115 for a static 117.8\textdegree, 0.098 for the dynamic 117.8\textdegree\ and 0.056 for a static 160\textdegree. The dynamic angle reduces the overprediction for water and 20\,wt\% glycerol (bias $+0.139$ to $+0.116$ and $+0.130$ to $+0.104$) but leaves 91\,wt\% unchanged ($-0.106$). Contact line dynamics explain part of the REF-H behaviour; a smooth plate that spreads like a 160\textdegree\ surface remains the better description.
+
+\subsection{Which surface to make next}
+\begin{figure}[t]\centering\includegraphics[width=.45\linewidth]{figs/f4_active.pdf}
+\caption{Active learning replay, mean of 12 repeats. RMSE on 2 fixed held out surfaces as surfaces are added from a pool.}\label{fig:al}\end{figure}
+IVR reaches with 5 training surfaces (RMSE 0.0390) the error random selection needs 8 for (0.0389), and has the lower area under the curve in 8 of 12 repeats (mean 0.0403 against 0.0423) (Fig.~\ref{fig:al}). This is a replay on existing surfaces, not a prospective campaign, and 12 repeats on 12 surfaces are correlated.
+
+\subsection{The deployed unified model (v3.1)}
+For the software release we fixed one model before looking at further results: the GP on TIFF measured $\phi$ and $V_{tex}$ with per fluid replicate noise and a surface random effect. Its LOSO RMSE is 0.0387 (worst surface D50, 0.070), a change of $-1.3\times10^{-3}$ against v2.1 with a 95\% interval of $-6.5$ to $+3.0\times10^{-3}$; it wins on 6 of 12 surfaces, so it is not significantly better, and it was chosen for its uncertainty, not its accuracy. Nominal 90\% intervals cover 87.9\% of unseen surface impacts. With nested per fluid calibration (132 inner fits) overall coverage is 90.3\%, every fluid lies between 89.7 and 90.7\%, and the worst surface is 80\%. REF-H RMSE is 0.0598, with coverage 73.6\% nominal and 76.0\% calibrated; the 20 and 60\,wt\% glycerol impacts on REF-H remain poorly covered (40 and 56\%). A variant with a Laan mean (0.0384) was not significant either and was not adopted. The unified model's own SD separates REF-H only weakly (AUROC 0.65; its kernel latent SD 0.87), so the release keeps the TIFF descriptor GP (AUROC 0.95) as a separate reliability model. For wettability on Panjan data, an energy balance mean plus GP (0.189) beats a GP without the angle (0.221) on 9 of 13 surfaces, but not significantly (interval $-0.053$ to $+0.046$); an angle input with a surface random effect is significantly worse (0.346).
+
+\subsection{Platform}
+The v3 platform serves predictions with calibrated per fluid intervals, reliability reasons (input range, GP SD against training quantiles, surface type), sensitivities, comparison of surfaces, a texture design inverse and IVR recommendations, through a local HTTP API and browser page. Version 3.1 rebuilds this as a FastAPI service over exported, checksummed model bundles, adds SEM image upload and measurement, a background CFD job queue (Huey on SQLite) and run storage; 45 automated tests pass, including checks that the API reproduces the stored LOSO and REF-H errors exactly; the frozen v2.1 package and weights are untouched and verified by checksum.
+
+\section{Discussion and limitations}
+The simple GP remains the right model: every added component helps on some surfaces and hurts on others, and 12 surfaces cannot confirm gains of about 5\%. The value of version 3 is in knowing when to trust a prediction: calibrated per fluid intervals, and a measured morphology input that turns an invisible distribution shift into a visible one. The negative results are informative. A static contact angle, whether in an energy balance, a GP input or CFD, does not explain REF-H, and naive use of it makes predictions worse.
+
+Limitations: (i) only 12 independent textured surfaces; (ii) REF-H is not a blind test; (iii) the SEM threshold is fixed, and descriptors from thumbnails and TIFFs differ by 0.01 to 0.06 in $\phi$; (iv) CFD is axisymmetric with numerical slip and cannot resolve channels, and its dynamic angle uses an assumed receding angle and $\ln(L/\ell)$; (v) the external data overlap Mo\v{z}e inputs in only 93 of 707 rows; (vi) the active learning study is retrospective. A prospective test set, measured advancing and receding angles on REF-H, and measured REF-H advancing and receding angles to replace the assumed values in the dynamic angle model are the most direct next steps.
+
+\section{Conclusions}
+On unseen laser textured surfaces a five input GP predicts $\bmax$ to RMSE 0.040, significantly better than XGBoost. Morphology, noise, wettability, CFD and active learning extensions did not significantly improve accuracy, but per fluid calibration fixes interval coverage for every fluid, and SEM measured plateau fractions let the model detect the smooth plate as out of distribution (AUROC 0.95). Static wettability is not the cause of the smooth plate errors. In replay, variance based design needed 2 added surfaces where random choice needed 5.
+
+\paragraph{Data and code.} Impact data: Mo\v{z}e et al.\ \cite{moze} (doi:10.17632/wsh8rxwd38.1) and Panjan et al.\ \cite{panjan} (doi:10.17632/z3kdfnkjx2.1, CC BY 4.0). Code, fold level predictions, CFD case and sweep, and every result file are in the Droplet Intelligence 3.0 repository (branch di3-dev).
+\paragraph{Acknowledgements.} The author thanks Mo\v{z}e, Jereb, Lov\v{s}in, Berce, Zupan\v{c}i\v{c}, Golobi\v{c} and Panjan for public data. Analysis code and drafts were prepared with the assistance of an AI model (Claude, Anthropic); every number was regenerated from saved result files and checked against them.
+
+\small
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{josserand} C. Josserand, S. T. Thoroddsen. Drop impact on a solid surface. Annu. Rev. Fluid Mech. 48 (2016) 365--391.
+\bibitem{laan} N. Laan, K. G. de Bruin, D. Bartolo, C. Josserand, D. Bonn. Maximum diameter of impacting liquid droplets. Phys. Rev. Applied 2 (2014) 044018.
+\bibitem{pasandideh} M. Pasandideh-Fard, Y. M. Qiao, S. Chandra, J. Mostaghimi. Capillary effects during droplet impact on a solid surface. Phys. Fluids 8 (1996) 650--659.
+\bibitem{moze} M. Mo\v{z}e, S. Jereb, R. Lov\v{s}in, J. Berce, M. Zupan\v{c}i\v{c}, I. Golobi\v{c}. Dataset on droplet spreading and rebound behavior of water and viscous water-glycerol mixtures on superhydrophobic surfaces with laser-made channels. Data in Brief 61 (2025) 111697.
+\bibitem{jereb} S. Jereb, J. Berce, R. Lov\v{s}in, M. Zupan\v{c}i\v{c}, M. Mo\v{z}e, I. Golobi\v{c}. Investigation of droplet spreading and rebound dynamics on superhydrophobic surfaces using machine learning. Biomimetics 10 (2025) 357.
+\bibitem{panjan} Panjan, Berce, Jereb, Zupan\v{c}i\v{c}, Golobi\v{c}, Mo\v{z}e. Sci 8(9) (2026) 262. doi:10.3390/sci8090262. Data: doi:10.17632/z3kdfnkjx2.1.
+\bibitem{rasmussen} C. E. Rasmussen, C. K. I. Williams. Gaussian Processes for Machine Learning. MIT Press, 2006.
+\bibitem{popinet} S. Popinet. An accurate adaptive solver for surface-tension-driven interfacial flows. J. Comput. Phys. 228 (2009) 5838--5866.
+\end{thebibliography}
+\end{document}

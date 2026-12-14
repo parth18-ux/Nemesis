@@ -1,0 +1,188 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,tabularx,hyperref,microtype,enumitem}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\hypersetup{colorlinks,linkcolor=black,urlcolor=blue}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title{Droplet Intelligence 3.0: Implementation Report}
+\author{Parth Sharma\\\small Thapar Institute of Engineering \& Technology}
+\date{\small Status at 13 December 2026 (end of Week 2 of 5). Repository branch \code{di3-dev}, commit c8a29b3 and later}
+\begin{document}\maketitle
+
+\section{What DI3 is}
+Droplet Intelligence 3.0 turns the v2.1 research code (a Gaussian process that predicts the maximum spreading ratio $\beta_{\max}$ of a drop on a laser textured surface) into an installable software project. It does the following:
+\begin{itemize}
+\item measures surface morphology from SEM images;
+\item predicts $\beta_{\max}$ with calibrated uncertainty and reliability flags;
+\item runs Basilisk CFD in the background;
+\item compares and designs surfaces, and recommends the next surface to make;
+\item stores every run.
+\end{itemize}
+The plan runs over five weeks, with release on 10 January 2027:
+\begin{enumerate}
+\item models and foundations;
+\item API and job service;
+\item dynamic contact angle CFD;
+\item new front end;
+\item hardening and release.
+\end{enumerate}
+Weeks 1 and 2 are complete. Week 3 has started.
+
+\textbf{Ground rules kept throughout:}
+\begin{itemize}
+\item The v2.1 package, weights and data are never modified. They are frozen under the git tag \code{v2.1-frozen} and verified by SHA256 on every \code{doctor} run.
+\item Every number comes from a saved result file.
+\item Measured, predicted and simulated values are stored and served separately.
+\item Model changes are judged by leave one surface out (LOSO) evaluation over the 12 textured surfaces, with a paired surface bootstrap.
+\end{itemize}
+
+\section{Repository layout}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\code{package\_v2.1/} & Frozen v2.1 code, weights (5 bundles) and data. Read only.\\
+\code{di3/} & New Python package: GP engine (\code{gp.py}), SEM measurement (\code{sem\_measure.py}), physics (\code{wetting.py}), CFD prior (\code{cfd\_prior.py}), bundles (\code{bundle.py}), training/export (\code{train.py}), jobs (\code{jobs.py}), CLI (\code{cli.py}).\\
+\code{di3/api/} & FastAPI service: \code{app.py} (routes), \code{schemas.py} (validated inputs), \code{service.py} (prediction logic), \code{design.py}, \code{explorer.py}.\\
+\code{models\_v3/} & Exported model bundles: \code{unified}, \code{reliability}, \code{wettability} (each \code{state.npz} + \code{card.json}).\\
+\code{cfd/} & Basilisk case \code{impact.c} and sweep script \code{sweep.py}.\\
+\code{experiments/} & Every result file (one folder per experiment), the source of all reported numbers.\\
+\code{data\_external/} & Panjan et al.\ 2026 impact data, 26 original Mo\v{z}e SEM TIFFs.\\
+\code{third\_party/} & Vendored Basilisk source (\code{basilisk.tar.gz}).\\
+\code{tests/}, \code{tests\_v3/} & Automated tests (45).\\
+\code{paper/}, \code{reports/}, \code{graphify-out/} & Paper source, result reports and status, code knowledge graph.\\\bottomrule
+\end{tabularx}
+
+\section{Installation and compatibility}
+\begin{itemize}
+\item \code{./install.sh} creates a virtual environment and installs the package. Two optional flags:
+  \begin{itemize}
+  \item \code{--full} adds xgboost, torch (CPU) and pytest;
+  \item \code{--cfd} builds Basilisk (needs gcc, make, flex, gawk).
+  \end{itemize}
+  The installer was tested on a clean clone.
+\item \code{di3 doctor} checks the following and prints one line per check:
+  \begin{itemize}
+  \item every dependency with its minimum version (numpy, scipy, pandas, scikit-learn, FastAPI, Uvicorn, Pydantic, structlog, Huey, python-multipart and others);
+  \item the v2.1 weight checksums;
+  \item the DI3 bundle checksums;
+  \item the data, the SEM TIFFs and the CFD toolchain.
+  \end{itemize}
+  All checks pass on the development machine.
+\item \code{di3 cfd-build} unpacks Basilisk, builds \code{qcc} and compiles the impact case. Two details matter:
+  \begin{itemize}
+  \item it compiles with \code{-disable-dimensions};
+  \item the case needs \code{\#define FILTERED} for a stable pressure solve.
+  \end{itemize}
+\end{itemize}
+
+\section{Models}
+\textbf{Unified model (served for predictions).}
+\begin{itemize}
+\item \emph{Model:} exact numpy GP, Mat\'ern 3/2 kernel with one length scale per input, on $[\ln Re,\ln We,\ln D_0,\phi,V_{tex}]$. The target is $\ln\beta_{\max}$, with per fluid replicate noise and a surface random effect. $\phi$ and $V_{tex}$ are measured from the SEM TIFFs.
+\item \emph{Accuracy:} LOSO RMSE 0.0387 against 0.0400 for v2.1. The difference is $-1.3\times10^{-3}$ with 95\% interval $[-6.5,+3.0]\times10^{-3}$, and the unified model wins on 6 of 12 surfaces. This is not significant.
+\item \emph{Intervals:} per fluid calibrated 90\% intervals cover 90.3\% overall, and between 89.7 and 90.7\% for every fluid.
+\item \emph{REF-H stress test:} RMSE 0.0598, calibrated coverage 76.0\%.
+\end{itemize}
+
+\textbf{Reliability model.} The unified model's own SD separates the smooth REF-H plate poorly (AUROC 0.65). The TIFF descriptor GP does this well (AUROC 0.95), so it ships as a separate bundle. Each prediction reports where its SD falls among held out textured surfaces, together with reasons:
+\begin{itemize}
+\item inputs outside the training range;
+\item $\phi$ outside the textured range;
+\item SD at or above the 99th percentile;
+\item advancing angle below 150\textdegree.
+\end{itemize}
+
+\textbf{Wettability model.} This model is for smooth substrates with a known water advancing angle. It is a Pasandideh-Fard energy balance mean plus a GP, trained on Panjan data. Its LOSO RMSE is 0.189, against 0.221 without the angle. It wins on 9 of 13 surfaces, but the difference is not significant.
+
+\textbf{Bundles.} \code{di3/bundle.py} saves the full GP state and a model card (version, features, support ranges, calibration quantiles, evidence copied from result files) with SHA256 hashes. A reloaded bundle reproduces predictions exactly (difference 0.0).
+
+\section{Web API (FastAPI)}
+\begin{itemize}
+\item Inputs are validated at the boundary. Unknown fields, NaN and Infinity are rejected with 422. Errors never echo the offending value.
+\item Every request gets a request id and one structured JSON log line.
+\item Start the server with \code{di3 serve} (127.0.0.1, port 8001).
+\end{itemize}
+\medskip
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Route & Purpose\\\midrule
+\code{GET /api/health}, \code{/api/models}, \code{/api/surfaces} & Status, model cards, measured surface descriptors.\\
+\code{POST /api/predict} & $\beta_{\max}$ with a calibrated 90\% interval, dimensionless groups, descriptors and reliability status for a known or custom surface.\\
+\code{POST /api/wettability/predict} & Smooth substrate prediction from the advancing angle.\\
+\code{POST /api/sem/measure} & Upload a TIFF, PNG or JPG (max 30 MB). Returns plateau fraction with SD over 9 fixed settings, pitch (only if 3 or more periods are visible) and implied track width.\\
+\code{POST /api/compare} & Rank surfaces for one impact condition (maximise, minimise or hit a target).\\
+\code{POST /api/design} & Rank 26 grid designs (2 depth families $\times$ 13 spacings, 50 to 800\,\textmu m) over a set of fluids; unmade designs interpolate measured $\phi$.\\
+\code{POST /api/recommend} & Next surfaces to fabricate, ranked by integrated variance reduction of the GP, optionally per unit cost.\\
+\code{POST/GET /api/cfd/jobs} & Submit a Basilisk run, poll status and result.\\
+\code{GET /api/data}, \code{/api/data/\{name\}} & Data explorer: \code{moze} and \code{panjan} (measured), \code{loso} (held out predictions), \code{cfd} (simulated); filter by surface and fluid.\\
+\code{GET /api/runs}, \code{/api/runs/\{id\}} & Every stored run; the id is returned in the \code{x-run-id} header.\\\bottomrule
+\end{tabularx}
+
+\section{SEM measurement}
+The measurement needs no impact data, and all settings were fixed before any model used them. It has four steps:
+\begin{enumerate}
+\item The grid pitch comes from the autocorrelation of row and column profiles.
+\item One instrument constant (177.52\,\textmu m$\cdot$magnification per pixel at 720\,px width) converts pixels to micrometres.
+\item Laser affected area is where the local mean intensity gradient exceeds a fixed threshold. The window and threshold grid is 4, 6, 9\,\textmu m $\times$ 0.03, 0.04, 0.05.
+\item The plateau fraction $\phi$ is the remaining area. Its SD comes from the 9 settings.
+\end{enumerate}
+The upload endpoint reproduces the committed TIFF results exactly (D200 at 100$\times$: 0.295308; REF-H: 0.991485). The threshold is validated only for the Mo\v{z}e microscope images, and every response carries that warning.
+
+\section{CFD and the job queue}
+\begin{itemize}
+\item \emph{Case:} \code{cfd/impact.c} is an axisymmetric two phase VOF simulation of drop impact with surface tension, gravity and a contact angle boundary condition (Basilisk).
+\item \emph{Validation run:} for water at $Re$ 2,900 and $We$ 48, grid levels 8, 9 and 10 give $\beta_{\max}$ 2.317, 2.329 and at least 2.306.
+\item \emph{Sweep:} 90 runs over 5 fluids $\times$ 6 $We$ $\times$ 3 angles, about 7 minutes on 4 cores at level 8. CFD alone predicts the textured data to RMSE 0.108. Used as a GP prior or input, it does not improve LOSO accuracy.
+\item \emph{Jobs:} they run through Huey on SQLite, started with \code{di3 worker}. Run records live in \code{var/runs.db}.
+\item \emph{Job safeguards:}
+  \begin{itemize}
+  \item the solver binary is checked before a job is accepted (503 if missing);
+  \item $We$ and $Re$ outside the checked range return 422;
+  \item failures are stored on the run record;
+  \item results are labelled \emph{simulated}.
+  \end{itemize}
+\item \emph{Live check:} a level 6 run (water, $We$ 48, 160\textdegree) completed through the queue in 37\,s with $\beta_{\max}$ 2.427.
+\item \emph{Week 3, in progress:} a Cox--Voinov dynamic contact angle with advancing and receding hysteresis has been added to the case and compiled. It is not yet tested, and no results from it are reported.
+\end{itemize}
+
+\section{Testing and quality}
+45 automated tests pass. They cover:
+\begin{itemize}
+\item health and models;
+\item prediction ranges and interval ordering;
+\item the REF-H reliability flag;
+\item rejection of malformed, non finite, unknown and out of range inputs;
+\item a Hypothesis property test over random valid inputs;
+\item a check that the API reproduces the stored LOSO and REF-H RMSE within $10^{-9}$;
+\item SEM upload reproducing committed descriptors;
+\item CFD job success, failure capture and validation (with a stand in solver);
+\item design, recommend and the GP posterior covariance checked against \code{predict};
+\item data explorer filters;
+\item run storage, with tests isolated in a temporary database;
+\item the earlier v3 platform tests.
+\end{itemize}
+Code is linted with ruff. The \code{graphify} code graph was refreshed at the end of Week 2: 302 nodes in 11 communities, with the GP class as the main bridge.
+
+\section{How to run}
+\begin{verbatim}
+./install.sh --full --cfd        # once
+venv/bin/di3 doctor              # check everything
+venv/bin/di3 worker &            # background CFD jobs
+venv/bin/di3 serve               # API on http://127.0.0.1:8001 (docs at /docs)
+venv/bin/python -m pytest -q     # 45 tests
+\end{verbatim}
+
+\section{Limitations}
+\begin{itemize}
+\item Only 12 independent textured surfaces. Accuracy gains of about 0.002 cannot be confirmed.
+\item REF-H was inspected during development, so it is a stress test, not a blind test.
+\item The CFD case uses a static angle with numerical slip, so its results depend on the grid.
+\item The SEM threshold is fixed for one microscope.
+\item The front end (Week 4) is not built yet. The API is the current interface.
+\end{itemize}
+
+\section{Remaining plan}
+\begin{itemize}
+\item \emph{Week 3:} dynamic contact angle CFD, with coarse runs first, then a small sweep and comparison against measured data and REF-H.
+\item \emph{Week 4:} React + TypeScript front end with panels for prediction, SEM, CFD, design and data.
+\item \emph{Week 5:} end to end tests, packaging and release on 10 January 2027.
+\end{itemize}
+\end{document}

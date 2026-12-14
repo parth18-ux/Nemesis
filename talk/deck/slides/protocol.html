@@ -1,0 +1,11 @@
+<section id="protocol">
+<p class="eyebrow">How models are judged</p>
+<h2>Leave one surface out, with a rule fixed in advance</h2>
+<div class="row">
+<div class="card rise"><h3>1 · Hold out a surface</h3><p>Each of 12 surfaces in turn. Scaling, hyperparameters and physics fits see only the other 11.</p></div>
+<div class="card rise d1"><h3>2 · Resample surfaces</h3><p>Paired bootstrap over the 12 surfaces, 4,000 draws. The surface is the independent unit.</p></div>
+<div class="card rise d2"><h3>3 · Replace only if clear</h3><p>A new model replaces the GP only if the 95% interval of the RMSE change excludes zero.</p></div>
+</div>
+<p style="margin-top:32px">Baseline GP: Matérn 3/2 on ln Re, ln We, ln D₀, plateau fraction φ, texture volume. Refit reproduced the published v2.1 numbers exactly.</p>
+<aside>Three rules. Hold out a whole surface. Compare models by resampling surfaces, because errors are correlated within a surface. And a fixed decision rule: a new model only replaces the baseline if the interval excludes zero. The baseline was refit with the new code and gave exactly the published numbers, LOSO 0.03997.</aside>
+</section>

@@ -1,0 +1,11 @@
+<section id="headline" class="dark">
+<p class="eyebrow">Result 1 · accuracy on unseen surfaces</p>
+<h2>A simple GP beats boosted trees on surfaces it never saw</h2>
+<div class="row" style="align-items:stretch">
+<div class="card rise"><p class="big">0.040</p><p class="label">GP LOSO RMSE in β<sub>max</sub> (about 1% error)</p></div>
+<div class="card rise d1"><p class="big">0.060</p><p class="label">XGBoost rerun on the same five inputs</p></div>
+<div class="card rise d2"><p class="big" style="font-size:72px">+0.006 to +0.036</p><p class="label">95% surface bootstrap interval of the difference: excludes zero</p></div>
+</div>
+<p class="small" style="margin-top:32px">Worst surface for every model: D50, the densest texture (GP 0.059).</p>
+<aside>Headline: the GP predicts maximum spreading on an unseen surface with RMSE 0.040 in beta, about one percent. XGBoost, rerun with fixed hyperparameters on the same inputs, gives 0.060, and the bootstrap interval of the difference excludes zero. Note: the earlier paper quoted 0.056 for XGBoost from a legacy run; I reran it and report 0.060. D50, the densest texture, is the hardest surface for every model because it forces extrapolation in plateau fraction.</aside>
+</section>

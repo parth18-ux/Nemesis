@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "cd web && npm ci",
+  "buildCommand": "cd web && npm run build",
+  "outputDirectory": "web/dist",
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{data_external/**,paper/**,paper_build/**,poster_build/**,talk/**,reports/**,research_notes/**,third_party/**,graphify-out/**,web/**,web_extras/**,tests/**,tests_v3/**,cfd/**,models_v3/archive/**,droplet-intelligence-code.zip,package_v2.1/models/*.bin}"
+    }
+  }
+}

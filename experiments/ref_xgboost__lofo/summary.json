@@ -1,0 +1,160 @@
+{
+  "name": "ref_xgboost__lofo",
+  "spec": [
+    "di3.candidates",
+    "XGB",
+    {}
+  ],
+  "note": "XGBoost reference, fixed a priori hyperparameters [leave one fluid out]",
+  "target": "beta",
+  "split": "gly",
+  "loso": {
+    "rmse": 0.18011221562709073,
+    "macro_rmse": 0.17890027291585323,
+    "worst_rmse": 0.23886332620966463,
+    "worst_surface": "D50",
+    "mae": 0.14743698270738678,
+    "mape_pct": 6.903354091587444,
+    "bias": -0.035908198014591886,
+    "coverage90": 0.253671562082777,
+    "mean_width": 0.16164519277929298,
+    "per_surface_rmse": {
+      "D100": 0.18184648930055844,
+      "D200": 0.18018865163915262,
+      "D400": 0.19353616552191433,
+      "D50": 0.23886332620966463,
+      "D600": 0.1829013232239859,
+      "D800": 0.17784069406545555,
+      "S100": 0.16525757015931214,
+      "S200": 0.16581107558360228,
+      "S400": 0.1745496763723691,
+      "S50": 0.16608631552307293,
+      "S600": 0.16335384503722078,
+      "S800": 0.15656814235393002
+    },
+    "per_surface_coverage": {
+      "D100": 0.304,
+      "D200": 0.264,
+      "D400": 0.232,
+      "D50": 0.296,
+      "D600": 0.224,
+      "D800": 0.224,
+      "S100": 0.216,
+      "S200": 0.27419354838709675,
+      "S400": 0.28,
+      "S50": 0.232,
+      "S600": 0.248,
+      "S800": 0.25
+    },
+    "per_fluid": {
+      "0": {
+        "rmse": 0.12763228855933043,
+        "coverage": 0.49333333333333335,
+        "bias": 0.04295215125605564,
+        "n": 300
+      },
+      "20": {
+        "rmse": 0.26408096149144933,
+        "coverage": 0.0,
+        "bias": -0.18325648622036056,
+        "n": 298
+      },
+      "60": {
+        "rmse": 0.14253372890336274,
+        "coverage": 0.30333333333333334,
+        "bias": -0.039898313227483086,
+        "n": 300
+      },
+      "78": {
+        "rmse": 0.19076770210251312,
+        "coverage": 0.41,
+        "bias": -0.13271628261178228,
+        "n": 300
+      },
+      "91": {
+        "rmse": 0.14040573838515805,
+        "coverage": 0.06,
+        "bias": 0.13239561880923906,
+        "n": 300
+      }
+    },
+    "nlpd_log": 3.393557681938609
+  },
+  "q_loso_calibrated": 5.435641937337868,
+  "refh_nominal": null,
+  "refh_calibrated": null,
+  "cost": {
+    "wall_seconds": 2.350306510925293,
+    "workers": 4,
+    "mean_fit_seconds": 1.275254249572754,
+    "predict_ms_per_row": 0.009369273047052505
+  },
+  "fold_info": {
+    "0": {
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": 23,
+        "n_jobs": 1
+      },
+      "sd": 0.02359878183269846
+    },
+    "60": {
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": 23,
+        "n_jobs": 1
+      },
+      "sd": 0.027471121607212528
+    },
+    "78": {
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": 23,
+        "n_jobs": 1
+      },
+      "sd": 0.02611065574454243
+    },
+    "20": {
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": 23,
+        "n_jobs": 1
+      },
+      "sd": 0.020513147407339435
+    },
+    "91": {
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": 23,
+        "n_jobs": 1
+      },
+      "sd": 0.023444556421386615
+    }
+  },
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39"
+  },
+  "code_sha256": "7972532f9b440c46beac1361361bf70a3bf173bb4aa1977822141e2fde38d8d7"
+}

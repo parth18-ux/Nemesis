@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Droplet Intelligence v3</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6577;--line:#d9dee7;--accent:#1f5fae;--warn:#a35a00;--ok:#2d7a46;--bg:#f7f8fa}
+body{font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+header{padding:18px 28px;background:#fff;border-bottom:1px solid var(--line)}h1{margin:0;font-size:20px}header p{margin:4px 0 0;color:var(--muted)}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px;padding:22px 28px}
+section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px}h2{font-size:16px;margin:0 0 10px}
+label{display:flex;justify-content:space-between;gap:10px;margin:5px 0;font-size:14px}input,select{width:150px;padding:3px 6px;border:1px solid var(--line);border-radius:4px}
+button{background:var(--accent);color:#fff;border:0;border-radius:5px;padding:7px 14px;margin-top:8px;cursor:pointer}
+.big{font-size:30px;font-weight:600}.muted{color:var(--muted);font-size:13px}.warn{color:var(--warn)}.ok{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+ul{padding-left:18px;margin:6px 0}
+</style></head><body>
+<header><h1>Droplet Intelligence v3 <span class="muted" id="ver"></span></h1>
+<p>Maximum spreading on laser textured surfaces: calibrated intervals, SEM measured descriptors, reliability reasons, surface comparison, design and next experiment suggestions. Research system: read the reliability notes.</p></header>
+<main>
+<section><h2>Predict</h2>
+<label>Surface <select id="surface"></select></label>
+<label>Fluid preset <select id="fluid"><option value="997.24,0.000944,0.07246">Water</option><option value="1050,0.0018,0.0713">20 wt% glycerol</option><option value="1155,0.011,0.0672">60 wt% glycerol</option><option value="1203,0.045,0.0662">78 wt% glycerol</option><option value="1231,0.15,0.0657">91 wt% glycerol</option></select></label>
+<label>Diameter D₀ (mm) <input id="D" type="number" step="0.01" value="2.40"></label>
+<label>Velocity V (m/s) <input id="V" type="number" step="0.01" value="1.20"></label>
+<label>Advancing CA, optional (°) <input id="th" type="number" step="0.1" placeholder="not supplied"></label>
+<button id="go">Predict</button>
+<div id="out" style="margin-top:12px"></div></section>
+<section><h2>Compare all surfaces at these conditions</h2>
+<label>Objective <select id="obj"><option value="max">Largest spreading</option><option value="min">Smallest spreading</option></select></label>
+<button id="cmp">Compare</button><div id="cmpout"></div></section>
+<section><h2>Robust design over all five fluids</h2><p class="muted">Ranks grid designs inside the fabricated 50 to 800 µm range. Unmade spacings use plateau fractions interpolated between measured surfaces.</p>
+<label>Objective <select id="dobj"><option value="min">Minimise worst case spreading</option><option value="max">Maximise worst case spreading</option></select></label>
+<button id="des">Rank designs</button><div id="desout"></div></section>
+<section><h2>Next experiments</h2><p class="muted">Candidate new surfaces ranked by expected reduction of model variance over the design domain (integrated variance reduction).</p>
+<button id="rec">Recommend</button><div id="recout"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fluids=[...$('fluid').options].map(o=>o.value.split(',').map(Number)).map(([rho,mu,sigma])=>({rho,mu,sigma}));
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+function cond(){const [rho,mu,sigma]=$('fluid').value.split(',').map(Number);const c={D_mm:+$('D').value,V:+$('V').value,rho,mu,sigma};return c}
+api('/api/v3/metadata').then(m=>{$('ver').textContent='model '+m.version;for(const s of Object.keys(m.surfaces)){const o=document.createElement('option');o.textContent=s;o.value=s;if(s==='D200')o.selected=true;$('surface').append(o)}});
+$('go').onclick=async()=>{try{const p={...cond(),surface:$('surface').value};if($('th').value)p.theta_adv=+$('th').value;const r=await api('/api/v3/predict',p);
+const ok=r.reliability.status==='within_validated_domain';
+$('out').innerHTML=`<div class="big">β<sub>max</sub> ${r.beta_max.toFixed(3)}</div><div>90% interval ${r.interval90.lower.toFixed(3)} to ${r.interval90.upper.toFixed(3)} <span class="muted">(${esc(r.interval90.method)})</span></div>
+<div class="${ok?'ok':'warn'}">${ok?'Within validated domain':'Use with care'}</div><ul>${r.reliability.reasons.map(x=>`<li class="muted">${esc(x)}</li>`).join('')}</ul>
+<div class="muted">Re ${r.physics.Re.toFixed(0)}, We ${r.physics.We.toFixed(1)}, Oh ${r.physics.Oh.toFixed(4)}, φ ${r.descriptors.phi.toFixed(3)} ± ${r.descriptors.phi_sd.toFixed(3)} (${esc(r.descriptors.provenance.phi)})</div>
+<div class="muted">Local sensitivity, % change in β per +10% input: ${Object.entries(r.sensitivity_pct_per_10pct).map(([k,v])=>esc(k)+' '+v.toFixed(2)).join(', ')}. Sensitivity is model behaviour, not causation.</div>`}catch(e){$('out').innerHTML='<span class="warn">'+esc(e.message)+'</span>'}};
+$('cmp').onclick=async()=>{const s=[...$('surface').options].map(o=>o.value);try{const r=await api('/api/v3/compare',{conditions:cond(),surfaces:s,objective:$('obj').value});
+$('cmpout').innerHTML='<table><tr><th>Surface</th><th>β</th><th>90% interval</th><th>Status</th></tr>'+r.map(x=>`<tr><td>${esc(x.surface)}</td><td>${x.beta_max.toFixed(3)}</td><td>${x.interval90.lower.toFixed(3)} to ${x.interval90.upper.toFixed(3)}</td><td>${esc(x.reliability)}</td></tr>`).join('')+'</table>'}catch(e){$('cmpout').textContent=e.message}};
+$('des').onclick=async()=>{try{const r=await api('/api/v3/design',{fluids,V:+$('V').value,D_mm:+$('D').value,objective:$('dobj').value});
+$('desout').innerHTML='<table><tr><th>Design</th><th>φ</th><th>β range over fluids</th><th>Note</th></tr>'+r.map(x=>`<tr><td>${esc(x.depth_group)} ${x.spacing_um.toFixed(0)} µm</td><td>${x.phi_interpolated.toFixed(2)}</td><td>${Math.min(...x.beta_per_fluid).toFixed(2)} to ${Math.max(...x.beta_per_fluid).toFixed(2)}</td><td class="muted">${esc(x.note)}</td></tr>`).join('')+'</table>'}catch(e){$('desout').textContent=e.message}};
+$('rec').onclick=async()=>{try{const r=await api('/api/v3/recommend');$('recout').innerHTML='<table><tr><th>Design</th><th>Variance reduction</th></tr>'+r.map(x=>`<tr><td>${esc(x.design)}<div class="muted">${esc(x.why)}</div></td><td>${x.variance_reduction_pct.toFixed(1)}%</td></tr>`).join('')+'</table>'}catch(e){$('recout').textContent=e.message}};
+</script></body></html>

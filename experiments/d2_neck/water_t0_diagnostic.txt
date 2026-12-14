@@ -1,0 +1,4 @@
+0 5e-05 15 mean rel 4.40% max abs 9.50%
+5e-05 0.0001 19 mean rel 1.60% max abs 2.24%
+0.0001 1 152 mean rel 0.24% max abs 1.19%
+best-matching t0 frame (diagnostic, uses published): 474.70000000000107 mean abs log err 0.0015437022849909459

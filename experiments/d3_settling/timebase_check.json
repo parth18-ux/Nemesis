@@ -1,0 +1,14 @@
+{
+ "DROP019": null,
+ "DROP020": null,
+ "DROP021": {
+  "frames_used": 12,
+  "a_px_per_frame2": -0.06446891342614526,
+  "px_per_mm": 13.319014582333574,
+  "d_px": 57.0,
+  "implied_fps": null
+ },
+ "DROP022": null,
+ "DROP023": null,
+ "DROP024": null
+}

@@ -7,3 +7,7 @@ Status: NO RESULT TO REPORT. Open problems found so far:
 3. Dropper scale calibration (outer width vs authors' caliper fit) works on 5 of 14 videos (13 to 21 px/mm); tip finding fails on the rest.
 4. Tracking: mercury highlights split drops; detached drop tracks are fragmentary.
 Next: ask authors or check MPEG conversions (25 fps from hsv) to infer export frame step; fix tip detection; then compare.
+
+## 14 Dec evening: time base check (failed)
+Idea: infer frame rate from early free fall of the main drop in water (g' = g (rho_Hg - rho_w)/(rho_Hg + rho_w/2), drag neglected), independent of the drag laws under test.
+Result: scale + track found on 1 of 6 water videos (DROP021) and its fitted acceleration is negative, so no frame rate could be inferred (timebase_check.json). Tip finding and main drop tracking must be fixed first.

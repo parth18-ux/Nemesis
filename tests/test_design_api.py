@@ -14,14 +14,14 @@ def c():
     with TestClient(app) as client: yield client
 
 def test_compare_matches_predict_and_ranks(c):
-    rows = c.post('/api/compare', json=W).json()
+    rows = c.post('/api/rank', json=W).json()
     b = [r['beta_max'] for r in rows]; assert b == sorted(b, reverse=True) and len(rows) == 13
     d200 = next(r for r in rows if r['surface'] == 'D200')
-    assert d200['beta_max'] == pytest.approx(c.post('/api/predict', json=W | {'surface': 'D200'}).json()['beta_max'], rel=1e-12)
+    assert d200['beta_max'] == pytest.approx(c.post('/api/predict', json=W | {'model': 'unified_laan', 'surface': 'D200'}).json()['beta_max'], rel=1e-12)
     assert next(r for r in rows if r['surface'] == 'REF-H')['reliability'] == 'outside_validated_domain'
-    lo = c.post('/api/compare', json=W | {'surfaces': ['D50', 'S800'], 'objective': 'min'}).json()
+    lo = c.post('/api/rank', json=W | {'surfaces': ['D50', 'S800'], 'objective': 'min'}).json()
     assert [r['surface'] for r in lo] == sorted(['D50', 'S800'], key=lambda s: next(r['beta_max'] for r in rows if r['surface'] == s))
-    assert c.post('/api/compare', json=W | {'surfaces': ['nope']}).status_code == 422
+    assert c.post('/api/rank', json=W | {'surfaces': ['nope']}).status_code == 422
 
 def test_design_grid(c):
     rows = c.post('/api/design', json={'fluids': [{k: W[k] for k in ('rho', 'mu', 'sigma')}, GLY], 'V': 1.2, 'D_mm': 2.4}).json()

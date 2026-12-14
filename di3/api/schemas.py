@@ -74,6 +74,21 @@ class RecommendIn(BaseModel):
         if any(v <= 0 for v in self.cost.values()): raise ValueError('cost must be positive')
         return self
 
+V21_MODELS = ('baseline', 'matern52', 'structured', 'physics_residual', 'sem_gp')
+ModelName = Literal['baseline', 'matern52', 'structured', 'physics_residual', 'sem_gp', 'unified_laan']
+
+class ImpactIn(Fluid):
+    """v2.1 request fields; spacing/depth/phi/texvol for surface="custom" (v2.1), phi/depth_um/phi_sd/theta_adv for unified_laan."""
+    surface: str = 'D200'
+    model: ModelName = 'baseline'
+    spacing: Optional[float] = Field(None, gt=0, le=1e4); depth: Optional[float] = Field(None, ge=0, le=1e3)
+    phi: Optional[float] = Field(None, ge=0, le=1); texvol: Optional[float] = Field(None, ge=0, le=1e3)
+    phi_sd: Optional[float] = Field(None, ge=0, le=1); depth_um: Optional[float] = Field(None, ge=0, le=1000); theta_adv: Optional[float] = Field(None, gt=0, le=180)
+
+class ModelsIn(ImpactIn):
+    model: ModelName = 'baseline'
+    models: list[ModelName] = Field(default_factory=lambda: [*V21_MODELS, 'unified_laan'], min_length=1, max_length=6)
+
 class Interval(BaseModel):
     lower: float; upper: float; q: float; method: str
 

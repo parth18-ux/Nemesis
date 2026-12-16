@@ -93,3 +93,10 @@ def test_compare_metadata_results_data(c):
     assert j['total'] == 125 and len(j['rows']) == 5 and j['rows'][0]['beta'] >= j['rows'][-1]['beta']
     assert c.get('/api/data').json()['total'] == 1623
     r = c.post('/api/predict', content='x', headers={'content-type': 'text/plain'}); assert r.status_code in (415, 422) and 'x-request-id' in r.headers
+
+
+def test_wettability_alias_and_card(c):
+    j = c.post('/api/wettability', json=WATER | {'theta_adv': 160}).json()
+    assert j['interval90']['lower'] < j['beta_max'] < j['interval90']['upper'] and 'beta_pasandideh_fard' in j['physics']
+    assert c.post('/api/wettability', json=WATER).status_code == 422
+    assert 'loso_rmse' in c.get('/api/models').json()['wettability']['evidence']

@@ -144,7 +144,7 @@
   th { font-family: var(--font-mono); font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--faint); white-space: nowrap; }
   td { padding: 10px 14px; border-bottom: 1px solid var(--faint); white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
-  td.sel { color: var(--accent); font-weight: 700; }
+  td.sel { color: var(--accent); font-weight: 700; } td.ok { color: var(--ok); } td.warn { color: var(--warn); }
   .filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
   .filters .field { min-width: 160px; }
   .pager { display: flex; gap: 12px; align-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
@@ -203,14 +203,14 @@
 <header class="header">
   <a class="logo" href="#top">DROPLET</a>
   <nav class="nav-desktop" aria-label="Sections">
-    <a href="#lab">Predict</a><a href="#wettability">Wettability</a><a href="#upload">Your image</a><a href="#video">Video</a><a href="#evaluate">Evaluate</a><a href="#data">Data</a><a href="#sem">SEM</a><a href="#method">Method</a>
+    <a href="#lab">Predict</a><a href="#wettability">Wettability</a><a href="#design">Design</a><a href="#upload">Your image</a><a href="#video">Video</a><a href="#evaluate">Evaluate</a><a href="#data">Data</a><a href="#sem">SEM</a><a href="#method">Method</a>
   </nav>
   <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </header>
 
 <aside class="drawer" id="drawer" aria-label="Menu">
   <button class="close" id="close" aria-label="Close menu">&times;</button>
-  <a href="#lab">Predict and compare</a><a href="#wettability">Wettability model</a><a href="#upload">Evaluate your own SEM image</a><a href="#video">Measure an impact video</a><a href="#results">Model ranking</a><a href="#trust">Calibration</a><a href="#evaluate">Model evaluation</a><a href="#data">Experimental data</a><a href="#surfaces">Surfaces</a><a href="#sem">SEM image model</a><a href="#method">Architecture and limits</a>
+  <a href="#lab">Predict and compare</a><a href="#wettability">Wettability model</a><a href="#design">Inverse design</a><a href="#upload">Evaluate your own SEM image</a><a href="#video">Measure an impact video</a><a href="#results">Model ranking</a><a href="#trust">Calibration</a><a href="#evaluate">Model evaluation</a><a href="#data">Experimental data</a><a href="#surfaces">Surfaces</a><a href="#sem">SEM image model</a><a href="#method">Architecture and limits</a>
 </aside>
 
 <section class="section hero tall" id="top">
@@ -301,6 +301,34 @@
       <div><div class="panel-title">Limits</div><ul class="list" id="w-limits"></ul></div>
     </div>
     <div class="tbl" id="w-table"></div>
+  </div>
+</section>
+
+<section class="plain" id="design">
+  <div class="inner">
+    <div class="head-row">
+      <div><div class="eyebrow">New in 3.0 · inverse design</div><h2>Pick the spread, get the surface</h2></div>
+      <p class="lede">Set the spreading you want and the fluid. The baseline GP searches every surface across the measured velocity range, here in your browser, and ranks the textures and speeds that reach it. Each answer keeps its 90% interval and its reliability check.</p>
+    </div>
+    <form class="lab" id="g-form" novalidate>
+      <div class="controls">
+        <div class="field"><label for="g-target">Target β<sub>max</sub></label>
+          <div class="vrow"><input type="range" id="g-tslide" min="1.3" max="3.6" step="0.01" value="2.5" aria-label="Target slider"><input type="number" id="g-target" min="1" max="5" step="0.01" value="2.5"></div></div>
+        <div class="field"><label for="g-fluid">Fluid</label>
+          <select id="g-fluid"><option value="0">Water</option><option value="20">20 wt% glycerol</option><option value="60">60 wt% glycerol</option><option value="78">78 wt% glycerol</option><option value="91">91 wt% glycerol</option></select></div>
+        <div class="field"><label for="g-d">Drop diameter D<sub>0</sub>, mm</label><input type="number" id="g-d" min="0.5" max="6" step="0.01" value="2.5"></div>
+        <label class="check" for="g-refh"><input type="checkbox" id="g-refh"><span>Include the smooth plate REF-H (its interval undercovers)</span></label>
+        <p class="note" id="g-note"></p>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="big">
+          <div class="beta"><small>BEST MATCH · SURFACE AT VELOCITY</small><span id="g-best">…</span></div>
+          <div style="display:grid;gap:10px"><div class="lbl">Predicted β<sub>max</sub>, 90% interval</div><div style="font-family:var(--font-head);font-weight:700;font-size:28px;font-variant-numeric:tabular-nums" id="g-int">loading model</div><span class="chip ok" id="g-status" hidden></span></div>
+        </div>
+        <div class="chart" id="g-chart" role="img" aria-label="Predicted spreading against velocity for every surface, with the target line"></div>
+        <div class="tbl" id="g-table"></div>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -492,7 +520,7 @@ python -m droplet.serve --port 8000</pre></div>
 </footer>
 
 <script type="module">
-import { GP } from './engine.mjs';
+import { GP, featureVector } from './engine.mjs';
 import { decodeFile, roughness, phiFrom, loadImageGP } from './imagereader.mjs';
 import { grabFrames, analyse as analyseVideo } from './video.mjs';
 const $ = id => document.getElementById(id);
@@ -590,7 +618,7 @@ async function init() {
     $('h-loso').textContent = fmt(b.loso, 3); $('h-refh').textContent = fmt(stats.refh_mape, 1) + '%';
     $('h-cov').textContent = fmt(b.loso_cov * 100, 1) + '%'; $('ver').textContent = '3.0 (model v' + release.version + ')';
     $('surface').innerHTML = ORDER.map(k => `<option value="${k}"${k === 'D200' ? ' selected' : ''}>${k}${k === 'REF-H' ? ' (smooth plate)' : ` (${stats.surfaces[k].spacing} µm, ${stats.surfaces[k].depth > 15 ? 'deep' : 'shallow'})`}</option>`).join('');
-    gallery(); mark(); fluidNote(); wInit();
+    gallery(); mark(); fluidNote(); wInit(); gRun();
     const zoo = stats.zoo.filter(z => z.loso < .12);
     bars($('zoo'), zoo.map((z, i) => ({ label: z.name, value: z.loso, text: fmt(z.loso, 3), hi: i === 0 })), Math.max(...zoo.map(z => z.loso)) * 1.05);
     const lab = g => g === 0 ? 'Water' : `${g} wt% glycerol`;
@@ -726,6 +754,54 @@ $('w-vslide').oninput = () => { $('w-v').value = $('w-vslide').value; wLater(); 
 $('w-v').oninput = () => { $('w-vslide').value = $('w-v').value; wLater(); };
 $('w-fluid').onchange = () => { $('w-custom').hidden = $('w-fluid').value !== 'custom'; wLater(); };
 ['w-d', 'w-rho', 'w-mu', 'w-sigma'].forEach(i => $(i).oninput = wLater);
+
+// ---------- Inverse design (baseline GP, in the browser) ----------
+let gTimer = null;
+async function gRun() {
+  const m = await loadModel('baseline'), target = Number($('g-target').value), f = release.fluids[$('g-fluid').value], D_mm = Number($('g-d').value);
+  if (!(target > 0) || !(D_mm > 0)) return;
+  const [vlo, vhi] = release.support.V, n = 124, Vs = Array.from({ length: n }, (_, i) => vlo + (vhi - vlo) * i / (n - 1));
+  const surfs = ORDER.filter(k => k !== 'REF-H' || $('g-refh').checked), lt = Math.log(target), curves = {}, rows = [];
+  for (const k of surfs) {
+    const mus = Vs.map(V => m.posterior(featureVector({ D_mm, V, ...f, surface: k }, release), false).mu);
+    curves[k] = mus.map(Math.exp);
+    let i = 0; mus.forEach((u, j) => { if (Math.abs(u - lt) < Math.abs(mus[i] - lt)) i = j; });
+    const reached = Math.min(...mus) <= lt && lt <= Math.max(...mus), V = Number(Vs[i].toFixed(2)), q = m.predict({ D_mm, V, ...f, surface: k }, release);
+    rows.push({ k, V, q, reached, width: q.interval.upper - q.interval.lower, ok: q.reliability.status === 'within_measured_support' });
+  }
+  rows.sort((a, b) => (b.reached - a.reached) || (b.ok - a.ok) || (a.width - b.width));
+  const best = rows[0];
+  $('g-best').textContent = best.reached ? `${best.k} · ${fmt(best.V, 2)}` : 'none';
+  $('g-best').style.fontSize = 'clamp(48px, 7vw, 96px)';
+  $('g-int').textContent = best.reached ? `${fmt(best.q.beta_max, 3)} · ${fmt(best.q.interval.lower, 2)} to ${fmt(best.q.interval.upper, 2)}` : 'no surface reaches this target in the measured range';
+  const st = $('g-status'); st.hidden = false; st.className = 'chip ' + (best.reached && best.ok ? 'ok' : 'warn');
+  st.textContent = !best.reached ? 'Outside measured range' : best.ok ? 'Within measured range' : 'Extrapolation';
+  $('g-note').textContent = `Velocity searched from ${fmt(vlo, 2)} to ${fmt(vhi, 2)} m/s, the measured range. Ranking: target reached, then within range, then the narrowest interval. Velocity in m/s.`;
+  $('g-table').innerHTML = table(['Rank', 'Surface', 'V, m/s', 'β_max', '90% interval', 'Status'], rows.map((r, i) => [i + 1, r.k, fmt(r.V, 2), fmt(r.q.beta_max, 3), `${fmt(r.q.interval.lower, 2)} to ${fmt(r.q.interval.upper, 2)}`,
+    { cls: r.reached && r.ok ? 'ok' : 'warn', v: !r.reached ? 'target not reached' : r.ok ? 'within range' : r.q.reliability.reasons.join('; ') }]));
+  gChart(Vs, curves, target, rows.slice(0, 3).filter(r => r.reached).map(r => r.k), best);
+}
+function gChart(Vs, curves, target, top, best) {
+  const W = 760, H = 300, l = 52, r = 64, t = 16, b = 46, all = Object.values(curves).flat().concat(target);
+  const x0 = Vs[0], x1 = Vs.at(-1), y0 = Math.min(...all) * .97, y1 = Math.max(...all) * 1.03;
+  const X = v => l + (v - x0) / (x1 - x0) * (W - l - r), Y = v => H - b - (v - y0) / (y1 - y0) * (H - t - b), mono = 'font-size="11" font-family="IBM Plex Mono, monospace"';
+  let s = '';
+  for (let i = 0; i <= 4; i++) { const v = y0 + (y1 - y0) * i / 4; s += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--faint)"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end" fill="var(--muted)" ${mono}>${fmt(v, 2)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const v = x0 + (x1 - x0) * i / 4; s += `<text x="${X(v)}" y="${H - b + 18}" text-anchor="middle" fill="var(--muted)" ${mono}>${fmt(v, 2)}</text>`; }
+  for (const [k, c] of Object.entries(curves)) {
+    const hi = top.includes(k), d = c.map((v, i) => `${i ? 'L' : 'M'}${X(Vs[i]).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    s += `<path d="${d}" fill="none" stroke="${hi ? 'var(--accent)' : 'var(--faint)'}" stroke-width="${hi ? 2.5 : 1.2}"/>`;
+    if (k === top[0]) s += `<text x="${W - r + 6}" y="${Y(c.at(-1)) + 4}" fill="var(--accent)" ${mono}>${k}</text>`;
+  }
+  s += `<line x1="${l}" x2="${W - r}" y1="${Y(target)}" y2="${Y(target)}" stroke="var(--warn)" stroke-dasharray="6 5"/><text x="${l + 6}" y="${Y(target) - 6}" fill="var(--warn)" ${mono}>TARGET ${fmt(target, 2)}</text>`;
+  if (best.reached) s += `<circle cx="${X(best.V)}" cy="${Y(best.q.beta_max)}" r="6" fill="var(--fg)" stroke="var(--bg)" stroke-width="2"/>`;
+  s += `<text x="${(W + l - r) / 2}" y="${H - 6}" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="IBM Plex Mono, monospace">IMPACT VELOCITY, m/s</text>`;
+  $('g-chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
+const gLater = () => { clearTimeout(gTimer); gTimer = setTimeout(gRun, 60); };
+$('g-tslide').oninput = () => { $('g-target').value = $('g-tslide').value; gLater(); };
+$('g-target').oninput = () => { $('g-tslide').value = $('g-target').value; gLater(); };
+['g-fluid', 'g-d', 'g-refh'].forEach(i => $(i).oninput = $(i).onchange = gLater);
 
 // ---------- Your image ----------
 let imgGP = null, imgMeta = null, upImg = null, upMap = null, upPhi = null;

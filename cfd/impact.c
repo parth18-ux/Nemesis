@@ -67,6 +67,7 @@ event track (i += 2) {
     if (f[] > 1e-3 && f[] < 1. - 1e-3 && y + Delta/2. > r)
       r = y + Delta*(f[] - 0.5);
   if (2.*r > betamax) betamax = 2.*r, tmax = t;
+  fprintf (stderr, "D %g %g\n", t, 2.*r);  // spreading diameter D/D0 over time, read by di3/jobs.py
   if (lnLl > 0 || thetar != theta0) {
     double rc = 0;  // wetted radius: interface cells touching the wall
     foreach (reduction(max:rc))

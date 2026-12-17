@@ -203,14 +203,14 @@
 <header class="header">
   <a class="logo" href="#top">DROPLET</a>
   <nav class="nav-desktop" aria-label="Sections">
-    <a href="#lab">Predict</a><a href="#wettability">Wettability</a><a href="#design">Design</a><a href="#upload">Your image</a><a href="#video">Video</a><a href="#evaluate">Evaluate</a><a href="#data">Data</a><a href="#sem">SEM</a><a href="#method">Method</a>
+    <a href="#lab">Predict</a><a href="#wettability">Wettability</a><a href="#design">Design</a><a href="#cfd">CFD</a><a href="#upload">Your image</a><a href="#video">Video</a><a href="#evaluate">Evaluate</a><a href="#data">Data</a><a href="#sem">SEM</a><a href="#method">Method</a>
   </nav>
   <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </header>
 
 <aside class="drawer" id="drawer" aria-label="Menu">
   <button class="close" id="close" aria-label="Close menu">&times;</button>
-  <a href="#lab">Predict and compare</a><a href="#wettability">Wettability model</a><a href="#design">Inverse design</a><a href="#upload">Evaluate your own SEM image</a><a href="#video">Measure an impact video</a><a href="#results">Model ranking</a><a href="#trust">Calibration</a><a href="#evaluate">Model evaluation</a><a href="#data">Experimental data</a><a href="#surfaces">Surfaces</a><a href="#sem">SEM image model</a><a href="#method">Architecture and limits</a>
+  <a href="#lab">Predict and compare</a><a href="#wettability">Wettability model</a><a href="#design">Inverse design</a><a href="#cfd">CFD jobs</a><a href="#upload">Evaluate your own SEM image</a><a href="#video">Measure an impact video</a><a href="#results">Model ranking</a><a href="#trust">Calibration</a><a href="#evaluate">Model evaluation</a><a href="#data">Experimental data</a><a href="#surfaces">Surfaces</a><a href="#sem">SEM image model</a><a href="#method">Architecture and limits</a>
 </aside>
 
 <section class="section hero tall" id="top">
@@ -327,6 +327,47 @@
         </div>
         <div class="chart" id="g-chart" role="img" aria-label="Predicted spreading against velocity for every surface, with the target line"></div>
         <div class="tbl" id="g-table"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="plain" id="cfd">
+  <div class="inner">
+    <div class="head-row">
+      <div><div class="eyebrow">New in 3.0 · simulation, not measurement</div><h2>Run the impact in CFD</h2></div>
+      <p class="lede">An axisymmetric Basilisk VOF simulation of the drop hitting a smooth wall, with a static or Cox-Voinov dynamic contact angle. Jobs run in the background on a local install. The result is plotted as D/D<sub>0</sub> over time against the wettability GP and its 90% interval. Simulated values are labelled as such and never mixed with the measured data.</p>
+    </div>
+    <form class="lab" id="c-form" novalidate>
+      <div class="controls">
+        <div class="field"><label for="c-fluid">Fluid</label>
+          <select id="c-fluid"><option value="0">Water</option><option value="20">20 wt% glycerol</option><option value="60">60 wt% glycerol</option><option value="78">78 wt% glycerol</option><option value="91">91 wt% glycerol</option></select></div>
+        <div class="pair">
+          <div class="field"><label for="c-v">V, m/s</label><input type="number" id="c-v" value="1.2" min="0.1" max="10" step="0.01"></div>
+          <div class="field"><label for="c-d">D<sub>0</sub>, mm</label><input type="number" id="c-d" value="2.5" min="0.5" max="6" step="0.01"></div>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="c-th">Advancing angle, °</label><input type="number" id="c-th" value="160" min="31" max="180" step="1"></div>
+          <div class="field"><label for="c-thr">Receding angle, °</label><input type="number" id="c-thr" min="1" max="180" step="1" placeholder="same"></div>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="c-ln">Cox-Voinov ln(L/l)</label><input type="number" id="c-ln" value="0" min="0" max="20" step="0.5"></div>
+          <div class="field"><label for="c-level">Grid level</label><select id="c-level"><option>7</option><option selected>8</option><option>9</option></select></div>
+        </div>
+        <div class="field"><label for="c-tend">End time, units of D<sub>0</sub>/V</label><input type="number" id="c-tend" value="4" min="0.5" max="10" step="0.5"></div>
+        <div><button type="submit" class="btn sm" id="c-submit">Submit CFD job</button></div>
+        <p class="note">ln(L/l) = 0 keeps the angle static. Level 8 is the setting of the earlier CFD study; level 6 and below proved unreliable. A level 8 run takes seconds to minutes.</p>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div class="big">
+          <div class="beta"><small>SIMULATED β<sub>max</sub> · CFD</small><span id="c-beta">—</span></div>
+          <div style="display:grid;gap:10px"><div class="lbl">Wettability GP, 90% interval</div><div style="font-family:var(--font-head);font-weight:700;font-size:28px;font-variant-numeric:tabular-nums" id="c-gp">pick a job</div><span class="chip ok" id="c-status" hidden></span></div>
+        </div>
+        <p class="err" id="c-err" hidden></p>
+        <div class="stats" id="c-stats"></div>
+        <div class="chart" id="c-chart" role="img" aria-label="Simulated spreading diameter over time against the GP interval"></div>
+        <div class="panel-title">Jobs</div>
+        <div class="tbl" id="c-jobs"><p class="note">No jobs yet.</p></div>
       </div>
     </form>
   </div>
@@ -618,7 +659,7 @@ async function init() {
     $('h-loso').textContent = fmt(b.loso, 3); $('h-refh').textContent = fmt(stats.refh_mape, 1) + '%';
     $('h-cov').textContent = fmt(b.loso_cov * 100, 1) + '%'; $('ver').textContent = '3.0 (model v' + release.version + ')';
     $('surface').innerHTML = ORDER.map(k => `<option value="${k}"${k === 'D200' ? ' selected' : ''}>${k}${k === 'REF-H' ? ' (smooth plate)' : ` (${stats.surfaces[k].spacing} µm, ${stats.surfaces[k].depth > 15 ? 'deep' : 'shallow'})`}</option>`).join('');
-    gallery(); mark(); fluidNote(); wInit(); gRun();
+    gallery(); mark(); fluidNote(); wInit(); gRun(); cJobs();
     const zoo = stats.zoo.filter(z => z.loso < .12);
     bars($('zoo'), zoo.map((z, i) => ({ label: z.name, value: z.loso, text: fmt(z.loso, 3), hi: i === 0 })), Math.max(...zoo.map(z => z.loso)) * 1.05);
     const lab = g => g === 0 ? 'Water' : `${g} wt% glycerol`;
@@ -802,6 +843,53 @@ const gLater = () => { clearTimeout(gTimer); gTimer = setTimeout(gRun, 60); };
 $('g-tslide').oninput = () => { $('g-target').value = $('g-tslide').value; gLater(); };
 $('g-target').oninput = () => { $('g-tslide').value = $('g-target').value; gLater(); };
 ['g-fluid', 'g-d', 'g-refh'].forEach(i => $(i).oninput = $(i).onchange = gLater);
+
+// ---------- CFD jobs (server, local install only) ----------
+let cPoll = null, cSel = null;
+const cBody = () => { const b = { D_mm: Number($('c-d').value), V: Number($('c-v').value), ...release.fluids[$('c-fluid').value], theta: Number($('c-th').value), level: Number($('c-level').value), t_end: Number($('c-tend').value), ln_ratio: Number($('c-ln').value) }; if ($('c-thr').value) b.theta_rec = Number($('c-thr').value); return b; };
+$('c-form').onsubmit = async e => {
+  e.preventDefault(); $('c-err').hidden = true;
+  try {
+    const r = await fetch('/api/cfd', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cBody()) }), j = await r.json();
+    if (r.status === 503) throw new Error('The CFD solver is not available on this server (the public site cannot run it). On your own computer: python -m di3.cli cfd-build, then python -m di3.cli worker and python -m di3.cli serve.');
+    if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : (j.detail?.[0]?.msg || j.error));
+    cSel = j.id; cJobs();
+  } catch (err) { $('c-err').hidden = false; $('c-err').textContent = err.message; }
+};
+async function cJobs() {
+  let jobs; try { const r = await fetch('/api/cfd/jobs'); if (!r.ok) return; jobs = await r.json(); } catch (e) { return; }
+  if (!jobs.length) return;
+  $('c-jobs').innerHTML = table(['Job', 'Status', 'V, m/s', 'θ, °', 'β_max', 'Submitted'], jobs.map(j => [`<button type="button" class="btn sm" data-job="${j.id}">${j.id.slice(0, 6)}</button>`,
+    { cls: j.status === 'done' ? 'ok' : j.status === 'failed' ? 'warn' : '', v: j.status }, fmt(j.params.V, 2), fmt(j.params.theta, 0), j.result ? fmt(j.result.beta_max, 3) : '', new Date(j.created * 1000).toLocaleString()]));
+  $('c-jobs').querySelectorAll('[data-job]').forEach(b => b.onclick = () => { cSel = b.dataset.job; cShow(); });
+  clearTimeout(cPoll); if (jobs.some(j => j.status === 'queued' || j.status === 'running')) cPoll = setTimeout(cJobs, 3000);
+  if (cSel) cShow();
+}
+async function cShow() {
+  const j = await fetch(`/api/cfd/${cSel}`).then(r => r.json()), st = $('c-status'); st.hidden = false;
+  st.className = 'chip ' + (j.status === 'done' ? 'ok' : 'warn'); st.textContent = j.status === 'done' ? 'Simulated' : j.status;
+  $('c-err').hidden = j.status !== 'failed'; if (j.status === 'failed') $('c-err').textContent = j.error;
+  if (j.status !== 'done') { $('c-beta').textContent = '—'; return; }
+  const r = j.result, p = j.params;
+  $('c-beta').textContent = fmt(r.beta_max, 3);
+  $('c-stats').innerHTML = `<div><b>Re</b><span>${fmt(r.Re, 0)}</span></div><div><b>We</b><span>${fmt(r.We, 1)}</span></div><div><b>θ, °</b><span>${fmt(p.theta, 0)}</span></div><div><b>t at β_max, D₀/V</b><span>${fmt(r.t_max, 2)}</span></div><div><b>Grid level</b><span>${p.level}</span></div>`;
+  let gp = null; try { gp = await wPost({ D_mm: p.D_mm, V: p.V, rho: p.rho, mu: p.mu, sigma: p.sigma, theta_adv: p.theta }); } catch (e) {}
+  $('c-gp').textContent = gp ? `${fmt(gp.beta_max, 3)} · ${fmt(gp.interval90.lower, 2)} to ${fmt(gp.interval90.upper, 2)}` : 'not available';
+  cChart(r.series, gp);
+}
+function cChart(sr, gp) {
+  if (!sr || !sr.t.length) { $('c-chart').innerHTML = '<p class="note">This job has no time series (run before 3.0).</p>'; return; }
+  const W = 760, H = 300, l = 52, r = 18, t = 16, b = 46, mono = 'font-size="11" font-family="IBM Plex Mono, monospace"';
+  const ys = sr.D_D0.concat(gp ? [gp.interval90.lower, gp.interval90.upper] : []), x1 = Math.max(...sr.t), y0 = Math.min(...ys) * .95, y1 = Math.max(...ys) * 1.03;
+  const X = v => l + v / x1 * (W - l - r), Y = v => H - b - (v - y0) / (y1 - y0) * (H - t - b);
+  let s = '';
+  for (let i = 0; i <= 4; i++) { const v = y0 + (y1 - y0) * i / 4; s += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--faint)"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end" fill="var(--muted)" ${mono}>${fmt(v, 2)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const v = x1 * i / 4; s += `<text x="${X(v)}" y="${H - b + 18}" text-anchor="middle" fill="var(--muted)" ${mono}>${fmt(v, 1)}</text>`; }
+  if (gp) s += `<rect x="${l}" width="${W - l - r}" y="${Y(gp.interval90.upper)}" height="${Y(gp.interval90.lower) - Y(gp.interval90.upper)}" fill="var(--band)"/><line x1="${l}" x2="${W - r}" y1="${Y(gp.beta_max)}" y2="${Y(gp.beta_max)}" stroke="var(--accent)" stroke-width="2"/><text x="${W - r - 4}" y="${Y(gp.interval90.upper) - 6}" text-anchor="end" fill="var(--accent)" ${mono}>GP β_max AND 90% INTERVAL</text>`;
+  s += `<path d="${sr.t.map((v, i) => `${i ? 'L' : 'M'}${X(v).toFixed(1)},${Y(sr.D_D0[i]).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--fg)" stroke-width="2"/>`;
+  s += `<text x="${(W + l) / 2}" y="${H - 6}" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="IBM Plex Mono, monospace">TIME, D₀/V · WHITE: SIMULATED D/D₀</text>`;
+  $('c-chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
 
 // ---------- Your image ----------
 let imgGP = null, imgMeta = null, upImg = null, upMap = null, upPhi = null;

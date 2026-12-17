@@ -67,9 +67,14 @@ def run_cfd(rid, params):
     _set(rid, status='running'); n = cfd_numbers(**params)
     try:
         p = subprocess.run([CFD_BIN, *map(str, n['args'])], capture_output=True, text=True, timeout=3 * 3600)
+        log = p.stderr
         f = p.stdout.strip().splitlines()[-1].split()  # last line: Re We theta level beta_max t_max
+        ts = [tuple(map(float, x.split()[1:3])) for x in log.splitlines() if x.startswith('D ')]
+        ts = ts[::max(1, len(ts) // 300)]  # about 300 points is enough for the plot
         res = {'beta_max': float(f[4]), 't_max': float(f[5]), 'Re': n['Re'], 'We': n['We'], 'kind': 'simulated',
+               'series': {'t': [a for a, _ in ts], 'D_D0': [b for _, b in ts]}, 'time_unit': 'D0/V',
                'solver': 'Basilisk axisymmetric VOF, ' + ('Cox-Voinov dynamic angle' if params.get('ln_ratio') else 'static contact angle')}
         _set(rid, status='done', result=json.dumps(res))
     except Exception as e:  # keep the failure on the run record; the worker carries on
-        _set(rid, status='failed', error=f'{type(e).__name__}: {e}'[:500])
+        tail = '\n'.join(x for x in (locals().get('log') or '').splitlines() if not x.startswith('D '))[-4000:]
+        _set(rid, status='failed', error=(f'{type(e).__name__}: {e}'[:500] + ('\n--- solver log tail ---\n' + tail if tail else '')))

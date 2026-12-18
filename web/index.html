@@ -223,7 +223,7 @@
   </div>
   <div class="card rise" aria-label="Headline results">
     <h3>HELD OUT RESULTS</h3>
-    <div class="item"><div class="val" id="h-loso"></div><div><strong>RMSE on unseen surfaces</strong><small id="h-loso-s">leave one surface out, 12 folds</small></div></div>
+    <div class="item"><div class="val" id="h-loso"></div><div><strong>RMSE on unseen surfaces</strong><small id="h-loso-s">leave one surface out, <span class="n-folds"></span> folds</small></div></div>
     <div class="item"><div class="val" id="h-refh"></div><div><strong>Mean error, smooth plate</strong><small>REF-H, never used for training</small></div></div>
     <div class="item"><div class="val" id="h-cov"></div><div><strong>Inside the 90% interval</strong><small>unseen textured surfaces</small></div></div>
     <a class="all" href="#trust">WHERE IT STOPS WORKING &rsaquo;</a>
@@ -234,7 +234,7 @@
   <div class="inner">
     <div class="head-row">
       <div><div class="eyebrow">Live prediction</div><h2>Drop it on any surface</h2></div>
-      <p class="lede">Pick a fluid, a surface and an impact. The trained GP runs here in your browser on 1,498 measured impacts. Move the velocity slider to watch the curve.</p>
+      <p class="lede">Pick a fluid, a surface and an impact. The trained GP runs here in your browser on <span class="n-tex"></span> measured impacts. Move the velocity slider to watch the curve.</p>
     </div>
     <form class="lab" id="form" novalidate>
       <div class="controls">
@@ -454,7 +454,7 @@
   <div class="inner">
     <div class="head-row">
       <div><div class="eyebrow">Calibration</div><h2>Where it stops working</h2></div>
-      <p class="lede">The 90% interval holds overall on unseen textured surfaces, but not for every fluid. Thin fluids miss more often. On the smooth plate only 62% of impacts fall inside: it is hydrophobic, the textures are superhydrophobic, and wettability is not an input.</p>
+      <p class="lede">The 90% interval holds overall on unseen textured surfaces, but not for every fluid. Thin fluids miss more often. On the smooth plate only <span id="n-refhcov"></span> of impacts fall inside: it is hydrophobic, the textures are superhydrophobic, and wettability is not an input.</p>
     </div>
     <div class="two">
       <div><div class="panel-title">Unseen textured surfaces</div><div class="bars" id="cov-loso"></div></div>
@@ -475,6 +475,8 @@
       <div><div class="panel-title">Fixed candidates · 12 held out surfaces</div><div class="bars" id="eval-bars"></div></div>
       <div><div class="panel-title">Interval coverage by outer surface</div><div class="bars" id="eval-cov"></div><p class="note" style="margin-top:12px">Nested selection with calibration isolated from the outer surface. White tick: 90% target.</p></div>
     </div>
+    <div><div class="panel-title">Hardest surface</div><div class="tiles" id="eval-hard"></div><p class="note" id="eval-hard-note"></p></div>
+    <div><div class="panel-title">Change in LOSO RMSE against the baseline · 95% paired surface bootstrap</div><div class="chart" id="eval-forest" role="img" aria-label="Bootstrap intervals of each model against the baseline"></div><p class="note" id="eval-forest-note"></p></div>
     <div class="tbl" id="eval-table"></div>
     <div class="tbl" id="eval-folds"></div>
   </div>
@@ -484,7 +486,7 @@
   <div class="inner">
     <div class="head-row">
       <div><div class="eyebrow">Experimental data</div><h2>The impacts underneath</h2></div>
-      <p class="lede">1,498 impacts on 12 textured surfaces and 125 on the smooth plate, across five fluids. Filter by surface and composition. Measurements: Može et al. (2025), University of Ljubljana.</p>
+      <p class="lede"><span class="n-tex"></span> impacts on <span class="n-folds"></span> textured surfaces and <span id="n-refh"></span> on the smooth plate, across five fluids. Filter by surface and composition. Measurements: Može et al. (2025), University of Ljubljana.</p>
     </div>
     <div class="filters">
       <div class="field"><label for="data-surface">Surface</label><select id="data-surface"></select></div>
@@ -536,7 +538,7 @@
       <div class="step"><div class="k">01 · DESCRIBE</div><h3>Surface descriptors</h3><p>Track width from SEM sets the flat area fraction and the texture volume for every surface, including the smooth plate.</p><div class="formula">φ = (max(s − w, 0)/s)²<br>V<sub>tex</sub> = (1 − φ)·h</div></div>
       <div class="step"><div class="k">02 · MODEL</div><h3>Gaussian process</h3><p>Matérn 3/2 kernel, one length scale per input, plus white noise, fitted on ln β<sub>max</sub>.</p><div class="formula">inputs: ln Re, ln We, ln D₀, φ, V<sub>tex</sub></div></div>
       <div class="step"><div class="k">03 · TEST</div><h3>Hold out whole surfaces</h3><p>Leave one surface out picks the model. A change counts only if its 95% bootstrap interval over surfaces excludes zero. The smooth plate is never used for training.</p>
-          <div class="formula">12 folds · 4,000 bootstrap draws</div></div>
+          <div class="formula"><span class="n-folds"></span> folds · <span id="n-draws"></span> bootstrap draws</div></div>
     </div>
     <div class="panel-title" style="margin-top:20px">Prediction pipeline</div>
     <div class="flow">
@@ -686,6 +688,14 @@ async function workspace() {
   const mx = Math.max(...bench.metrics.map(m => m.loso_rmse)) * 1.1;
   bars($('eval-bars'), bench.metrics.map(m => ({ label: SHORT[m.model], value: m.loso_rmse, text: fmt(m.loso_rmse, 4), hi: m.model === sel })), mx);
   bars($('eval-cov'), nested.folds.map(f => ({ label: f.outer, value: f.coverage, text: fmt(f.coverage * 100, 0) + '%', hi: f.coverage >= .9 })), 1, { mark: .9 });
+  document.querySelectorAll('.n-folds').forEach(e => e.textContent = Object.keys(bm.per_surface).length);
+  document.querySelectorAll('.n-tex').forEach(e => e.textContent = exps.filter(x => x.split === 'textured').length.toLocaleString());
+  $('n-refh').textContent = exps.filter(x => x.split === 'REF-H').length; $('n-draws').textContent = bench.bootstrap_draws.toLocaleString();
+  $('n-refhcov').textContent = fmt(release.candidates[sel].refh.coverage * 100, 0) + '%';
+  forest(bench.metrics.filter(m => m.delta_vs_baseline_ci95 && m.model !== sel));
+  const hard = Object.entries(bm.per_surface).sort((a, b) => b[1] - a[1]), easy = hard.at(-1);
+  $('eval-hard').innerHTML = `<div class="tile-m lead"><b>${hard[0][0]}, worst held out surface</b><span>${fmt(hard[0][1], 4)}</span><small>LOSO RMSE, ${SHORT[sel]}</small></div><div class="tile-m"><b>${easy[0]}, easiest</b><span>${fmt(easy[1], 4)}</span><small>LOSO RMSE</small></div>`;
+  const hs = stats.surfaces[hard[0][0]]; $('eval-hard-note').textContent = `${hard[0][0]}: spacing ${hs.spacing} µm, depth ${hs.depth} µm, φ ${fmt(hs.phi, 2)}, the smallest flat fraction in the set. Its error is ${fmt(hard[0][1] / bm.loso_rmse, 1)} times the overall LOSO RMSE.`;
   $('eval-table').innerHTML = table(['Model', 'LOSO RMSE', 'Worst surface', 'MAE', 'REF-H RMSE', 'REF-H coverage'], bench.metrics.map(m => [m.model === sel ? { v: SHORT[m.model] + ' · deployed', cls: 'sel' } : SHORT[m.model], fmt(m.loso_rmse, 4), fmt(m.worst_rmse, 4), fmt(m.mae, 4), fmt(release.candidates[m.model].refh.rmse, 4), fmt(release.candidates[m.model].refh.coverage * 100, 1) + '%']));
   $('eval-folds').innerHTML = table(['Outer surface', 'Model chosen in inner folds', 'RMSE', 'Coverage', 'Interval width'], nested.folds.map(f => [f.outer, SHORT[f.selected], fmt(f.rmse, 4), fmt(f.coverage * 100, 1) + '%', fmt(f.interval_width, 3)]));
   $('data-surface').innerHTML = '<option value="all">All surfaces</option>' + ORDER.map(k => `<option>${k}</option>`).join('');
@@ -702,6 +712,18 @@ function dataRows() {
   const s = $('data-surface').value, f = $('data-fluid').value, sp = $('data-split').value, k = $('data-sort').value;
   const rows = exps.filter(x => (s === 'all' || x.surface === s) && (f === 'all' || x.glycerol === Number(f)) && (sp === 'all' || x.split === sp));
   return k ? rows.slice().sort((a, b) => b[k] - a[k]) : rows;
+}
+function forest(ms) {
+  const W = 1100, rowH = 40, l = 220, r = 20, H = ms.length * rowH + 46, mono = 'font-size="13" font-family="IBM Plex Mono, monospace"';
+  const lo = Math.min(0, ...ms.map(m => m.delta_vs_baseline_ci95[0])), hi = Math.max(0, ...ms.map(m => m.delta_vs_baseline_ci95[1])), pad = (hi - lo) * .08;
+  const X = v => l + (v - lo + pad) / (hi - lo + 2 * pad) * (W - l - r);
+  let s = `<line x1="${X(0)}" x2="${X(0)}" y1="6" y2="${H - 30}" stroke="var(--fg)" stroke-width="1.5"/>`;
+  ms.forEach((m, i) => { const y = 22 + i * rowH, [a, b] = m.delta_vs_baseline_ci95, sig = a > 0 || b < 0, c = sig ? 'var(--warn)' : 'var(--accent)';
+    s += `<text x="0" y="${y + 4}" fill="var(--muted)" ${mono}>${SHORT[m.model].toUpperCase()}</text><line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3"/><circle cx="${X((a + b) / 2)}" cy="${y}" r="4" fill="${c}"/>`; });
+  s += `<text x="${X(lo - pad)}" y="${H - 8}" fill="var(--muted)" ${mono}>${fmt(lo - pad, 4)}</text><text x="${X(0)}" y="${H - 8}" text-anchor="middle" fill="var(--fg)" ${mono}>0 · SAME AS BASELINE</text><text x="${X(hi + pad)}" y="${H - 8}" text-anchor="end" fill="var(--muted)" ${mono}>${fmt(hi + pad, 4)}</text>`;
+  $('eval-forest').innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+  const sig = ms.filter(m => m.delta_vs_baseline_ci95[0] > 0 || m.delta_vs_baseline_ci95[1] < 0);
+  $('eval-forest-note').textContent = sig.length ? `Intervals that exclude zero (amber): ${sig.map(m => SHORT[m.model]).join(', ')}. Every other interval crosses zero, so no candidate replaces the baseline.` : 'Every interval crosses zero, so no candidate replaces the baseline.';
 }
 function renderData() {
   const rows = dataRows();

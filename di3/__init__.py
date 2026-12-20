@@ -7,4 +7,4 @@ if str(V21) not in sys.path:
     sys.path.insert(0, str(V21))
 EXP = ROOT / 'experiments'
 DEPLOYED = 'p5_unified_laan'  # Parth 14 Dec 2026: same LOSO as p5_unified, much better leave one fluid out (B3)
-__version__ = '3.0.0.dev0'
+__version__ = '3.0.0'

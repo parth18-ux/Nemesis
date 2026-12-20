@@ -11,7 +11,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
-from .. import V21, __version__, jobs
+from .. import EXP, V21, __version__, jobs
 from . import design as dz
 from . import explorer
 from .schemas import CFDIn, CompareIn, CurveIn, DesignIn, ImpactIn, ModelsIn, PredictIn, RecommendIn, WettabilityIn
@@ -102,6 +102,8 @@ def metadata():
             'experimental': {'unified_laan': {k: s.cu[k] for k in ('name', 'version') if k in s.cu}}}
 
 RESULTS = {p.stem: p for d in (V21 / 'results', V21 / 'results' / 'sem') for p in d.glob('*.json')}
+# research programme results shown on the site (B5 inverse problem, B6 splash onset)
+RESULTS |= {'b5_inverse': EXP / 'b5_inverse/summary.json', 'b5_viscosity': EXP / 'b5_inverse/lofo_viscosity.json', 'b6_splash': EXP / 'b6_splash/summary.json'}
 
 @app.get('/api/results/{name}')
 def results(name: str):

@@ -210,7 +210,7 @@
 
 <aside class="drawer" id="drawer" aria-label="Menu">
   <button class="close" id="close" aria-label="Close menu">&times;</button>
-  <a href="#lab">Predict and compare</a><a href="#wettability">Wettability model</a><a href="#design">Inverse design</a><a href="#cfd">CFD jobs</a><a href="#upload">Evaluate your own SEM image</a><a href="#video">Measure an impact video</a><a href="#results">Model ranking</a><a href="#trust">Calibration</a><a href="#evaluate">Model evaluation</a><a href="#data">Experimental data</a><a href="#surfaces">Surfaces</a><a href="#sem">SEM image model</a><a href="#method">Architecture and limits</a>
+  <a href="#lab">Predict and compare</a><a href="#wettability">Wettability model</a><a href="#design">Inverse design</a><a href="#cfd">CFD jobs</a><a href="#upload">Evaluate your own SEM image</a><a href="#video">Measure an impact video</a><a href="#results">Model ranking</a><a href="#trust">Calibration</a><a href="#beyond">Run it backwards</a><a href="#evaluate">Model evaluation</a><a href="#data">Experimental data</a><a href="#surfaces">Surfaces</a><a href="#sem">SEM image model</a><a href="#method">Architecture and limits</a>
 </aside>
 
 <section class="section hero tall" id="top">
@@ -464,6 +464,19 @@
   </div>
 </section>
 
+<section class="plain" id="beyond">
+  <div class="inner">
+    <div class="head-row">
+      <div><div class="eyebrow">Research results · same data, new questions</div><h2>Run it backwards</h2></div>
+      <p class="lede">Given the measured spread on a surface the model never saw, which of the five fluids was it? And at what speed does a drop start to splash? All values load from result files.</p>
+    </div>
+    <div class="two">
+      <div><div class="panel-title">Fluid named correctly, unseen surfaces</div><div class="bars" id="b5-bars"></div><p class="note" id="b5-note"></p></div>
+      <div><div class="panel-title">Splash speed error, unseen liquids (m/s)</div><div class="bars" id="b6-bars"></div><p class="note" id="b6-note"></p></div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="evaluate-hero" style="min-height:auto;padding-bottom:70px">
   <div class="media" style="background-image:url('sem/D50_350.jpg')"></div>
   <div class="content"><div class="eyebrow">Model evaluation</div><h2>Evidence before claims</h2><p class="tight">Every outer test surface stays outside fitting, selection and calibration. The ranking below is development evidence; the nested result scores the selection procedure itself.</p></div>
@@ -654,6 +667,20 @@ function gallery() {
 }
 const mark = () => document.querySelectorAll('.tile').forEach(t => t.classList.toggle('on', t.dataset.s === $('surface').value));
 
+async function beyond() {
+  try {
+    const [b5, b6] = await Promise.all(['b5_inverse', 'b6_splash'].map(n => fetch('/api/results/' + n).then(r => { if (!r.ok) throw Error(r.status); return r.json(); })));
+    const R5 = [['beta', 'Spread, DI3 model'], ['beta+eta', 'Spread and rebound'], ['eta', 'Rebound only'], ['beta_laan', 'Spread, Laan formula']];
+    bars($('b5-bars'), R5.map(([k, l], i) => ({ label: l, value: b5[k].accuracy, text: fmt(b5[k].accuracy * 100, 1) + '%', hi: i === 0 })), 1, { mark: b5.chance });
+    const c = b5.beta.acc_ci95_surface_bootstrap;
+    $('b5-note').textContent = `${b5.beta.n} impacts, 12 surfaces each held out in turn. 95% interval ${fmt(c[0] * 100, 1)} to ${fmt(c[1] * 100, 1)}%. White tick marks chance (${fmt(b5.chance * 100, 0)}%). Pooling repeat drops gives ${fmt(b5.beta_pooled.accuracy * 100, 1)}%.`;
+    const L = b6.leave_one_fluid_out, R6 = [['gp', 'Gaussian process'], ['mundo_fit', 'Mundo, K refitted'], ['mundo_wet', 'Mundo, K with wettability'], ['ridge', 'Ridge'], ['mundo_pub', 'Mundo, published K']];
+    bars($('b6-bars'), R6.map(([k, l], i) => ({ label: l, value: L[k].rmse_m_s, text: fmt(L[k].rmse_m_s, 3), hi: i === 0 })), Math.max(...R6.map(([k]) => L[k].rmse_m_s)) * 1.05);
+    const d = L.best_vs_mundo_fit_ci;
+    $('b6-note').textContent = `Panjan et al. 2026: ${b6.n} splash thresholds, ${b6.fluids} liquids, ${b6.surfaces} surfaces. Gaussian process minus refitted Mundo: ${fmt(d[0], 3)} to ${fmt(d[1], 3)} m/s, so the gain is not significant.`;
+  } catch (e) { $('b5-note').textContent = 'Results need the API and could not load.'; }
+}
+
 async function init() {
   try {
     [release, stats] = await Promise.all([fetch('./models/release.json').then(r => r.json()), fetch('./stats.json').then(r => r.json())]);
@@ -661,7 +688,7 @@ async function init() {
     $('h-loso').textContent = fmt(b.loso, 3); $('h-refh').textContent = fmt(stats.refh_mape, 1) + '%';
     $('h-cov').textContent = fmt(b.loso_cov * 100, 1) + '%'; $('ver').textContent = '3.0 (model v' + release.version + ')';
     $('surface').innerHTML = ORDER.map(k => `<option value="${k}"${k === 'D200' ? ' selected' : ''}>${k}${k === 'REF-H' ? ' (smooth plate)' : ` (${stats.surfaces[k].spacing} µm, ${stats.surfaces[k].depth > 15 ? 'deep' : 'shallow'})`}</option>`).join('');
-    gallery(); mark(); fluidNote(); wInit(); gRun(); cJobs();
+    gallery(); mark(); fluidNote(); wInit(); gRun(); cJobs(); beyond();
     const zoo = stats.zoo.filter(z => z.loso < .12);
     bars($('zoo'), zoo.map((z, i) => ({ label: z.name, value: z.loso, text: fmt(z.loso, 3), hi: i === 0 })), Math.max(...zoo.map(z => z.loso)) * 1.05);
     const lab = g => g === 0 ? 'Water' : `${g} wt% glycerol`;

@@ -100,3 +100,12 @@ def test_wettability_alias_and_card(c):
     assert j['interval90']['lower'] < j['beta_max'] < j['interval90']['upper'] and 'beta_pasandideh_fard' in j['physics']
     assert c.post('/api/wettability', json=WATER).status_code == 422
     assert 'loso_rmse' in c.get('/api/models').json()['wettability']['evidence']
+
+def test_research_results_served():
+    from fastapi.testclient import TestClient
+
+    from di3.api.app import app
+    c = TestClient(app)
+    b5 = c.get('/api/results/b5_inverse').json(); b6 = c.get('/api/results/b6_splash').json()
+    assert 0 < b5['beta']['accuracy'] <= 1 and b5['chance'] == 0.2
+    assert b6['leave_one_fluid_out']['gp']['rmse_m_s'] > 0

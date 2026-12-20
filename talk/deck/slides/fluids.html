@@ -1,0 +1,14 @@
+<section id="fluids">
+<p class="eyebrow">Result 8 · a fluid the model never saw</p>
+<h2>A physics mean makes the GP robust to new fluids</h2>
+<table class="t">
+<tr><th>Leave one fluid out, β<sub>max</sub></th><th>RMSE</th><th>90% coverage</th></tr>
+<tr><td><b>Unified GP + Laan mean (now deployed)</b></td><td><b>0.0565</b></td><td>89%</td></tr>
+<tr><td>Jereb 2025 correlation (saw every fluid)</td><td>0.0792</td><td>–</td></tr>
+<tr><td>Unified GP, no physics mean</td><td>0.0827</td><td>80%</td></tr>
+<tr><td>XGBoost</td><td>0.180</td><td>25%</td></tr>
+<tr><td>Laan law alone</td><td>0.232</td><td>–</td></tr>
+</table>
+<p class="small" style="margin-top:28px">Laan mean: 0.0827 → 0.0565, interval [−0.059, −0.002], 4 of 5 fluids. On new surfaces both GPs score 0.038, so it costs nothing.</p>
+<aside>Holding out surfaces is one test. Holding out a whole fluid is harder, because the model must extrapolate in viscosity. Trees collapse: XGBoost goes to 0.18 and its intervals cover only a quarter of the points. A Laan law mean under the GP brings the error from 0.083 to 0.057, better on four of five fluids, and it beats the Jereb correlation even though that correlation was fitted with the held out fluid. On unseen surfaces it is equal to the old model, so this is now the deployed research model. Only five fluids, so the interval is wide.</aside>
+</section>

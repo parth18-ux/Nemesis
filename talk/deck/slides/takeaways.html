@@ -6,6 +6,7 @@
 <li style="color:#14213D">Calibrated per fluid: water coverage 76% → 91%.</li>
 <li style="color:#14213D">Measured morphology detects the out of family surface: AUROC 0.95.</li>
 <li style="color:#14213D">Static contact angle does not explain the smooth plate, in three independent tests.</li>
+<li style="color:#14213D">A Laan mean makes it robust to unseen fluids (0.083 → 0.057); run backwards it names the fluid 90% of the time.</li>
 </ul>
-<aside>Four things to remember. The GP generalises to unseen surfaces. Its intervals can be calibrated for every fluid. Measuring the texture lets it recognise a surface unlike its training data. And the smooth plate failure is not about static contact angle. Negative results included, because they are what make the positive ones credible.</aside>
+<aside>Four things to remember. The GP generalises to unseen surfaces. Its intervals can be calibrated for every fluid. Measuring the texture lets it recognise a surface unlike its training data. And the smooth plate failure is not about static contact angle. Finally, a physics mean makes the model robust to a new fluid, and the same model run backwards identifies the fluid. Negative results included, because they are what make the positive ones credible.</aside>
 </section>

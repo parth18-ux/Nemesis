@@ -24,3 +24,4 @@ venv/
 *.egg-info/
 .vercel/
 third_party/basilisk.tar.gz
+*.tsbuildinfo

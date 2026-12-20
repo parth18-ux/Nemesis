@@ -1,0 +1,139 @@
+{
+ "DROP003": {
+  "axis_x": 302,
+  "tip_y": 172,
+  "calibration": {
+   "px_per_mm": 17.7033821738017,
+   "width_px_median": 61.0,
+   "width_px_iqr": 15.5,
+   "rows": 38,
+   "ref_mm": 3.4456692738786763
+  }
+ },
+ "DROP012": {
+  "axis_x": 347,
+  "tip_y": 195,
+  "calibration": {
+   "px_per_mm": 17.41121136149072,
+   "width_px_median": 60.0,
+   "width_px_iqr": 16.25,
+   "rows": 38,
+   "ref_mm": 3.446055461293469
+  }
+ },
+ "DROP013": {
+  "axis_x": 352,
+  "tip_y": 192,
+  "calibration": {
+   "px_per_mm": 21.646719065242383,
+   "width_px_median": 74.5,
+   "width_px_iqr": 33.75,
+   "rows": 38,
+   "ref_mm": 3.4416301045650313
+  }
+ },
+ "DROP014": {
+  "axis_x": 310,
+  "tip_y": 205,
+  "calibration": {
+   "px_per_mm": 20.04036040186002,
+   "width_px_median": 69.0,
+   "width_px_iqr": 8.0,
+   "rows": 38,
+   "ref_mm": 3.4430518521810543
+  }
+ },
+ "DROP016": {
+  "axis_x": 284,
+  "tip_y": 165,
+  "calibration": {
+   "px_per_mm": 17.7033821738017,
+   "width_px_median": 61.0,
+   "width_px_iqr": 11.0,
+   "rows": 38,
+   "ref_mm": 3.4456692738786763
+  }
+ },
+ "DROP017": {
+  "axis_x": 287,
+  "tip_y": 177,
+  "calibration": null
+ },
+ "DROP018": {
+  "axis_x": 277,
+  "tip_y": 204,
+  "calibration": {
+   "px_per_mm": 18.5798241845786,
+   "width_px_median": 64.0,
+   "width_px_iqr": 5.0,
+   "rows": 37,
+   "ref_mm": 3.4445966422610446
+  }
+ },
+ "DROP019": {
+  "axis_x": 301,
+  "tip_y": 163,
+  "calibration": {
+   "px_per_mm": 19.164066175930966,
+   "width_px_median": 66.0,
+   "width_px_iqr": 4.75,
+   "rows": 38,
+   "ref_mm": 3.443945527744652
+  }
+ },
+ "DROP020": {
+  "axis_x": 275,
+  "tip_y": 174,
+  "calibration": {
+   "px_per_mm": 19.45617295775765,
+   "width_px_median": 67.0,
+   "width_px_iqr": 1.0,
+   "rows": 38,
+   "ref_mm": 3.4436371503001806
+  }
+ },
+ "DROP021": {
+  "axis_x": 260,
+  "tip_y": 119,
+  "calibration": {
+   "px_per_mm": 22.08478221019126,
+   "width_px_median": 76.0,
+   "width_px_iqr": 3.0,
+   "rows": 38,
+   "ref_mm": 3.441283653000163
+  }
+ },
+ "DROP022": {
+  "axis_x": 261,
+  "tip_y": 124,
+  "calibration": {
+   "px_per_mm": 20.62451575949962,
+   "width_px_median": 71.0,
+   "width_px_iqr": 19.75,
+   "rows": 38,
+   "ref_mm": 3.4425050666848995
+  }
+ },
+ "DROP023": {
+  "axis_x": 252,
+  "tip_y": 273,
+  "calibration": {
+   "px_per_mm": 22.08478221019126,
+   "width_px_median": 76.0,
+   "width_px_iqr": 2.0,
+   "rows": 38,
+   "ref_mm": 3.441283653000163
+  }
+ },
+ "DROP024": {
+  "axis_x": 260,
+  "tip_y": 238,
+  "calibration": {
+   "px_per_mm": 20.91658233801667,
+   "width_px_median": 72.0,
+   "width_px_iqr": 7.0,
+   "rows": 38,
+   "ref_mm": 3.442244953619278
+  }
+ }
+}

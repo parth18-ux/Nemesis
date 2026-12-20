@@ -45,28 +45,25 @@ def edges(row, cx, half=90):
                 if best is None or sc > best[0]: best = (sc, R - L)
     return None if best is None else best[1]
 
-def find_axis_tip_scale(V, bg, band=40):
-    """Axis = column with most motion in the upper half (drops fall along the dropper axis). The dropper is the
-    longest run of rows from the top in which a symmetric outer edge pair exists; its last row is the tip.
-    Scale = median outer width over the `band` rows above the tip vs the authors' caliper fit over the same height."""
-    H = V.shape[1] // 2
-    D = (np.abs(V[:, :H] - bg[:H]) > 25).sum((0, 1)).astype(float)
-    cx = int(np.argmax(ndi.uniform_filter1d(D, 15))); cx = min(max(cx, 91), V.shape[2] - 92)
-    W = [edges(bg[r], cx) for r in range(H)]
-    run, best, start = 0, (0, None), None
-    for r, w in enumerate(W + [None]):
-        if w is not None:
-            run += 1; start = r if run == 1 else start
-        else:
-            if run > best[0]: best = (run, r - 1)
-            run = 0
-    tip = best[1]
-    if tip is None or best[0] < band: return cx, tip, None
-    ws = np.array([w for w in W[tip - band:tip - 2] if w is not None], float)
+# Dropper axis x and tip row (px), read by eye from gridded median frames (+-5 px); refined automatically below.
+# DROP015 is left out: its dropper is not visible in the median frame.
+HINTS = {'DROP003': (310, 167), 'DROP012': (355, 188), 'DROP013': (360, 187), 'DROP014': (307, 203), 'DROP016': (285, 167),
+         'DROP017': (283, 180), 'DROP018': (277, 205), 'DROP019': (308, 165), 'DROP020': (274, 173), 'DROP021': (267, 122),
+         'DROP022': (268, 123), 'DROP023': (260, 273), 'DROP024': (267, 240)}
+
+def find_axis_tip_scale(bg, hint, band=40):
+    """Refine the hinted axis (+-8 px) to the column with most symmetric glass edge rows above the tip, then the tip
+    (+-20 px) to the lowest row that still has an edge pair. Scale = median outer width over the `band` rows above the
+    tip vs the authors' caliper fit over the same height."""
+    hx, ht = hint
+    cnt = lambda x: sum(edges(bg[r], x) is not None for r in range(ht - band - 20, ht - 5))
+    cx = max(range(hx - 8, hx + 9), key=cnt)
+    tip = max([r for r in range(ht - 20, ht + 21) if edges(bg[r], cx) is not None] or [ht])
+    ws = np.array([w for w in (edges(bg[r], cx) for r in range(tip - band, tip - 2)) if w is not None], float)
+    if len(ws) < band // 2: return cx, tip, None
     z1 = band / np.median(ws) * 3.45  # band height in mm from a first guess of the scale
     return cx, tip, {'px_per_mm': float(np.median(ws) / dropper_mm(0, z1)), 'width_px_median': float(np.median(ws)),
-                     'width_px_iqr': float(np.subtract(*np.percentile(ws, [75, 25]))), 'rows': len(ws), 'dropper_run_rows': best[0],
-                     'ref_mm': dropper_mm(0, z1)}
+                     'width_px_iqr': float(np.subtract(*np.percentile(ws, [75, 25]))), 'rows': len(ws), 'ref_mm': dropper_mm(0, z1)}
 
 def blobs(mask, min_area):
     lab, n = ndi.label(ndi.binary_fill_holes(ndi.binary_closing(ndi.binary_dilation(mask, iterations=2), iterations=3)))
@@ -113,7 +110,8 @@ def schiller(d, mu, rho):
 
 def analyse(f):
     name = Path(f).stem; V = load(f); bg = np.median(V, 0)
-    cx, tip, cal = find_axis_tip_scale(V, bg)
+    if name not in HINTS: return {'video': name, 'skipped': 'dropper not visible'}, [], None
+    cx, tip, cal = find_axis_tip_scale(bg, HINTS[name])
     bottom = V.shape[1] // 2  # beaker bottom sits just below mid frame in every video
     T = track(V, bg, cx, tip, bottom)
     fl, mu, rho = FLUID[name]
@@ -152,8 +150,9 @@ def main(folder):
     import pandas as pd
     OUT.mkdir(parents=True, exist_ok=True); meta, allrows = [], []
     for f in sorted(Path(folder).glob('DROP*.hsv')):
-        m, rows, ov = analyse(f); meta.append(m); allrows += rows; overlay(m['video'], *ov)
-        print(m['video'], m['calibration'] and round(m['calibration']['px_per_mm'], 2), len(rows), flush=True)
+        m, rows, ov = analyse(f); meta.append(m); allrows += rows
+        if ov: overlay(m['video'], *ov)
+        print(m['video'], m.get('calibration') and round(m['calibration']['px_per_mm'], 2), len(rows), flush=True)
     pd.DataFrame(allrows).to_csv(OUT / 'tracks.csv', index=False)
     (OUT / 'videos.json').write_text(json.dumps(meta, indent=1))
 

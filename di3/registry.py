@@ -10,6 +10,7 @@ from . import DEPLOYED, EXP
 
 STATUS = {1: 'completed and experimentally validated', 2: 'implemented, insufficiently validated', 3: 'partially implemented',
           4: 'research prototype', 5: 'not implemented'}
+TOL = 1.1  # 10% margin on dataset property ranges (per-fluid values, not per-impact)
 RHEOLOGY = ('newtonian', 'shear_thinning', 'shear_thickening', 'viscoelastic')
 
 DATASETS = {
@@ -25,18 +26,19 @@ DATASETS = {
                        'path': 'experiments/p4_cfd'},
 }
 
-def _p(key, label, status, rheology, model, data, evidence, limits):
+def _p(key, label, status, rheology, model, data, evidence, limits, needs=('rho', 'sigma', 'shear')):
     return {'key': key, 'label': label, 'status': status, 'status_text': STATUS[status], 'rheology': list(rheology),
-            'model': model, 'data': list(data), 'evidence': list(evidence), 'limits': limits}
+            'model': model, 'data': list(data), 'evidence': list(evidence), 'limits': limits, 'needs': list(needs)}
 
 PHENOMENA = [
     _p('spreading', 'Impact and maximum spreading (beta_max)', 1, ['newtonian'], DEPLOYED, ['moze2025'],
        [f'experiments/{DEPLOYED}/summary.json', f'experiments/{DEPLOYED}__lofo/summary.json'],
        'Validated on held-out surfaces and fluids of one dataset (Moze range: textured, We 8-119, water-glycerol). '
        'Outside it accuracy drops several fold (p1_external, g1_fluid_transfer); no independent-lab test.'),
-    _p('fluid_transfer', 'Spreading of unseen fluids and fluid families', 2, ['newtonian'], 'GP + Laan mean on ln Re, ln We (di3.fluid_transfer)', ['panjan2026', 'moze2025'],
-       ['experiments/g1_fluid_transfer/summary.json'],
-       'Newtonian only. Learned models do not beat the published Laan correlation significantly on unseen fluid families.'),
+    _p('fluid_transfer', 'Spreading of unseen fluids and fluid families', 2, ['newtonian'], 'Laan with A = a + b(1 - cos theta_adv) (di3.wet_transfer)',
+       ['panjan2026', 'moze2025'], ['experiments/g1_fluid_transfer/summary.json', 'experiments/g2_wet_transfer/summary.json'],
+       'Newtonian, smooth or coated surfaces, needs the advancing angle of the liquid on the surface. One lab group; '
+       'on laser-textured surfaces texture descriptors are still needed.'),
     _p('rebound', 'Rebound efficiency and contact time', 2, ['newtonian'], 'GP (b2_eta_gp_lin)', ['moze2025'],
        ['experiments/b2_eta_gp_lin/summary.json', 'experiments/b2_eta_gp_lin__lofo/summary.json', 'experiments/b2_tc_gp/summary.json'],
        'Contact time is mostly replicate scatter. No rebound versus deposition classifier.'),
@@ -47,9 +49,9 @@ PHENOMENA = [
        'One dataset; t0 discrepancy for 100 cSt; A(Oh) hypothesis rejected.'),
     _p('viscoelastic', 'Viscoelastic coalescence', 4, ['viscoelastic'], 'observed exponents only (di3.visco), no predictive model', ['rostami2025'],
        ['experiments/c2_viscoelastic/summary.json'],
-       'Exponents from the authors\' processed curves; tau_ve or Ec inconsistency for PEO 3% 1M; kept separate from Xie.'),
+       'Exponents from the authors\' processed curves; tau_ve or Ec inconsistency for PEO 3% 1M; kept separate from Xie.', needs=('tau',)),
     _p('inverse', 'Fluid identification from beta_max', 2, ['newtonian'], 'GP likelihood (di3.inverse)', ['moze2025'], ['experiments/b5_inverse/summary.json'],
-       'Only among the five Moze fluids.'),
+       'Only among the five Moze fluids.', needs=()),
     _p('wettability', 'Dynamic wettability, hysteresis and pinning', 4, ['newtonian'], 'Cox-Voinov angle in CFD (cfd/impact.c); wettability GP on static angle',
        ['panjan2026', 'basilisk_sweep'], ['experiments/p6_dynamic_angle/compare.json', 'experiments/p1_external/summary.json'],
        'Receding angle assumed; static angle does not explain REF-H; no contact-line friction or pinning model.'),
@@ -74,3 +76,24 @@ def route(phenomenon, rheology='newtonian'):
 
 def missing_evidence():
     return [e for p in PHENOMENA for e in p['evidence'] if not (EXP.parent / e).exists()]
+
+def support(fluid, ranges=None):
+    """Exactly what each phenomenon model can do with this fluid card (di3.fluids.Fluid). Supported means: the fluid's rheology
+    classes (computed from its card, never a label) are all covered, every property the model needs is known and, when ranges
+    (di3.fluids.ranges) are given, its viscosity, surface tension and density lie inside those of the model's experimental data.
+    A fluid outside that range (10% margin) gets ok True but level None ('extrapolation')."""
+    classes = fluid.rheology(); out = {}
+    for p in PHENOMENA:
+        miss = [n for n in p['needs'] if not fluid.known(n)]
+        ok = bool(p['model']) and bool(classes) and classes <= set(p['rheology']) and not miss
+        why = ('no model' if not p['model'] else 'rheology unknown from the card' if not classes else
+               f'model does not cover {sorted(classes - set(p["rheology"]))}' if not classes <= set(p['rheology']) else
+               f'missing {miss}' if miss else '')
+        level = p['status'] if ok else None
+        rs = [ranges[k] for k in p['data'] if ranges and k in ranges]
+        if ok and rs and fluid.known('rho', 'sigma', 'shear'):
+            v = {'mu': float(fluid.shear.viscosity(1.)), 'sigma': fluid.sigma.value, 'rho': fluid.rho.value}
+            inside = any(all(r[q][0] / TOL <= v[q] <= r[q][1] * TOL for q in v) for r in rs)
+            if not inside: level, why = None, 'extrapolation: fluid properties outside the experimental data of this model'
+        out[p['key']] = {'ok': ok, 'level': level, 'why_not': why}
+    return out

@@ -17,9 +17,10 @@ Evidence for every line: the report and summary.json named. Levels as in di3/reg
 3. Contact-angle hysteresis / oscillation data: RODARE 10.14278/rodare.4379 (host blocked): download, or allow rodare.hzdr.de.
 4. Mobaseri SI Table S1 (rheology) from PNAS/PMC: download the SI PDF.
 
-## Next, unblocked
+## Next, unblocked (all items below are done or closed as of 21 Dec; further progress needs the blocked data)
 1. DONE (S2): Riboux-Gordillo gas-lift splash model fails on Panjan (experiments/s2_splash_rg/S2_REPORT.md).
-2. Rebound vs deposition: Moze has rebound efficiency; build a simple physical classifier (We, Oh, hysteresis) only if a
-   held-out test beats the base rate.
+2. CLOSED: rebound vs deposition cannot be learned from Moze: every impact there rebounds (each row has a contact time and
+   eta > 0), so there is no deposition class and no base rate to beat. Needs data with deposition events (e.g. wetting
+   surfaces with rebound recorded, or the Kamal outcomes if a moving-substrate model is added).
 3. Kamal 2024 moving-substrate outcomes stored; use only if a moving-substrate submodel is added.
 4. Once any non-Newtonian per-impact data arrives: R1 on it first, then registry level change.

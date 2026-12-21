@@ -18,8 +18,7 @@ Evidence for every line: the report and summary.json named. Levels as in di3/reg
 4. Mobaseri SI Table S1 (rheology) from PNAS/PMC: download the SI PDF.
 
 ## Next, unblocked
-1. Splash: add viscosity and wettability terms to the splash threshold on Panjan (44 thresholds) with LOFO; compare with
-   Riboux-Gordillo style physics. Physics before ML.
+1. DONE (S2): Riboux-Gordillo gas-lift splash model fails on Panjan (experiments/s2_splash_rg/S2_REPORT.md).
 2. Rebound vs deposition: Moze has rebound efficiency; build a simple physical classifier (We, Oh, hysteresis) only if a
    held-out test beats the base rate.
 3. Kamal 2024 moving-substrate outcomes stored; use only if a moving-substrate submodel is added.

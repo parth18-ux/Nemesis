@@ -2880,9 +2880,9 @@
     "semantic_hash": ""
   },
   "di3/registry.py": {
-    "mtime": 1797835786.9197006,
-    "seen": 1797835830.8842828,
-    "ast_hash": "1f7153ac2e2acb1f359e25327dff7039",
+    "mtime": 1797836012.8169785,
+    "seen": 1797836049.1450636,
+    "ast_hash": "bab84ef6468b4534d3b5ce5c5ca93dcf",
     "semantic_hash": ""
   },
   "di3/rheo_impact.py": {
@@ -3186,8 +3186,8 @@
     "semantic_hash": ""
   },
   "experiments/fluids/catalogue.json": {
-    "mtime": 1797835826.867599,
-    "seen": 1797835830.8843758,
+    "mtime": 1797836045.5164518,
+    "seen": 1797836049.14517,
     "ast_hash": "c83ec5aa94266059d6f398db7cefac0c",
     "semantic_hash": ""
   },
@@ -3588,8 +3588,8 @@
     "semantic_hash": ""
   },
   "experiments/leaderboard/leaderboard.md": {
-    "mtime": 1797835809.3539374,
-    "seen": 1797835830.8849041,
+    "mtime": 1797836028.9039414,
+    "seen": 1797836049.145647,
     "ast_hash": "20c8c0f4d486a321e3d68699911032f7",
     "semantic_hash": ""
   },
@@ -3966,9 +3966,9 @@
     "semantic_hash": ""
   },
   "reports/G3_LITERATURE_AND_DATA.md": {
-    "mtime": 1797834887.6230872,
-    "seen": 1797835009.8081007,
-    "ast_hash": "d7fc735b16c5ead08eb5678c4e61d31c",
+    "mtime": 1797835904.5228093,
+    "seen": 1797836049.1457942,
+    "ast_hash": "d5a713c96f3f4bf13199d03491065b45",
     "semantic_hash": ""
   },
   "experiments/c2_viscoelastic/exponent_vs_Ec.png": {
@@ -4287,6 +4287,60 @@
     "mtime": 1797835805.187774,
     "seen": 1797835830.8849158,
     "ast_hash": "306d0f9a46fe772350c1e8eeffc714c7",
+    "semantic_hash": ""
+  },
+  "di3/splash_rg.py": {
+    "mtime": 1797836012.8159797,
+    "seen": 1797836049.1450698,
+    "ast_hash": "6511fe5e6cc9c13d7c184b911e1e0a7f",
+    "semantic_hash": ""
+  },
+  "experiments/s2_splash_rg/summary.json": {
+    "mtime": 1797836014.2141073,
+    "seen": 1797836049.1452298,
+    "ast_hash": "32d30df21afbb8eae826a35b7c183c62",
+    "semantic_hash": ""
+  },
+  "data_external/kamal2024_moving_substrate/B over Weaero.txt": {
+    "mtime": 1797835863.8275526,
+    "seen": 1797836049.1456103,
+    "ast_hash": "d6842434e3577e8ade30e548b881c0ff",
+    "semantic_hash": ""
+  },
+  "data_external/kamal2024_moving_substrate/Brebound over dimensionlessdistance.txt": {
+    "mtime": 1797835864.5157292,
+    "seen": 1797836049.1456118,
+    "ast_hash": "8c485ee05c6b68095e5b516f4ac29e9c",
+    "semantic_hash": ""
+  },
+  "data_external/kamal2024_moving_substrate/ExperimentalData.txt": {
+    "mtime": 1797835863.2308068,
+    "seen": 1797836049.145613,
+    "ast_hash": "3d4978f7e69213421e938b73a8f305f0",
+    "semantic_hash": ""
+  },
+  "data_external/kamal2024_moving_substrate/README.txt": {
+    "mtime": 1797835862.4036808,
+    "seen": 1797836049.1456141,
+    "ast_hash": "d7772b489f5cdbdafebb855439eb23f2",
+    "semantic_hash": ""
+  },
+  "data_external/kamal2024_moving_substrate/SOURCE.md": {
+    "mtime": 1797835882.6690454,
+    "seen": 1797836049.1456149,
+    "ast_hash": "60760d2473e17ae9b82e1b7e74c1ee09",
+    "semantic_hash": ""
+  },
+  "reports/G3_ROADMAP.md": {
+    "mtime": 1797836044.9988174,
+    "seen": 1797836049.145727,
+    "ast_hash": "d01c56e5fab58c083e1880c41af4f407",
+    "semantic_hash": ""
+  },
+  "experiments/s2_splash_rg/S2_REPORT.md": {
+    "mtime": 1797836025.099667,
+    "seen": 1797836049.1457784,
+    "ast_hash": "5a490308e138bb44628a3bb25ba70c97",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

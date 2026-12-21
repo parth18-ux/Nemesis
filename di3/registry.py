@@ -47,8 +47,9 @@ PHENOMENA = [
     _p('rebound', 'Rebound efficiency and contact time', 2, ['newtonian'], 'GP (b2_eta_gp_lin)', ['moze2025'],
        ['experiments/b2_eta_gp_lin/summary.json', 'experiments/b2_eta_gp_lin__lofo/summary.json', 'experiments/b2_tc_gp/summary.json'],
        'Contact time is mostly replicate scatter. No rebound versus deposition classifier.'),
-    _p('splash', 'Splashing threshold', 4, ['newtonian'], 'GP (di3.splash)', ['panjan2026'], ['experiments/b6_splash/summary.json'],
-       '44 thresholds; not significantly better than a refitted Mundo constant.'),
+    _p('splash', 'Splashing threshold', 4, ['newtonian'], 'GP (di3.splash)', ['panjan2026'], ['experiments/b6_splash/summary.json', 'experiments/s2_splash_rg/summary.json'],
+       '44 thresholds; not significantly better than a refitted Mundo constant. The Riboux-Gordillo gas-lift model, as published '
+       'or with its constant refitted, does significantly worse on these coated surfaces (s2).'),
     _p('coalescence', 'Drop-drop coalescence neck growth', 2, ['newtonian'], 'Xie crossover law (di3.coalescence) + neck measurement (di3.neck)', ['xie2025'],
        ['experiments/c1_coalescence/summary.json', 'experiments/d2_neck/summary.json', 'experiments/c3_coalescence_cross/summary.json'],
        'Free drops only. On sessile drops from another lab (Rostami) it fails without refit (c3): constant over-prediction at low Oh, '

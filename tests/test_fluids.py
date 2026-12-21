@@ -69,3 +69,12 @@ def test_card_models_reproduce_their_experiments():
     assert np.allclose(phenomena.coalescence_neck(cards[f"xie:{r['cst']}cSt"], r['R0'], r['tau'][:5]), coalescence.model(r, 'crossover', A)[:5])
     assert phenomena.predict('splash', cards['panjan:water'], D=2.5e-3)['ok']
     assert not phenomena.predict('fluid_transfer', cards['rostami:PEO 3per-1M'], D=2e-3, U=1., theta_adv=90.)['ok']
+
+def test_yield_deposition_routes_only_yield_stress_cards():
+    from di3.fluids import HerschelBulkley
+    from di3.yield_stress import shape
+    hb = card(HerschelBulkley(Q(21., 'Pa'), Q(5., 'Pa s^n'), Q(.4, '-')))
+    r = phenomena.predict('yield_deposition', hb, V=1e-6, gravity=False)
+    assert r['ok'] and np.allclose(r['value'], shape((6e-6 / np.pi) ** (1 / 3), 21., False, hb.sigma.value, hb.rho.value))
+    assert not phenomena.predict('yield_deposition', card(Newtonian(Q(1e-3, 'Pa s'))), V=1e-6)['ok']
+    R1, _ = shape(.02, 5., False); R2, _ = shape(.02, 50., False); assert R2 < R1   # stiffer gel spreads less

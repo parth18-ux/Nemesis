@@ -68,6 +68,11 @@ PHENOMENA = [
        ['experiments/r1_rheo_impact/summary.json'],
        'Published model, constants from the authors\' Carreau simulations. Our test covers only its Newtonian limit: good for '
        'advancing angles of 130 deg and above, strongly over-predicts on wetting surfaces (below 130 deg the router flags extrapolation). Not yet tested on non-Newtonian data.'),
+    _p('yield_deposition', 'Final shape of deposited yield-stress drops (no impact)', 4, ['yield_stress', 'shear_thinning'],
+       'Jalaal 2021 Bingham thin-film scaling, Heitmeier 2025 convention (di3.yield_stress)', ['heitmeier2025'],
+       ['experiments/y1_yield_stress/summary.json'],
+       'One dataset (Carbopol). Radius within about 25 % in microgravity; in Earth gravity the yield-stress dependence of the law '
+       'does worse than ignoring it. Surface tension and density assumed. Deposition only, not impact.'),
     _p('breakup', 'Breakup and instability', 5, RHEOLOGY, None, [], [], 'No data and no model.'),
 ]
 BY_KEY = {p['key']: p for p in PHENOMENA}

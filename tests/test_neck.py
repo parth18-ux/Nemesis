@@ -1,5 +1,8 @@
 import numpy as np
-from di3.neck import first_dark, measure, exponent
+import pytest
+
+pytest.importorskip("skimage")
+from di3.neck import exponent, first_dark, measure  # noqa: E402
 
 
 def test_first_dark_subpixel_and_run():

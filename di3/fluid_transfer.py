@@ -81,7 +81,7 @@ def score(d, mu, sd, by):
     y = d.beta.values; e = np.exp(mu) - y; cov = np.abs(np.log(y) - mu) <= Q90 * sd
     per = {str(g): {'n': int(k.sum()), 'rmse': float(np.sqrt(np.mean(e[k] ** 2))), 'bias': float(e[k].mean()), 'cov90': float(cov[k].mean())}
            for g in sorted(d[by].unique()) for k in [(d[by] == g).values]}
-    return {'n': len(d), 'rmse': float(np.sqrt(np.mean(e ** 2))), 'mae': float(np.mean(np.abs(e))), 'cov90': float(cov.mean()), 'per_group': per}
+    return {'n': len(d), 'rmse': float(np.sqrt(np.mean(e ** 2))), 'mae': float(np.mean(np.abs(e))), 'bias': float(e.mean()), 'cov90': float(cov.mean()), 'per_group': per}
 
 def run():
     OUT.mkdir(parents=True, exist_ok=True); d = load(); ms = models()

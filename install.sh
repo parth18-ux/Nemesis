@@ -11,7 +11,7 @@ venv/bin/pip install -q -r package_v2.1/requirements-lock.txt
 venv/bin/pip install -q -e .
 for a in "$@"; do
   case "$a" in
-    --full) venv/bin/pip install -q xgboost scikit-image pytest hypothesis httpx2 && venv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu || venv/bin/pip install -q torch ;;
+    --full) venv/bin/pip install -q xgboost scikit-image openpyxl pytest hypothesis httpx2 && venv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu || venv/bin/pip install -q torch ;;
     --cfd) venv/bin/di3 cfd-build ;;
   esac
 done

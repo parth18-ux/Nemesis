@@ -11,7 +11,7 @@ from . import DEPLOYED, EXP
 STATUS = {1: 'completed and experimentally validated', 2: 'implemented, insufficiently validated', 3: 'partially implemented',
           4: 'research prototype', 5: 'not implemented'}
 TOL = 1.1  # 10% margin on dataset property ranges (per-fluid values, not per-impact)
-RHEOLOGY = ('newtonian', 'shear_thinning', 'shear_thickening', 'viscoelastic')
+RHEOLOGY = ('newtonian', 'shear_thinning', 'shear_thickening', 'viscoelastic', 'yield_stress')
 
 DATASETS = {
     'moze2025': {'kind': 'experimental', 'ref': 'Moze et al., Data in Brief 61 (2025) 111697', 'fluids': 'water and glycerol 20-91 wt% (Newtonian)',
@@ -22,6 +22,9 @@ DATASETS = {
                 'surfaces': 'free drops', 'path': 'data_external/xie2025_coalescence'},
     'rostami2025': {'kind': 'experimental', 'ref': 'Rostami and Auernhammer, PRF 10 063603 (2025), Zenodo 15384569', 'fluids': 'water-glycerol and PEO solutions (viscoelastic)',
                     'surfaces': 'silanised glass, sessile drops', 'path': 'data_external/rostami2025_viscoelastic'},
+    'heitmeier2025': {'kind': 'experimental', 'ref': 'Heitmeier et al. 2025, arXiv 2507.04379, Zenodo 15806543 (expdata only; simdata is simulated)',
+                      'fluids': 'Carbopol 0.30-0.55 wt% (yield stress 6.5-55 Pa)', 'surfaces': 'pre-wetted glass, deposition (no impact)',
+                      'path': 'data_external/heitmeier2025_carbopol'},
     'basilisk_sweep': {'kind': 'simulated', 'ref': 'own Basilisk axisymmetric VOF runs (cfd/)', 'fluids': 'Moze fluid properties', 'surfaces': 'imposed contact angle',
                        'path': 'experiments/p4_cfd'},
 }
@@ -45,8 +48,9 @@ PHENOMENA = [
     _p('splash', 'Splashing threshold', 4, ['newtonian'], 'GP (di3.splash)', ['panjan2026'], ['experiments/b6_splash/summary.json'],
        '44 thresholds; not significantly better than a refitted Mundo constant.'),
     _p('coalescence', 'Drop-drop coalescence neck growth', 2, ['newtonian'], 'Xie crossover law (di3.coalescence) + neck measurement (di3.neck)', ['xie2025'],
-       ['experiments/c1_coalescence/summary.json', 'experiments/d2_neck/summary.json'],
-       'One dataset; t0 discrepancy for 100 cSt; A(Oh) hypothesis rejected.'),
+       ['experiments/c1_coalescence/summary.json', 'experiments/d2_neck/summary.json', 'experiments/c3_coalescence_cross/summary.json'],
+       'Free drops only. On sessile drops from another lab (Rostami) it fails without refit (c3): constant over-prediction at low Oh, '
+       'wrong regime at Oh 3. t0 discrepancy for 100 cSt; A(Oh) hypothesis rejected.'),
     _p('viscoelastic', 'Viscoelastic coalescence', 4, ['viscoelastic'], 'observed exponents only (di3.visco), no predictive model', ['rostami2025'],
        ['experiments/c2_viscoelastic/summary.json'],
        'Exponents from the authors\' processed curves; tau_ve or Ec inconsistency for PEO 3% 1M; kept separate from Xie.', needs=('tau',)),
@@ -56,10 +60,14 @@ PHENOMENA = [
        ['panjan2026', 'basilisk_sweep'], ['experiments/p6_dynamic_angle/compare.json', 'experiments/p1_external/summary.json'],
        'Receding angle assumed; static angle does not explain REF-H; no contact-line friction or pinning model.'),
     _p('cfd', 'CFD of impact', 4, ['newtonian'], 'Basilisk axisymmetric VOF (cfd/)', ['basilisk_sweep'],
-       ['experiments/p4_cfd/cfd_runs.csv', 'experiments/p4_cfd_feature/summary.json'],
-       'Simulated, labelled as such. Not validated against experiment and does not improve the learned model.'),
-    _p('non_newtonian_impact', 'Impact of shear-thinning or shear-thickening drops', 5, ['shear_thinning', 'shear_thickening'], None, [], [],
-       'No experimental data in the repository.'),
+       ['experiments/p4_cfd/cfd_runs.csv', 'experiments/p4_cfd_feature/summary.json', 'experiments/v1_cfd_validation/summary.json'],
+       'Simulated, labelled as such. Against Panjan experiments (v1, nothing fitted) good on non-wetting surfaces, over-predicts on '
+       'wetting surfaces and at high We; less accurate than the two-constant G2 model. Does not improve the learned model.'),
+    _p('non_newtonian_impact', 'Maximum spreading of shear-thinning or shear-thickening drops', 4, ['newtonian', 'shear_thinning', 'shear_thickening'],
+       'Mobaseri, Kumar and Cheng 2025: characteristic shear rate + Pade approximant (di3.rheo_impact)', ['panjan2026', 'moze2025'],
+       ['experiments/r1_rheo_impact/summary.json'],
+       'Published model, constants from the authors\' Carreau simulations. Our test covers only its Newtonian limit: good for '
+       'advancing angles of 130 deg and above, strongly over-predicts on wetting surfaces (below 130 deg the router flags extrapolation). Not yet tested on non-Newtonian data.'),
     _p('breakup', 'Breakup and instability', 5, RHEOLOGY, None, [], [], 'No data and no model.'),
 ]
 BY_KEY = {p['key']: p for p in PHENOMENA}
@@ -91,8 +99,8 @@ def support(fluid, ranges=None):
                f'missing {miss}' if miss else '')
         level = p['status'] if ok else None
         rs = [ranges[k] for k in p['data'] if ranges and k in ranges]
-        if ok and rs and fluid.known('rho', 'sigma', 'shear'):
-            v = {'mu': float(fluid.shear.viscosity(1.)), 'sigma': fluid.sigma.value, 'rho': fluid.rho.value}
+        if ok and rs and fluid.known('rho', 'sigma', 'shear') and fluid.mu_reference() is not None:
+            v = {'mu': fluid.mu_reference(), 'sigma': fluid.sigma.value, 'rho': fluid.rho.value}
             inside = any(all(r[q][0] / TOL <= v[q] <= r[q][1] * TOL for q in v) for r in rs)
             if not inside: level, why = None, 'extrapolation: fluid properties outside the experimental data of this model'
         out[p['key']] = {'ok': ok, 'level': level, 'why_not': why}

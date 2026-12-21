@@ -1,0 +1,95 @@
+%=====================================================================
+% Paper v5 additions (research programme, 14 to 20 December 2026)
+%=====================================================================
+\section{Beyond spreading: contact time, rebound and unseen fluids}\label{sec:beyond}
+The sections so far hold out surfaces. This section asks two further questions on the same Mo\v{z}e data: can the other measured outputs, contact time $t_c$ and rebound efficiency $\eta$, be predicted on unseen surfaces, and how do the models behave on a fluid that was never seen (leave one fluid out, LOFO)? All numbers are from experiments/b2\_*, experiments/*\_\_lofo and experiments/leaderboard.
+
+\subsection{Contact time and rebound efficiency}\label{sec:tc}
+Jereb et al.\ \cite{jereb} fitted correlations and a GP to this dataset on random splits. Their Eq.~7 ($\bmax$) and Eq.~8 ($\eta$) with the published coefficients give $R^2$ 0.966 and 0.728 on our copy of the data, matching their stated values. This reproduces their fits but is not a blind test, since the coefficients were fitted on the same data. One discrepancy is unresolved: they report 1,366 rows with $t_c$ and $\eta$, while our copy has both for all 1,498.
+
+Table~\ref{tab:split} shows why the split matters. Random 80/20 splits place replicates of one condition in both training and test sets. For $t_c$ this is the whole apparent skill: $R^2$ falls from 0.498 to 0.000 under LOSO with the same XGBoost settings. The replicate noise floor (leave one replicate out, condition mean) is 0.0336 for $\bmax$, 0.00269\,s for $t_c$ and 0.0207 for $\eta$. For $t_c$ replicate scatter is about 74\% of the total standard deviation, so no model can reach a high $R^2$; the best LOSO model is ridge regression (0.00330\,s, $R^2$ 0.18), significantly better than the mean but only modestly better than the Richard, Clanet and Qu\'er\'e scaling \cite{richard} (0.00355\,s). For $\eta$, XGBoost (0.0349, $R^2$ 0.887) and a GP fitted on $\eta$ itself (0.0371) do not differ significantly (CI $[-0.0046, +0.0103]$); the log transform used for $\bmax$ hurts $\eta$ (0.0640), because values lie near zero.
+
+\begin{table}[H]\small
+\caption{Random split against LOSO, XGBoost with identical fixed settings, 5 random seeds (b2\_random\_split).}\label{tab:split}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Target & Random 80/20 $R^2$ & LOSO $R^2$\\\midrule
+$\bmax$ & 0.994 & 0.980\\
+$t_c$ & 0.498 & 0.000\\
+$\eta$ & 0.950 & 0.887\\\bottomrule
+\end{tabular*}\end{table}
+
+\subsection{Unseen fluids and the deployed model}\label{sec:lofo}
+Each of the five water--glycerol mixtures was held out in turn (Table~\ref{tab:lofo}); the bootstrap resamples whole fluids, so with five groups the intervals are wide. Tree models collapse because they cannot extrapolate in viscosity, and their 90\% intervals cover only 22 to 25\%. A Laan law mean under the unified GP lowers LOFO RMSE from 0.0827 to 0.0565 (CI $[-0.059, -0.002]$, better on 4 of 5 fluids; for 91\,wt\% from 0.1249 to 0.0399). It beats XGBoost on 5 of 5 fluids and the Jereb correlation, although that correlation saw the held-out fluid. On LOSO the two unified models are equal (0.0384 against 0.0387). On this evidence the deployed research model was changed from the unified GP (\S\ref{sec:unified}) to the unified GP with Laan mean. For $\eta$, the GP fitted on $\eta$ reaches LOFO 0.0270 against XGBoost 0.0603 (better on 5 of 5 fluids, CI $[-0.054, -0.010]$).
+
+\begin{table}[H]\small
+\caption{Leave one fluid out, $\bmax$ (B3; experiments/*\_\_lofo). Coverage is of nominal 90\% intervals.}\label{tab:lofo}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Model & LOFO RMSE & $R^2$ & Coverage\\\midrule
+\textbf{Unified GP + Laan mean (deployed)} & 0.0565 & 0.983 & 89.0\%\\
+Final GP + Laan mean & 0.0586 & 0.982 & 88.3\%\\
+Final GP (October) & 0.0776 & 0.968 & 80.6\%\\
+Jereb Eq.~7 (fitted on all five fluids) & 0.0792 & 0.966 & --\\
+Unified GP & 0.0827 & 0.963 & 79.6\%\\
+Ridge & 0.1503 & 0.879 & --\\
+XGBoost & 0.1801 & 0.826 & 25.4\%\\
+Random forest & 0.1970 & 0.792 & 21.7\%\\
+Laan law alone & 0.2321 & 0.711 & --\\\bottomrule
+\end{tabular*}\end{table}
+
+The deployed model (p5\_unified\_laan) scores LOSO 0.0384 (worst surface D50, 0.067), $\Delta$ $-1.6\times10^{-3}$ against the final GP with 95\% interval $-6.5$ to $+2.2\times10^{-3}$, 7 of 12 surface wins: not significant on unseen surfaces. With nested per fluid calibration its LOSO coverage is 90.3\%, every fluid between 89.7 and 90.9\%. REF-H RMSE is 0.0601 with coverage 73.6\% nominal and 77.6\% calibrated; 20 and 60\,wt\% glycerol on REF-H stay poorly covered (40 and 56\%). Because the difference from the final GP is not significant, the public web application keeps the October GP as its default and offers the deployed model as an option.
+
+\section{The inverse problem: which fluid, which viscosity}\label{sec:inverse}
+A forward model can be run backwards. Given the measured $\bmax$ of impacts on a surface the model has never seen, which fluid was it? For each LOSO fold, every impact was re-predicted under each of the five candidate fluids (median $\rho$, $\mu$, $\sigma$ of that fluid, dimensionless inputs recomputed) and the candidates were ranked by Gaussian log likelihood in log space, using each model's predictive variance. Chance is 0.2. Results (experiments/b5\_inverse; intervals are surface bootstrap):
+\begin{itemize}\itemsep1pt
+\item From $\bmax$ alone with the deployed model, the fluid is identified for 90.5\% of impacts [87.0, 93.1]; pooling the replicates of a condition gives 93.3\% [89.4, 96.3]; 99.5\% are within one class.
+\item Adding $\eta$ does not help (86.2\% [81.9, 90.5]); $\eta$ alone gives 37.2\% and the Laan law alone 36.4\%. The learned texture dependence, not the physics law, carries the information.
+\item Most errors confuse water with 20\,wt\% glycerol (52 and 57 impacts), whose viscosities differ by a factor of 1.7. The worst surface is D50 (74\%).
+\end{itemize}
+A harder test asks for a continuous viscosity of a fluid absent from training. Holding out each fluid (LOFO) and scanning $\mu$ from 0.5 to 500\,mPa\,s, with $\rho$ and $\sigma$ interpolated against $\ln\mu$ from the training fluids, gives Table~\ref{tab:visc}. The estimate is within a factor of 2 for 78 to 100\% of conditions; the 91\,wt\% fluid, an extrapolation, is recovered best. This is a demonstration on one dataset with five fluids, not a validated viscometer.
+
+\begin{table}[H]\small
+\caption{Viscosity of an unseen fluid from $\bmax$ (LOFO, per condition; b5\_inverse/lofo\_viscosity.json).}\label{tab:visc}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Held-out fluid & True $\mu$ (mPa\,s) & Median estimate & Median $|\Delta\ln\mu|$ & Within $\times2$\\\midrule
+Water & 0.94 & 1.33 & 0.343 & 85\%\\
+20\,wt\% & 1.60 & 1.26 & 0.336 & 91\%\\
+60\,wt\% & 9.14 & 13.3 & 0.376 & 80\%\\
+78\,wt\% & 36.7 & 25.1 & 0.382 & 78\%\\
+91\,wt\% & 151 & 149 & 0.102 & 100\%\\\bottomrule
+\end{tabular*}\end{table}
+
+\section{Splash onset on external data}\label{sec:splash}
+Panjan et al.\ \cite{panjan} report 44 splash threshold velocities for several liquids on surfaces of different wettability. The Mundo criterion \cite{mundo} $K = We^{1/2}Re^{1/4}$ with its published constant 57.7 predicts these thresholds with RMSE 1.156\,m/s (MAPE 43\%): the observed $K$ ranges from 91 to 165 (median 124), about twice the published value. Table~\ref{tab:splash} compares refitted forms and a GP (Mat\'ern 3/2 with ARD and white noise on $\ln D_0$, $\ln\rho$, $\ln\mu$, $\ln\sigma$, $\cos\theta$, $\cos\theta_{adv}$), held out by liquid (LOFO) and by surface (LOSO). The GP is best in both, but its advantage over the refitted Mundo constant is not significant under LOFO (CI $[-0.214, +0.044]$); under LOSO it is ($[-0.220, -0.057]$), with only three surfaces. Adding wettability to the Mundo form makes it worse. These are threshold data from another laboratory, not the Mo\v{z}e impacts, and they are kept separate from the spreading results.
+
+\begin{table}[H]\small
+\caption{Splash threshold velocity (m/s), Panjan et al.\ data (b6\_splash/summary.json).}\label{tab:splash}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Model & LOFO RMSE & LOFO MAPE & LOSO RMSE & LOSO MAPE\\\midrule
+GP & 0.296 & 8.5\% & 0.447 & 12.8\%\\
+Mundo, constant refitted & 0.398 & 15.5\% & 0.541 & 20.8\%\\
+Mundo, linear in $\cos\theta_{adv}$ & 0.437 & 15.7\% & 0.633 & 24.1\%\\
+Ridge & 0.586 & 18.4\% & 1.079 & 28.7\%\\
+Mundo, published 57.7 & 1.156 & 43.3\% & 1.156 & 43.3\%\\\bottomrule
+\end{tabular*}\end{table}
+
+\section{Drop coalescence on public data}\label{sec:coal}
+Two public coalescence datasets were analysed separately; they differ in geometry, fluids and measurement, and are not pooled. In each case the experimental observations are reported first and the interpretation second.
+
+\subsection{Newtonian drops (Xie et al.\ 2025)}
+Xie, Corpart, Deblais and Bonn \cite{xie2025} published neck radius curves $r(t)$ for 11 runs of free drops of water and silicone oils from 1 to 1000\,cSt (Ohnesorge 0.004 to 6.8, 230k to 371k frames per second), and raw image stacks for three runs.
+
+\emph{Reproduction of the scaling.} On the authors' processed curves, their viscous to inertial crossover with fitted prefactor $A = 0.693$ (published 0.71) gives a mean RMSE in $\log_{10}(r/R_0)$ of 0.0526 with the published $A$ and 0.0540 when $A$ is fitted leaving one viscosity out ($A$ 0.674 to 0.702 across folds). The pure viscous and pure inertial laws give 0.490 and 0.410. Our own hypothesis that $A$ varies log linearly with $Oh$ did not transfer to unseen viscosities (0.0610; better on 4 of 11 runs) and is reported as a negative result.
+
+\emph{Independent measurement.} A separate pipeline (di3/neck.py) measured the neck from the raw frames without using the authors' $r(t)$: Otsu threshold, edges with sub-pixel crossing, 15 segmentation variants per frame for uncertainty, the authors' stated scale of 1.09\,$\mu$m/px, and our own contact time. Frame by frame, the measured radius agrees with the published curves to a median of 0.31\% (water, 186 frames) and 0.15\% (100\,cSt, 786 frames). The growth exponent over $r/R_0$ 0.03 to 0.3 agrees for water (0.474, variant range 0.464 to 0.495, against 0.493) but not for 100\,cSt (0.751 against 0.668). The difference comes from the contact time: ours is 18 frames (78\,$\mu$s) later than the authors'. The edge measurement is therefore validated; the 100\,cSt exponent is a documented discrepancy, not a reproduction. The 100\,cSt alignment used the published curve to find the clip offset, so that agreement is not fully independent, and the length scale was taken from the authors, not measured.
+
+\subsection{Viscoelastic drops (Rostami and Auernhammer 2025)}
+Rostami and Auernhammer \cite{rostami2025} published neck height $h(t)$ and width $r_b(t)$ for sessile drops of glycerol and PEO solutions. We fitted growth exponents to their processed curves over their window (0.3 to 20\,ms); we did not re-segment their videos.
+
+\emph{Observations.} The glycerol $r_b$ exponents are 0.44 and 0.45, against the paper's 0.43. Every PEO sample grows more slowly than the Newtonian fluids ($h$ exponents 0.22 to 0.44 against 0.44 to 0.54). The $h$ exponents are lowest, 0.22 to 0.28, near an elastocapillary number $Ec$ of about 1 and higher on both sides; a monotonic rank test finds no trend (Spearman $\rho$ 0.45, $p$ 0.26, 8 samples). Window and contact time sensitivity ($\pm0.03$ to 0.1) exceeds the bootstrap intervals and is the honest uncertainty.
+
+\emph{A parameter inconsistency.} $Ec\,\eta_0/\tau_{ve}$ should equal $\sigma/d$ for every sample. It is 32.1 to 32.4\,N/m$^2$ for 7 of 8 samples but 190 for PEO 3\% 1M, the sample with the lowest exponent. Either its $Ec$ is about 0.16 rather than 0.92, or its relaxation time is about 0.095\,s; this decides where the minimum lies and needs the authors to resolve.
+
+\emph{Interpretation.} The authors attribute the trend to elasticity resisting early neck growth most when the relaxation time matches the viscocapillary time. Our exponents agree with a non-monotonic shape for $h$ but, with eight samples, run-to-run spread and the inconsistency above, do not establish the position of the minimum. This interpretation was not tested here.
+
+\section{A negative result: settling video timing}\label{sec:settling}
+Public high-speed videos of drops settling in a second liquid were analysed for terminal velocity against Stokes, Hadamard--Rybczynski and Schiller--Naumann drag. The length scale could be calibrated on 12 of 13 videos (17.4 to 22.1\,px/mm, from the published dropper geometry), but the time base could not: the exported frame step is undocumented, and a free-fall check on six water videos gave negative accelerations in three and implied frame rates of 1593 to 2256 per second, with wide ranges, in the others. At the assumed 4000 frames per second the speeds would be 5 to 45 times Stokes. No settling result is therefore reported, and these videos are excluded from all conclusions. Resolving it requires the export frame step from the data authors.

@@ -1,0 +1,8 @@
+phi,branch_slope,max_step_slope,shear_rate_at_min_viscosity,dst_predicted,impacts,impacts_with_dilatancy,dilatancy_observed,router_non_newtonian_impact
+0.301,0.62,1.166,14.62,False,9,0,False,"missing ['rho', 'sigma']"
+0.345,0.593,1.135,14.62,False,9,0,False,"missing ['rho', 'sigma']"
+0.364,0.605,1.076,21.43,False,9,0,False,"missing ['rho', 'sigma']"
+0.373,0.713,1.33,21.42,False,0,0,,"missing ['rho', 'sigma']"
+0.392,1.718,6.255,14.59,True,9,9,True,model does not cover ['discontinuous_thickening']
+0.411,2.457,8.874,14.62,True,8,8,True,model does not cover ['discontinuous_thickening']
+0.431,2.135,9.388,9.96,True,6,6,True,model does not cover ['discontinuous_thickening']

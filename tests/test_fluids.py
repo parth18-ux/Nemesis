@@ -16,7 +16,7 @@ def test_behaviour_from_the_law_not_a_label():
     assert card(Carreau(Q(.01, 'Pa s'), Q(.001, 'Pa s'), Q(.1, 's'), Q(1.3, '-'))).behaviour()['shear'] == 'shear_thickening'
     assert card(PowerLaw(Q(.1, 'Pa s^n'), Q(1., '-'))).behaviour()['shear'] == 'newtonian'
     ve = card(ZeroShearOnly(Q(.5, 'Pa s')), tau=Q(.01, 's'))
-    assert ve.behaviour() == {'shear': 'unknown', 'viscoelastic': True, 'yield_stress': False} and ve.rheology() == {'viscoelastic'}
+    assert ve.behaviour() == {'shear': 'unknown', 'thickens': False, 'viscoelastic': True, 'yield_stress': False, 'dst': None} and ve.rheology() == {'viscoelastic'}
     hb = card(HerschelBulkley(Q(5., 'Pa'), Q(.1, 'Pa s^n'), Q(.6, '-')))
     assert hb.rheology() == {'shear_thinning', 'yield_stress'}
 
@@ -78,3 +78,13 @@ def test_yield_deposition_routes_only_yield_stress_cards():
     assert r['ok'] and np.allclose(r['value'], shape((6e-6 / np.pi) ** (1 / 3), 21., False, hb.sigma.value, hb.rho.value))
     assert not phenomena.predict('yield_deposition', card(Newtonian(Q(1e-3, 'Pa s'))), V=1e-6)['ok']
     R1, _ = shape(.02, 5., False); R2, _ = shape(.02, 50., False); assert R2 < R1   # stiffer gel spreads less
+
+def test_tabulated_dst_refused_by_spreading_model():
+    from di3.fluids import Tabulated
+    from di3.registry import support
+    g = (1., 3., 10., 30., 100., 300.)
+    cst = card(Tabulated(g, (1., .6, .4, .5, .7, 1.), 'published'))      # thins then thickens mildly (fitted slope < 1)
+    dst = card(Tabulated(g, (1., .6, .4, 4., 40., 400.), 'published'))   # jumps: fitted slope >= 1
+    assert 'shear_thickening' in cst.rheology() and cst.behaviour()['dst'] is False
+    assert 'discontinuous_thickening' in dst.rheology()
+    assert support(cst)['non_newtonian_impact']['ok'] and not support(dst)['non_newtonian_impact']['ok']

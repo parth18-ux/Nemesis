@@ -1,18 +1,18 @@
 # Graph Report - Nemesis  (2026-12-21)
 
 ## Corpus Check
-- 557 files · ~1,159,604 words
+- 563 files · ~1,172,362 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 223 file(s) not represented in the graph (top: .csv 162, .fig 30, .tex 8)
-- WARNING: 223 of 947 files seen (24%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 230 file(s) not represented in the graph (top: .csv 169, .fig 30, .tex 8)
+- WARNING: 230 of 960 files seen (24%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 1511 nodes · 2900 edges · 168 communities (82 shown, 86 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 77 edges (avg confidence: 0.87)
+- 1539 nodes · 2951 edges · 174 communities (87 shown, 87 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 79 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bbf019d7`
+- Built from commit: `7abcae15`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - app.mjs
 - json
 - jobs.py
-- candidates.py
+- json
 - numpy
 - di3/engine.py
 - build.js
@@ -35,7 +35,7 @@
 - Machine learning for droplet impact, and GP / uncertainty methods for small-data cross-surface generalisation
 - Quantitative morphology extraction from SEM of laser-textured surfaces, and surface descriptors for wetting studies
 - Droplet impact maximum spreading (beta_max = Dmax/D0): physics, correlations and the role of wettability / contact angle
-- GP
+- Tabulated
 - Predictor
 - package.json
 - sem.py
@@ -57,7 +57,7 @@
 - test_fluids.py
 - numpy
 - fluids.py
-- json
+- subprocess
 - SEM image training — release 2.1
 - test_cfd_jobs.py
 - sem_measure.py
@@ -90,7 +90,7 @@
 - test_sem_api.py
 - imagereader.mjs
 - Nemesis: Droplet Intelligence 3.0
-- json
+- worst
 - request_id
 - Sk
 - rheo_impact.py
@@ -102,10 +102,11 @@
 - Droplet Intelligence: audit against the original objective (21 Dec 2026)
 - L1: candidate labs for experimental validation (20 Dec 2026)
 - GP
-- droplet/serve.py
+- platform/engine.py
 - V1: Basilisk CFD against Panjan 2026 experiments (prediction, not calibration)
-- Linear
+- cfd_validate.py
 - G2: advancing contact angle inside the physics term
+- di3/__init__.py
 - B5: inverse problem (which fluid, what viscosity) from measured spreading
 - C1: drop-drop coalescence, reproduction of Xie et al. 2025
 - D2: independent neck radius measurement from the raw Xie et al. 2025 frames
@@ -114,7 +115,7 @@
 - G3 literature inventory and dataset catalogue (21 Dec 2026)
 - video.mjs
 - Mean
-- route
+- dst_impact.py
 - Const
 - XGB
 - Handler
@@ -182,6 +183,11 @@
 - S2: Riboux-Gordillo splash threshold on Panjan 2026 (physics before ML)
 - G3 roadmap and status (21 Dec 2026)
 - kamal2024_moving_substrate/SOURCE.md
+- gp.py
+- Wetting
+- Experimental data_97d5c256.md
+- mobaseri2026_shear_thickening/SOURCE.md
+- zhao2026_rodare/SOURCE.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `data()` - 49 edges
@@ -191,34 +197,34 @@
 5. `ImageDescGP` - 20 edges
 6. `bootstrap_delta()` - 18 edges
 7. `Predictor` - 18 edges
-8. `get()` - 17 edges
-9. `ResearchTests` - 17 edges
-10. `T` - 16 edges
+8. `Q` - 17 edges
+9. `get()` - 17 edges
+10. `ResearchTests` - 17 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `9. Release contract and evaluation gates` --references--> `beta_max()`  [INFERRED]
   package_v2.1/docs/DESIGN_PROPOSAL.md → di3/rheo_impact.py
+- `Change in the system` --references--> `Tabulated`  [INFERRED]
+  experiments/u1_dst_impact/U1_REPORT.md → di3/fluids.py
 - `Findings` --references--> `yield_deposition()`  [INFERRED]
   experiments/y1_yield_stress/Y1_REPORT.md → di3/phenomena.py
 - `v21()` --calls--> `Predictor`  [INFERRED]
   di3/api/app.py → package_v2.1/droplet/predict.py
 - `main()` --calls--> `load()`  [INFERRED]
   di3/audit_weights.py → package_v2.1/droplet/data.py
-- `main()` --calls--> `Predictor`  [INFERRED]
-  di3/audit_weights.py → package_v2.1/droplet/predict.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (168 total, 86 thin omitted)
+## Communities (174 total, 87 thin omitted)
 
 ### Community 0 - "schemas.py"
-Cohesion: 0.16
+Cohesion: 0.14
 Nodes (14): CFDIn, CompareIn, CurveIn, DesignIn, Fluid, FluidProps, ImpactIn, Interval (+6 more)
 
 ### Community 1 - "cli.py"
-Cohesion: 0.16
-Nodes (6): Service, cfd_build(), doctor(), main(), _ver(), test_matches_training_fit_on_refh()
+Cohesion: 0.33
+Nodes (5): Service, cfd_build(), doctor(), main(), _ver()
 
 ### Community 2 - "T"
 Cohesion: 0.06
@@ -229,16 +235,20 @@ Cohesion: 0.09
 Nodes (28): cases, invalid, models, r, result, root, ask(), bar() (+20 more)
 
 ### Community 5 - "jobs.py"
-Cohesion: 0.22
-Nodes (7): cfd_submit(), cfd_numbers(), _db(), record(), run_cfd(), _set(), submit_cfd()
+Cohesion: 0.19
+Nodes (9): cfd_list(), cfd_submit(), cfd_numbers(), _db(), recent(), record(), run_cfd(), _set() (+1 more)
+
+### Community 6 - "json"
+Cohesion: 0.13
+Nodes (5): image_descriptors(), XGB, maha(), run(), run()
 
 ### Community 7 - "numpy"
-Cohesion: 0.13
-Nodes (13): cond_table(), fit(), ivr(), kmat(), post_cov(), replay(), run(), frame() (+5 more)
+Cohesion: 0.20
+Nodes (11): cond_table(), fit(), ivr(), kmat(), post_cov(), replay(), run(), frame() (+3 more)
 
 ### Community 8 - "di3/engine.py"
-Cohesion: 0.27
-Nodes (9): _inner(), qset(), run(), compare(), _fit(), make(), metrics(), order_quantile() (+1 more)
+Cohesion: 0.24
+Nodes (8): qset(), run(), compare(), _fit(), glycerol(), metrics(), order_quantile(), run()
 
 ### Community 9 - "build.js"
 Cohesion: 0.06
@@ -246,19 +256,19 @@ Nodes (31): B(), bd, BF, C, CAP(), ci3(), corr, covMax (+23 more)
 
 ### Community 10 - "pandas"
 Cohesion: 0.26
-Nodes (12): bootstrap(), fingerprint(), fit_fold(), run(), audit(), condition_ids(), load(), run() (+4 more)
+Nodes (11): bootstrap(), fingerprint(), run(), audit(), condition_ids(), features(), load(), choose() (+3 more)
 
 ### Community 11 - "external.py"
-Cohesion: 0.26
-Nodes (11): bootstrap_delta(), loso(), rmse(), run(), run_physics_wettability(), run_refined(), summarize(), wettability() (+3 more)
+Cohesion: 0.16
+Nodes (11): bootstrap_delta(), loso(), rmse(), run(), run_physics_wettability(), run_refined(), summarize(), GP (+3 more)
 
 ### Community 12 - "Wettability, not texture, limits Droplet Intelligence"
 Cohesion: 0.07
 Nodes (27): A GP on this dataset exists; grouped validation and calibrated intervals do not, A second public dataset already enables an external transfer test, CFD can sweep contact angle, but static angles bias beta_max up to 30%, Channel width, not CNN features, is the SEM bottleneck, Conclusion, Contact angle matters most where REF-H fails: low We, low viscosity, Established evidence, Established evidence (+19 more)
 
 ### Community 13 - "train.py"
-Cohesion: 0.18
-Nodes (8): save(), image_descriptors(), ImageDescGP, run(), common(), descriptors(), reliability(), unified()
+Cohesion: 0.15
+Nodes (11): load(), save(), ImageDescGP, data(), fold(), run(), common(), descriptors() (+3 more)
 
 ### Community 14 - "CFD simulation of droplet impact (VOF / level set / LBM) for beta_max data, and multi-fidelity learning with simulations"
 Cohesion: 0.07
@@ -276,17 +286,21 @@ Nodes (26): Cited Findings, Cited Findings, Cited Findings, Cited Findings, Cite
 Cohesion: 0.07
 Nodes (26): Cited Findings, Cited Findings, Cited Findings, Cited Findings, Cited Findings, Droplet impact maximum spreading (beta_max = Dmax/D0): physics, correlations and the role of wettability / contact angle, Gaps, Gaps (+18 more)
 
+### Community 18 - "Tabulated"
+Cohesion: 0.18
+Nodes (6): Tabulated, Change in the system, Question and rule (fixed before reading the impact labels), Result, U1: steady rheometry predicts which shear-thickening drops turn dilatant on impact, What this does and does not show
+
 ### Community 20 - "package.json"
 Cohesion: 0.12
 Nodes (19): @fontsource/barlow, @fontsource/barlow-semi-condensed, @fontsource/ibm-plex-mono, vite, dependencies, @fontsource/barlow@^5.0.0, @fontsource/barlow-semi-condensed@^5.0.0, @fontsource/ibm-plex-mono@^5.0.0 (+11 more)
 
 ### Community 21 - "sem.py"
-Cohesion: 0.20
-Nodes (11): portable(), describe(), get_images(), encode(), prepare(), run(), run_fold(), SEMEncoder (+3 more)
+Cohesion: 0.21
+Nodes (11): describe(), get_images(), encode(), main(), prepare(), run(), run_fold(), SEMEncoder (+3 more)
 
 ### Community 22 - "test_api.py"
-Cohesion: 0.09
-Nodes (6): c(), test_predict_curve(), test_property_finite_and_ordered(), test_rejects_bad_input(), test_rejects_non_finite(), test_v21_parity_through_api()
+Cohesion: 0.10
+Nodes (5): c(), test_predict_curve(), test_property_finite_and_ordered(), test_rejects_bad_input(), test_rejects_non_finite()
 
 ### Community 23 - "coalescence.py"
 Cohesion: 0.13
@@ -297,7 +311,7 @@ Cohesion: 0.12
 Nodes (16): A1. Public datasets with per-impact or per-condition beta_max (2010-2026), A2. Other Može / Golobič / Zupančič datasets, B. Active learning / Bayesian experimental design for GP regression on small grouped data, Cited Findings, Cited Findings, Cited Findings, Gaps, Gaps (+8 more)
 
 ### Community 25 - "neck.py"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (15): compare(), exponent(), first_dark(), fit_t0(), frames(), measure(), nominal(), overlays() (+7 more)
 
 ### Community 26 - "impact.c"
@@ -305,32 +319,32 @@ Cohesion: 0.18
 Nodes (4): adapt(), logfile(), stop(), track()
 
 ### Community 27 - "predict.py"
-Cohesion: 0.19
-Nodes (5): features(), Predictor, validate_input(), main(), SEMTests
+Cohesion: 0.21
+Nodes (4): main(), kernel(), Predictor, SEMTests
 
 ### Community 28 - "app.py"
-Cohesion: 0.13
-Nodes (16): cfd_list(), dataset(), datasets(), health(), lifespan(), metadata(), models(), phenomena() (+8 more)
+Cohesion: 0.17
+Nodes (15): dataset(), datasets(), health(), lifespan(), metadata(), models(), phenomena(), _predict() (+7 more)
 
 ### Community 29 - "baselines.py"
-Cohesion: 0.15
-Nodes (9): clanet(), Corr, jereb(), rcq(), build(), r2(), table(), test_laan_published_constant_and_value() (+1 more)
+Cohesion: 0.21
+Nodes (6): Corr, build(), r2(), table(), test_laan_published_constant_and_value(), test_leaderboard_has_baselines_and_deployed()
 
 ### Community 30 - "wet_transfer.py"
-Cohesion: 0.22
-Nodes (12): panjan(), check_leakage(), cv(), features(), LaanPub, load(), models(), report() (+4 more)
+Cohesion: 0.20
+Nodes (13): panjan(), check_leakage(), cv(), features(), LaanPub, load(), models(), report() (+5 more)
 
 ### Community 31 - "os"
 Cohesion: 0.18
 Nodes (3): font_faces(), font_faces(), font_faces()
 
 ### Community 32 - "splash.py"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (14): boot(), cv(), load(), main(), Mundo, beta(), critical_speed(), refit() (+6 more)
 
 ### Community 33 - "pytest"
-Cohesion: 0.25
-Nodes (5): c(), test_compare_matches_predict_and_ranks(), test_design_grid(), test_phi_for_range(), test_recommend()
+Cohesion: 0.23
+Nodes (6): c(), test_compare_matches_predict_and_ranks(), test_design_grid(), test_latent_cov_consistent_with_predict(), test_phi_for_range(), test_recommend()
 
 ### Community 34 - "Droplet Intelligence: System Architecture and Model Development Workflow"
 Cohesion: 0.17
@@ -345,36 +359,28 @@ Cohesion: 0.17
 Nodes (11): 10. What needs you (Parth), 1. What was checked, 2. Baseline metrics, reproduced, 3. Discrepancies found, 4. Data and feature audit, 5. First new result: what actually goes wrong on REF-H, 6. Literature: what changes the plan, 7. Ranked improvement matrix (+3 more)
 
 ### Community 37 - "test_fluids.py"
-Cohesion: 0.16
-Nodes (14): Carreau, HerschelBulkley, PowerLaw, Q, Wetting, support(), card(), test_behaviour_from_the_law_not_a_label() (+6 more)
+Cohesion: 0.19
+Nodes (16): Carreau, HerschelBulkley, Newtonian, PowerLaw, Q, alpha(), beta_max(), card() (+8 more)
 
 ### Community 38 - "numpy"
-Cohesion: 0.25
-Nodes (11): boot(), candidates(), evaluate(), _fold(), lofo(), _lofo(), loglik(), main() (+3 more)
+Cohesion: 0.15
+Nodes (13): Linear, make(), boot(), candidates(), evaluate(), _fold(), lofo(), _lofo() (+5 more)
 
 ### Community 39 - "fluids.py"
-Cohesion: 0.11
-Nodes (10): catalogue(), Cross, Fluid, _newt(), Newtonian, _qdict(), ranges(), run() (+2 more)
-
-### Community 40 - "json"
-Cohesion: 0.16
-Nodes (7): case(), data(), glycerol(), fold(), run(), maha(), run()
+Cohesion: 0.12
+Nodes (8): catalogue(), Cross, Fluid, _newt(), _qdict(), ranges(), run(), ZeroShearOnly
 
 ### Community 41 - "SEM image training — release 2.1"
 Cohesion: 0.22
 Nodes (8): Image preparation, Learning architecture, Results, SEM image training — release 2.1, Uncertainty limits, Use the trained image model, Verification, What was actually trained
 
 ### Community 43 - "sem_measure.py"
-Cohesion: 0.24
-Nodes (8): img(), is_tif(), measure_image(), otsu(), period(), run(), texmask(), um_per_px_from_mag()
+Cohesion: 0.31
+Nodes (7): img(), is_tif(), measure_image(), otsu(), period(), run(), texmask()
 
 ### Community 44 - "phenomena.py"
-Cohesion: 0.18
-Nodes (10): coalescence_neck(), _const(), predict(), splash_speed(), spreading_beta(), spreading_beta_rheo(), beta_max(), predict() (+2 more)
-
-### Community 45 - "test_registry.py"
-Cohesion: 0.14
-Nodes (3): missing_evidence(), test_evidence_files_exist(), c()
+Cohesion: 0.20
+Nodes (8): coalescence_neck(), _const(), predict(), splash_speed(), spreading_beta(), spreading_beta_rheo(), predict(), test_card_models_reproduce_their_experiments()
 
 ### Community 46 - "Droplet Intelligence v2 — implemented architecture"
 Cohesion: 0.25
@@ -413,8 +419,8 @@ Cohesion: 0.40
 Nodes (4): Droplet Intelligence 3.0 (development), Install, Reproduce, Run
 
 ### Community 57 - "sem_measure"
-Cohesion: 0.21
-Nodes (3): data(), runs(), sem_measure()
+Cohesion: 0.19
+Nodes (4): data(), runs(), sem_measure(), um_per_px_from_mag()
 
 ### Community 58 - "bootstrap_delta"
 Cohesion: 0.16
@@ -425,15 +431,15 @@ Cohesion: 0.18
 Nodes (10): excludeFiles, maxDuration, buildCommand, framework, functions, api/index.py, installCommand, outputDirectory (+2 more)
 
 ### Community 70 - ".groups"
-Cohesion: 0.17
-Nodes (6): alpha(), characteristic(), Findings, R1: Mobaseri, Kumar, Cheng (PNAS 2025) spreading model, Newtonian limit test, Test available now, What the model is
+Cohesion: 0.18
+Nodes (5): characteristic(), Findings, R1: Mobaseri, Kumar, Cheng (PNAS 2025) spreading model, Newtonian limit test, Test available now, What the model is
 
 ### Community 71 - "models.py"
-Cohesion: 0.31
-Nodes (3): Model, optimizer(), fit_inner()
+Cohesion: 0.21
+Nodes (7): fit_fold(), portable(), run(), Model, optimizer(), fit_inner(), order_quantile()
 
 ### Community 72 - "test_sem_api.py"
-Cohesion: 0.24
+Cohesion: 0.22
 Nodes (4): c(), test_pitch_and_guard(), test_rejects_bad_input(), test_reproduces_descriptors()
 
 ### Community 73 - "imagereader.mjs"
@@ -444,21 +450,21 @@ Nodes (7): boxMean(), conv1d(), decodeFile(), loadImageGP(), parseTiff(), refl()
 Cohesion: 0.25
 Nodes (6): Data kept out of git, Data not in git, Deploy on Vercel, Layout, Nemesis: Droplet Intelligence 3.0, Run locally
 
-### Community 75 - "json"
-Cohesion: 0.16
-Nodes (10): conditions(), run(), simulate(), stats(), summarise(), cases(), worst(), report() (+2 more)
+### Community 75 - "worst"
+Cohesion: 0.27
+Nodes (4): cases(), worst(), test_v21_parity_through_api(), test_v21_parity()
 
 ### Community 78 - "rheo_impact.py"
 Cohesion: 0.18
-Nodes (5): run(), stats(), add_theta(), angles(), EnergyMeanGP
+Nodes (7): clanet(), jereb(), rcq(), add_theta(), angles(), EnergyMeanGP, pasandideh()
 
 ### Community 79 - "design.py"
-Cohesion: 0.26
-Nodes (8): compare(), design(), families(), _matrix(), phi_for(), _rank(), recommend(), test_latent_cov_consistent_with_predict()
+Cohesion: 0.29
+Nodes (7): compare(), design(), families(), _matrix(), phi_for(), _rank(), recommend()
 
 ### Community 80 - "service.py"
-Cohesion: 0.26
-Nodes (5): family(), frame(), out_of_support(), physics(), load()
+Cohesion: 0.31
+Nodes (5): family(), frame(), out_of_support(), physics(), test_matches_training_fit_on_refh()
 
 ### Community 81 - "B2: contact time and rebound efficiency (Jereb et al. 2025 comparison)"
 Cohesion: 0.29
@@ -488,9 +494,17 @@ Nodes (3): featureVector(), GP, m32()
 Cohesion: 0.29
 Nodes (6): Findings, Mesh sensitivity (HPO), Next, Prediction accuracy (nothing fitted), Setup, V1: Basilisk CFD against Panjan 2026 experiments (prediction, not calibration)
 
+### Community 89 - "cfd_validate.py"
+Cohesion: 0.33
+Nodes (5): conditions(), run(), simulate(), stats(), summarise()
+
 ### Community 90 - "G2: advancing contact angle inside the physics term"
 Cohesion: 0.33
 Nodes (5): Findings, Formulations tested (theta = advancing angle, measured per fluid and surface), G2: advancing contact angle inside the physics term, Limits, Results
+
+### Community 91 - "di3/__init__.py"
+Cohesion: 0.18
+Nodes (4): missing_evidence(), route(), test_evidence_files_exist(), test_route_refuses_unsupported_fluid_class()
 
 ### Community 92 - "B5: inverse problem (which fluid, what viscosity) from measured spreading"
 Cohesion: 0.40
@@ -520,9 +534,9 @@ Nodes (5): A. Sources with open data (catalogue), B. Literature without open tab
 Cohesion: 0.60
 Nodes (3): analyse(), largestBlob(), otsu()
 
-### Community 100 - "route"
-Cohesion: 0.50
-Nodes (3): route(), route(), test_route_refuses_unsupported_fluid_class()
+### Community 100 - "dst_impact.py"
+Cohesion: 0.31
+Nodes (4): branch_slope(), cards(), run(), support()
 
 ### Community 104 - "G1: transfer of spreading predictions to unseen fluids and fluid families"
 Cohesion: 0.50
@@ -538,27 +552,39 @@ Nodes (4): Data and comparison, Findings, Model, S2: Riboux-Gordillo splash thre
 
 ### Community 166 - "G3 roadmap and status (21 Dec 2026)"
 Cohesion: 0.50
-Nodes (3): Blocked (needs Parth), G3 roadmap and status (21 Dec 2026), Next, unblocked
+Nodes (3): Blocked (needs Parth), G3 roadmap and status (21 Dec 2026), Next, unblocked (all items below are done or closed as of 21 Dec; further progress needs the blocked data)
+
+### Community 168 - "gp.py"
+Cohesion: 0.25
+Nodes (3): replicate_var(), run(), stats()
+
+### Community 169 - "Wetting"
+Cohesion: 0.50
+Nodes (3): Wetting, wetting_catalogue(), test_wetting_belongs_to_the_pair()
+
+### Community 171 - "Experimental data_97d5c256.md"
+Cohesion: 0.50
+Nodes (3): Sheet: CAH=30°, Sheet: CAH=5°, Sheet: CAH=90°
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `droplet-intelligence`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 798 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **86 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 816 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **87 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Engine` connect `T` to `train.py`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `Engine` connect `T` to `json`, `platform/engine.py`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **What connects `droplet-intelligence` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `schemas.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.14130434782608695 - nodes in this community are weakly interconnected._
+- **Why does `Fluid` connect `fluids.py` to `test_fluids.py`, `.groups`, `dst_impact.py`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **Should `T` be split into smaller, more focused modules?**
-  _Cohesion score 0.057971014492753624 - nodes in this community are weakly interconnected._
-- **Why does `make_handler()` connect `T` to `train.py`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+  _Cohesion score 0.06341463414634146 - nodes in this community are weakly interconnected._
+- **Why does `Sk` connect `Sk` to `rheo_impact.py`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Should `app.mjs` be split into smaller, more focused modules?**
   _Cohesion score 0.08906882591093117 - nodes in this community are weakly interconnected._
-- **Why does `GP` connect `GP` to `numpy`, `external.py`, `train.py`, `wet_transfer.py`, `CFDMeanGP`, `rheo_impact.py`, `service.py`, `Mean`?**
-  _High betweenness centrality (0.010) - this node is a cross-community bridge._
-- **Should `numpy` be split into smaller, more focused modules?**
-  _Cohesion score 0.1282051282051282 - nodes in this community are weakly interconnected._

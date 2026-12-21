@@ -55,6 +55,20 @@ class HerschelBulkley:
         g = np.asarray(g, float); return self.tau_y.value / g + self.K.value * g ** (self.n.value - 1)
 
 @dataclass(frozen=True)
+class Tabulated:
+    """A measured flow curve (steady rheometry), interpolated in log-log. Outside the measured range the end values are held,
+    and behaviour() only looks inside the range."""
+    g: tuple; mu: tuple; source: str = 'published'; ref: str = ''
+    def __post_init__(self): assert self.source in SOURCES and len(self.g) == len(self.mu) >= 2, (self.source, len(self.g))
+    def viscosity(self, g): return np.exp(np.interp(np.log(np.asarray(g, float)), np.log(self.g), np.log(self.mu)))
+    def dst(self):
+        """Discontinuous shear thickening: on the branch above the viscosity minimum, the fitted d ln mu / d ln g reaches 1
+        (stress rising at least as g^2; criterion of Brown and Jaeger 2014). A slope fitted over the branch, so one noisy step
+        cannot trigger it."""
+        g, mu = np.log(self.g), np.log(self.mu); k = int(np.argmin(mu))
+        return bool(len(g) - k >= 3 and np.polyfit(g[k:], mu[k:], 1)[0] >= 1)
+
+@dataclass(frozen=True)
 class ZeroShearOnly:
     """Only the zero-shear viscosity is known; the curve is unavailable. Treated as constant, and flagged as such."""
     mu0: Q
@@ -72,29 +86,36 @@ class Fluid:
 
     def known(self, *props):
         """True when every named property (rho, sigma, shear, tau) has a value."""
+        sh = self.shear
         ok = {'rho': self.rho.value is not None, 'sigma': self.sigma.value is not None, 'tau': self.tau.value is not None,
-              'shear': all(getattr(self.shear, k).value is not None for k in self.shear.__dataclass_fields__)}
+              'shear': isinstance(sh, Tabulated) or all(getattr(sh, k).value is not None for k in sh.__dataclass_fields__)}
         return all(ok[p] for p in props)
 
     def behaviour(self, g_range=(1e1, 1e5), tol=.05):
         """Rheological behaviour computed from the card. Shear part from the local power-law index d ln mu / d ln g over
         g_range (default spans drop impact and coalescence shear rates); 'unknown' if the curve is not available."""
+        thickens = False
         if isinstance(self.shear, Newtonian): shear = 'newtonian'     # the constitutive law itself is constant viscosity
         elif isinstance(self.shear, ZeroShearOnly) or not self.known('shear'): shear = 'unknown'
         else:
+            if isinstance(self.shear, Tabulated): g_range = (max(g_range[0], min(self.shear.g)), min(g_range[1], max(self.shear.g)))
             g = np.logspace(*np.log10(g_range), 60); n = 1 + np.gradient(np.log(self.shear.viscosity(g)), np.log(g))
             shear = 'shear_thinning' if n.min() < 1 - tol else 'shear_thickening' if n.max() > 1 + tol else 'newtonian'
+            thickens = bool(n.max() > 1 + tol)   # a curve can thin and then thicken (dense suspensions); keep both
         if isinstance(self.shear, HerschelBulkley) and self.known('shear'):   # the yield term would read as thinning; use n
             n = self.shear.n.value; shear = 'shear_thinning' if n < 1 - tol else 'shear_thickening' if n > 1 + tol else 'newtonian'
         elastic = None if self.tau.value is None else bool(self.tau.value > 0)
         yields = isinstance(self.shear, HerschelBulkley) and self.known('shear') and self.shear.tau_y.value > 0
-        return {'shear': shear, 'viscoelastic': elastic, 'yield_stress': yields}
+        dst = self.shear.dst() if isinstance(self.shear, Tabulated) else None   # analytic laws cannot represent DST
+        return {'shear': shear, 'thickens': thickens, 'viscoelastic': elastic, 'yield_stress': yields, 'dst': dst}
 
     def rheology(self):
         """Set of rheology classes this fluid belongs to (used by the registry router)."""
         b = self.behaviour(); out = {b['shear']} - {'unknown'}
+        if b['thickens']: out.add('shear_thickening')
         if b['viscoelastic']: out.add('viscoelastic')
         if b['yield_stress']: out.add('yield_stress')
+        if b['dst']: out.add('discontinuous_thickening')
         return out
 
     def newtonian_mu(self):
@@ -124,7 +145,8 @@ class Fluid:
 
     def card(self):
         q = _qdict
-        sh = {k: q(getattr(self.shear, k)) for k in self.shear.__dataclass_fields__}
+        sh = ({'points': len(self.shear.g), 'source': self.shear.source, 'ref': self.shear.ref} if isinstance(self.shear, Tabulated)
+              else {k: q(getattr(self.shear, k)) for k in self.shear.__dataclass_fields__})
         return {'name': self.name, 'family': self.family, 'ref': self.ref, 'rho': q(self.rho), 'sigma': q(self.sigma),
                 'shear_law': type(self.shear).__name__, 'shear': sh, 'tau': q(self.tau), 'behaviour': self.behaviour(), 'rheology': sorted(self.rheology())}
 

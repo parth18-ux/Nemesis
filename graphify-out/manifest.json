@@ -2844,9 +2844,9 @@
     "semantic_hash": ""
   },
   "di3/fluids.py": {
-    "mtime": 1797835026.6496341,
-    "seen": 1797835830.8842566,
-    "ast_hash": "249a9f1f9c406f67146516a00dacef37",
+    "mtime": 1797882488.3322284,
+    "seen": 1797882596.4217062,
+    "ast_hash": "a5b542a6ab3a327c3ecb573839843067",
     "semantic_hash": ""
   },
   "di3/inverse.py": {
@@ -2880,9 +2880,9 @@
     "semantic_hash": ""
   },
   "di3/registry.py": {
-    "mtime": 1797836012.8169785,
-    "seen": 1797836049.1450636,
-    "ast_hash": "bab84ef6468b4534d3b5ce5c5ca93dcf",
+    "mtime": 1797882516.4307644,
+    "seen": 1797882596.4217234,
+    "ast_hash": "3fba25d9652c68200fa9b938319592af",
     "semantic_hash": ""
   },
   "di3/rheo_impact.py": {
@@ -3258,9 +3258,9 @@
     "semantic_hash": ""
   },
   "tests/test_fluids.py": {
-    "mtime": 1797835786.9201746,
-    "seen": 1797835830.8848104,
-    "ast_hash": "7eb0b8206c5d44cf4ba607fcf6fe623d",
+    "mtime": 1797882539.1082258,
+    "seen": 1797882596.4221418,
+    "ast_hash": "016ab6c064961432f45528e851d5315a",
     "semantic_hash": ""
   },
   "tests/test_inverse.py": {
@@ -3588,8 +3588,8 @@
     "semantic_hash": ""
   },
   "experiments/leaderboard/leaderboard.md": {
-    "mtime": 1797836028.9039414,
-    "seen": 1797836049.145647,
+    "mtime": 1797882551.751748,
+    "seen": 1797882596.4222102,
     "ast_hash": "20c8c0f4d486a321e3d68699911032f7",
     "semantic_hash": ""
   },
@@ -3966,9 +3966,9 @@
     "semantic_hash": ""
   },
   "reports/G3_LITERATURE_AND_DATA.md": {
-    "mtime": 1797835904.5228093,
-    "seen": 1797836049.1457942,
-    "ast_hash": "d5a713c96f3f4bf13199d03491065b45",
+    "mtime": 1797882589.418141,
+    "seen": 1797882596.4223278,
+    "ast_hash": "e438bddcd966bfb2cc9bdabe3bae67b4",
     "semantic_hash": ""
   },
   "experiments/c2_viscoelastic/exponent_vs_Ec.png": {
@@ -4332,15 +4332,51 @@
     "semantic_hash": ""
   },
   "reports/G3_ROADMAP.md": {
-    "mtime": 1797836044.9988174,
-    "seen": 1797836049.145727,
-    "ast_hash": "d01c56e5fab58c083e1880c41af4f407",
+    "mtime": 1797882589.4183905,
+    "seen": 1797882596.4222808,
+    "ast_hash": "a6450c5d9868687eaaffe471e3d40eed",
     "semantic_hash": ""
   },
   "experiments/s2_splash_rg/S2_REPORT.md": {
     "mtime": 1797836025.099667,
     "seen": 1797836049.1457784,
     "ast_hash": "5a490308e138bb44628a3bb25ba70c97",
+    "semantic_hash": ""
+  },
+  "di3/dst_impact.py": {
+    "mtime": 1797882531.3063853,
+    "seen": 1797882596.4217,
+    "ast_hash": "0718fe7d48986635b5f32c9355bc9419",
+    "semantic_hash": ""
+  },
+  "experiments/u1_dst_impact/summary.json": {
+    "mtime": 1797882531.535024,
+    "seen": 1797882596.4218783,
+    "ast_hash": "a50bd80069503e681dc9643120ed615c",
+    "semantic_hash": ""
+  },
+  "data_external/mobaseri2026_shear_thickening/SOURCE.md": {
+    "mtime": 1797882592.486324,
+    "seen": 1797882596.4221842,
+    "ast_hash": "b971e835cd0a8c4c7008a721e7983808",
+    "semantic_hash": ""
+  },
+  "data_external/zhao2026_rodare/SOURCE.md": {
+    "mtime": 1797838336.6730154,
+    "seen": 1797882596.4221973,
+    "ast_hash": "ba998886f2652eb6af6b4e9bcf1c5589",
+    "semantic_hash": ""
+  },
+  "experiments/u1_dst_impact/U1_REPORT.md": {
+    "mtime": 1797882589.4020014,
+    "seen": 1797882596.422217,
+    "ast_hash": "e38bfaec6a13aee872c5553142640575",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/Experimental data_97d5c256.md": {
+    "mtime": 1797882594.2485442,
+    "seen": 1797882596.4222202,
+    "ast_hash": "487991ed05affc6c897c737fe7f9c84c",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

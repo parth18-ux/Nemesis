@@ -42,7 +42,13 @@ def spreading_beta_rheo(f, D, U, theta_adv):
     return predict(f, D, U, theta_adv)[0]
 
 THETA_MIN_RHEO = 130  # calibration domain of Mobaseri 2025; below it R1 shows strong over-prediction
-MODELS = {'fluid_transfer': spreading_beta, 'non_newtonian_impact': spreading_beta_rheo, 'coalescence': coalescence_neck, 'splash': splash_speed}
+def yield_deposition(f, V, gravity=True):
+    """Final radius and height (m) of a deposited yield-stress drop of volume V (m3) (di3.yield_stress)."""
+    from .yield_stress import card_shape
+    return [float(x) for x in card_shape(f, V, gravity)]
+
+MODELS = {'yield_deposition': yield_deposition,
+          'fluid_transfer': spreading_beta, 'non_newtonian_impact': spreading_beta_rheo, 'coalescence': coalescence_neck, 'splash': splash_speed}
 
 def predict(phenomenon, fluid, ranges=None, **conditions):
     """Run the specialised model for this fluid if the registry supports the combination; otherwise say why not."""

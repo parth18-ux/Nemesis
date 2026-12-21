@@ -138,6 +138,11 @@
      "level": 4,
      "why_not": ""
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -238,6 +243,11 @@
      "ok": true,
      "level": 4,
      "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -340,6 +350,11 @@
      "level": 4,
      "why_not": ""
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -440,6 +455,11 @@
      "ok": true,
      "level": 4,
      "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -542,6 +562,11 @@
      "level": 4,
      "why_not": ""
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -642,6 +667,11 @@
      "ok": true,
      "level": 4,
      "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -744,6 +774,11 @@
      "level": 4,
      "why_not": ""
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -844,6 +879,11 @@
      "ok": true,
      "level": 4,
      "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -946,6 +986,11 @@
      "level": 4,
      "why_not": ""
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -1046,6 +1091,11 @@
      "ok": true,
      "level": 4,
      "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -1148,6 +1198,11 @@
      "level": 4,
      "why_not": ""
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -1248,6 +1303,11 @@
      "ok": true,
      "level": 4,
      "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -1350,6 +1410,11 @@
      "level": 4,
      "why_not": ""
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -1450,6 +1515,11 @@
      "ok": true,
      "level": 4,
      "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -1552,6 +1622,11 @@
      "level": 4,
      "why_not": ""
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -1652,6 +1727,11 @@
      "ok": true,
      "level": 4,
      "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -1754,6 +1834,11 @@
      "level": null,
      "why_not": "extrapolation: fluid properties outside the experimental data of this model"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -1854,6 +1939,11 @@
      "ok": true,
      "level": null,
      "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -1956,6 +2046,11 @@
      "level": null,
      "why_not": "extrapolation: fluid properties outside the experimental data of this model"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -2056,6 +2151,11 @@
      "ok": true,
      "level": null,
      "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -2158,6 +2258,11 @@
      "level": null,
      "why_not": "extrapolation: fluid properties outside the experimental data of this model"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -2258,6 +2363,11 @@
      "ok": true,
      "level": null,
      "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -2360,6 +2470,11 @@
      "level": null,
      "why_not": "missing ['rho', 'sigma', 'shear']"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -2460,6 +2575,11 @@
      "ok": false,
      "level": null,
      "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
     },
     "breakup": {
      "ok": false,
@@ -2562,6 +2682,11 @@
      "level": null,
      "why_not": "missing ['rho', 'sigma', 'shear']"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -2663,6 +2788,11 @@
      "level": null,
      "why_not": "missing ['rho', 'sigma', 'shear']"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -2760,6 +2890,11 @@
      "why_not": "model does not cover ['viscoelastic']"
     },
     "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
      "ok": false,
      "level": null,
      "why_not": "model does not cover ['viscoelastic']"
@@ -2865,6 +3000,11 @@
      "level": null,
      "why_not": "model does not cover ['viscoelastic']"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -2962,6 +3102,11 @@
      "why_not": "model does not cover ['viscoelastic']"
     },
     "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
      "ok": false,
      "level": null,
      "why_not": "model does not cover ['viscoelastic']"
@@ -3067,6 +3212,11 @@
      "level": null,
      "why_not": "model does not cover ['viscoelastic']"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -3164,6 +3314,11 @@
      "why_not": "model does not cover ['viscoelastic']"
     },
     "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
      "ok": false,
      "level": null,
      "why_not": "model does not cover ['viscoelastic']"
@@ -3269,6 +3424,11 @@
      "level": null,
      "why_not": "model does not cover ['viscoelastic']"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -3370,6 +3530,11 @@
      "level": null,
      "why_not": "model does not cover ['viscoelastic']"
     },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
     "breakup": {
      "ok": false,
      "level": null,
@@ -3467,6 +3632,11 @@
      "why_not": "model does not cover ['viscoelastic']"
     },
     "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
      "ok": false,
      "level": null,
      "why_not": "model does not cover ['viscoelastic']"

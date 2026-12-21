@@ -1,0 +1,22 @@
+<section id="other" class="alt">
+<p class="eyebrow">Result 10 · other outputs, same rules</p>
+<h2>Random splits flatter; published constants drift</h2>
+<div class="row">
+<div class="col">
+<h3>Contact time and rebound (Može data)</h3>
+<ul class="points">
+<li>Contact time R²: 0.50 on random splits, <b>0.00</b> on unseen surfaces. Replicates leak.</li>
+<li>Replicate scatter is about 74% of its spread: no model can do much.</li>
+<li>Rebound efficiency: GP 0.027 vs XGBoost 0.060 on unseen fluids.</li>
+</ul>
+</div>
+<div class="col">
+<h3>Splash onset (Panjan data, 44 thresholds)</h3>
+<ul class="points">
+<li>Mundo's published constant 57.7: error 1.16 m/s. Observed K is 91 to 165.</li>
+<li>Refitted constant 0.40 m/s; GP 0.30 m/s (not significant on unseen liquids).</li>
+</ul>
+</div>
+</div>
+<aside>Two quick checks with the same protocol. Contact time looks learnable on random splits, R squared 0.5, but that is replicate leakage: on unseen surfaces it drops to zero, because replicate scatter dominates. Rebound efficiency is learnable, and the GP is better than XGBoost on new fluids. On external splash data, the Mundo criterion with its published constant is off by about a factor of two; refitting the constant fixes most of it, and a GP is better but not significantly on held out liquids.</aside>
+</section>

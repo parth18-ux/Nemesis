@@ -25,6 +25,8 @@ DATASETS = {
     'heitmeier2025': {'kind': 'experimental', 'ref': 'Heitmeier et al. 2025, arXiv 2507.04379, Zenodo 15806543 (expdata only; simdata is simulated)',
                       'fluids': 'Carbopol 0.30-0.55 wt% (yield stress 6.5-55 Pa)', 'surfaces': 'pre-wetted glass, deposition (no impact)',
                       'path': 'data_external/heitmeier2025_carbopol'},
+    'kamal2024': {'kind': 'experimental', 'ref': 'Kamal et al. 2024, Zenodo 12684794 (moving substrate, aerodynamic rebound)',
+                  'fluids': 'water micro-drops', 'surfaces': 'plate moving at 46-156 m/s', 'path': 'data_external/kamal2024_moving_substrate'},
     'basilisk_sweep': {'kind': 'simulated', 'ref': 'own Basilisk axisymmetric VOF runs (cfd/)', 'fluids': 'Moze fluid properties', 'surfaces': 'imposed contact angle',
                        'path': 'experiments/p4_cfd'},
 }

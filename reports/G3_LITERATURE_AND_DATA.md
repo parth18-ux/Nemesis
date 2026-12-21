@@ -15,8 +15,8 @@ FIG (figures/SI only), REQ (on request), NONE.
 | 3 | Xie, Corpart, Deblais, Bonn, PRF 10 L042001 | Zenodo 15467489 | 2025 | coalescence | Newtonian 1-1000 cSt | free drops | r(t), raw stacks | OPEN-TAB + RAW | CC BY | not stated | coalescence law (C1, D2) | in repo |
 | 4 | Rostami & Auernhammer, PRF 10 063603 | Zenodo 15384569 | 2025 | coalescence (sessile) | Newtonian water-glycerol, viscoelastic PEO | silanised glass | h(t), r_b(t) | OPEN-TAB (processed) | CC BY | not stated | viscoelastic (C2), cross-lab test (C3) | in repo |
 | 5 | Heitmeier, D'Angelo, Jalaal, Voigtmann, arXiv 2507.04379 | Zenodo 15806543 (+15806731) | 2025 | deposition, final shape | yield stress (Carbopol, HB, 6.5-55 Pa) | pre-wetted glass, 1 g and micro-g | height, radius, volume | OPEN-TAB (exp + sim, separate keys) | CC BY 4.0 | not stated | only open yield-stress set | downloaded (data_external/heitmeier2025_carbopol) |
-| 6 | Kamal et al. | Zenodo 12684794 | not checked | impact on moving substrate, aerodynamic rebound | Newtonian | moving substrate | txt data + videos | OPEN-TAB + RAW | CC BY 4.0 | not checked | rebound, outside our geometry | catalogued only |
-| 7 | Zhao ... Auernhammer | RODARE 10.14278/rodare.4379 | 2026 | contact angle hysteresis, post-impact oscillation | Newtonian | not checked | not checked (6.1 MB) | OPEN | CC BY 4.0 | not checked | dynamic wettability | catalogued; next to fetch |
+| 6 | Kamal, Stumpf, Abdi Qezeljeh, Roisman, Hussong | Zenodo 12684794 | 2024 | impact on moving substrate, rebound/transition/splash | water micro-drops | plate 46-156 m/s | 200 conditions with std; outcome per point (Fig. 5a values) | OPEN-TAB + RAW | CC BY 4.0 | std of speed and D given | rebound vs splash, outside current models | downloaded (data_external/kamal2024_moving_substrate) |
+| 7 | Zhao ... Auernhammer | RODARE 10.14278/rodare.4379 | 2026 | contact angle hysteresis, post-impact oscillation | Newtonian | not checked | not checked (6.1 MB) | OPEN | CC BY 4.0 | not checked | dynamic wettability | rodare.hzdr.de blocked by this environment: needs Parth (download or allow host) |
 | 8 | CALS droplet friction | Zenodo 22748955 | 2026 | contact-line friction | MD simulation | simulated | friction | OPEN (simulated) | not checked | n/a | simulation only, never as experiment | catalogued only |
 | 9 | Inertia-dilatancy shear-thickening drop impact (Cheng group) | UMN Data Repository item | 2025-26 | impact | shear thickening (cornstarch) | not checked | not checked | OPEN per landing page, not fetchable here | not checked | not checked | only shear-thickening impact data known | blocked here; ask Parth to download |
 | 10 | Viscoelastic drops on granular bed | Mendeley kt5wxjptzd / DRUM | not checked | impact on granular bed | viscoelastic | granular | not checked | OPEN (Mendeley files blocked) | not checked | not checked | low (granular target) | catalogued only |
@@ -45,3 +45,10 @@ FIG (figures/SI only), REQ (on request), NONE.
 - Yield stress: only deposition data (Heitmeier). No yield-stress impact data.
 - Sessile coalescence: one lab (Rostami). Free-drop law fails there (C3).
 - Breakup: nothing found that is tabulated.
+
+## D. Digitisation decision: Mobaseri et al. 2025 (21 Dec 2026)
+Their experiments (xanthan 0.01-0.5 wt%, cornstarch 10-40 wt%, D0 3.4 mm, U0 0.5-1.5 m/s, Glaco superhydrophobic glass,
+static angle 150 +- 5 deg, hysteresis < 14 deg) appear only in Fig. 5, plotted as Dmax Re_c^-1/5 against P, where Re_c
+already uses their own characteristic shear rate. Digitising Fig. 5 would only return points placed by their model, so a
+test of the model on them is circular. Not done. A real test needs, per impact, U0, Dmax and the Table S1 rheology (SI, not
+in the arXiv PDF; PMC/PNAS fetch failed here). Rheology parameters from Table S1 plus their Movies would be enough.

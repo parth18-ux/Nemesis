@@ -1,0 +1,26 @@
+# G3 roadmap and status (21 Dec 2026)
+
+Evidence for every line: the report and summary.json named. Levels as in di3/registry.py.
+
+| Item | Status | Result | Evidence |
+|---|---|---|---|
+| Shared fluid card: Newtonian, Carreau, Cross, power law, Herschel-Bulkley, viscoelastic tau, provenance + uncertainty, wetting per liquid-surface pair | done | no fixed shear rate anywhere; Newtonian-only models refuse shear-dependent laws | di3/fluids.py, tests/test_fluids.py |
+| Characteristic shear rate for impact (Mobaseri 2025) | done, Newtonian limit only | good at theta_adv >= 130 deg, fails on wetting surfaces; router flags | experiments/r1_rheo_impact/R1_REPORT.md |
+| Coalescence law across labs (Xie on Rostami) | done | fails without refit on sessile drops | experiments/c3_coalescence_cross/C3_REPORT.md |
+| CFD vs experiments (Panjan) | done | RMSE 0.59 vs G2 0.25; good only non-wetting | experiments/v1_cfd_validation/V1_REPORT.md |
+| Yield-stress final shape (Heitmeier) | done | radius within 4-25 %, yield-stress term not supported | experiments/y1_yield_stress/Y1_REPORT.md |
+| Literature and dataset catalogue | done, living | 10 open sources, 12 without data | reports/G3_LITERATURE_AND_DATA.md |
+
+## Blocked (needs Parth)
+1. Viscoelastic impact data: Bonn group email (draft ready, needs address and approval to send).
+2. Shear-thickening impact data: UMN Data Repository item (host not reachable here): download and upload.
+3. Contact-angle hysteresis / oscillation data: RODARE 10.14278/rodare.4379 (host blocked): download, or allow rodare.hzdr.de.
+4. Mobaseri SI Table S1 (rheology) from PNAS/PMC: download the SI PDF.
+
+## Next, unblocked
+1. Splash: add viscosity and wettability terms to the splash threshold on Panjan (44 thresholds) with LOFO; compare with
+   Riboux-Gordillo style physics. Physics before ML.
+2. Rebound vs deposition: Moze has rebound efficiency; build a simple physical classifier (We, Oh, hysteresis) only if a
+   held-out test beats the base rate.
+3. Kamal 2024 moving-substrate outcomes stored; use only if a moving-substrate submodel is added.
+4. Once any non-Newtonian per-impact data arrives: R1 on it first, then registry level change.

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from di3 import phenomena, registry
-from di3.fluids import NA, Carreau, Fluid, Newtonian, PowerLaw, Q, ZeroShearOnly
+from di3.fluids import NA, Carreau, Fluid, HerschelBulkley, Newtonian, PowerLaw, Q, Wetting, ZeroShearOnly
 
 W = dict(rho=Q(1000., 'kg/m3'), sigma=Q(.07, 'N/m'))
 def card(shear, tau=None, **kw): return Fluid('test', 'test', shear=shear, tau=tau or NA('s'), **(W | kw))
@@ -16,15 +16,38 @@ def test_behaviour_from_the_law_not_a_label():
     assert card(Carreau(Q(.01, 'Pa s'), Q(.001, 'Pa s'), Q(.1, 's'), Q(1.3, '-'))).behaviour()['shear'] == 'shear_thickening'
     assert card(PowerLaw(Q(.1, 'Pa s^n'), Q(1., '-'))).behaviour()['shear'] == 'newtonian'
     ve = card(ZeroShearOnly(Q(.5, 'Pa s')), tau=Q(.01, 's'))
-    assert ve.behaviour() == {'shear': 'unknown', 'viscoelastic': True} and ve.rheology() == {'viscoelastic'}
+    assert ve.behaviour() == {'shear': 'unknown', 'viscoelastic': True, 'yield_stress': False} and ve.rheology() == {'viscoelastic'}
+    hb = card(HerschelBulkley(Q(5., 'Pa'), Q(.1, 'Pa s^n'), Q(.6, '-')))
+    assert hb.rheology() == {'shear_thinning', 'yield_stress'}
+
+def test_no_fixed_shear_rate_for_non_newtonian():
+    with pytest.raises(ValueError): card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-'))).newtonian_mu()
+    with pytest.raises(ValueError): phenomena.coalescence_neck(card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-'))), 1e-3, [1e-4])
+    assert card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-'))).mu_reference() is None
+
+def test_wetting_belongs_to_the_pair():
+    w = Wetting('x', 'glass', Q(105., 'deg'), Q(80., 'deg')); assert w.hysteresis() == 25.
 
 def test_provenance_is_enforced():
     with pytest.raises(AssertionError): Q(None, 'Pa s', 'published')
     with pytest.raises(AssertionError): Q(1., 'Pa s', 'guessed')
 
-def test_groups_use_viscosity_at_impact_shear_rate():
-    g = card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-')), tau=Q(.01, 's')).groups(D=2e-3, U=1.)
-    assert np.isclose(g['mu_eff'], .1 * 500 ** -.5) and np.isclose(g['De'], 5.)
+def test_groups_use_the_impact_characteristic_shear_rate():
+    from di3.rheo_impact import C, alpha
+    f = card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-')), tau=Q(.01, 's')); g = f.groups(D=2e-3, U=1.)
+    lc = 1. / (g['shear_rate'] * 2e-3)          # self-consistent: Lc = C Re_c^alpha(We)
+    assert np.isclose(lc, C * g['Re'] ** alpha(g['We']), rtol=1e-6) and np.isclose(g['mu_eff'], .1 * g['shear_rate'] ** -.5)
+    assert g['shear_rate'] > 500                 # faster than U/D: the thin lamella sets the rate
+    n = card(Newtonian(Q(1e-3, 'Pa s'))).groups(D=2e-3, U=1.); assert n['mu_eff'] == 1e-3 and n['shear_rate'] is None
+
+def test_rheo_spreading_newtonian_limit_and_routing():
+    from di3.rheo_impact import beta_max
+    f = card(Newtonian(Q(1e-3, 'Pa s')))
+    g = f.groups(2e-3, 1.); assert np.isclose(phenomena.spreading_beta_rheo(f, 2e-3, 1., 160.), beta_max(g['Re'], g['We'], 160.))
+    assert phenomena.predict('non_newtonian_impact', card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-'))), D=2e-3, U=1., theta_adv=160.)['ok']
+    low = phenomena.predict('non_newtonian_impact', f, D=2e-3, U=1., theta_adv=60.)
+    assert low['ok'] and low['extrapolation'] and '130' in low['note']
+    assert not phenomena.predict('fluid_transfer', card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-'))), D=2e-3, U=1., theta_adv=160.)['ok']
 
 def test_support_refuses_unvalidated_combinations():
     s = registry.support(card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-'))))

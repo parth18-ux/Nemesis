@@ -52,13 +52,15 @@
     "value": 1109.9,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "sigma": {
     "value": 0.0482,
     "unit": "N/m",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -66,18 +68,21 @@
      "value": 0.016829999999999998,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -129,9 +134,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -148,13 +153,15 @@
     "value": 785.1,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "sigma": {
     "value": 0.0219,
     "unit": "N/m",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -162,18 +169,21 @@
      "value": 0.00108,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -225,9 +235,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -244,13 +254,15 @@
     "value": 785.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "sigma": {
     "value": 0.0212,
     "unit": "N/m",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -258,18 +270,21 @@
      "value": 0.00204,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -321,9 +336,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -340,13 +355,15 @@
     "value": 997.1,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "sigma": {
     "value": 0.072,
     "unit": "N/m",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -354,18 +371,21 @@
      "value": 0.0009180000000000001,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -417,9 +437,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -436,13 +456,15 @@
     "value": 971.9,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "sigma": {
     "value": 0.0395,
     "unit": "N/m",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -450,18 +472,21 @@
      "value": 0.0017800000000000001,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -513,9 +538,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -532,13 +557,15 @@
     "value": 984.5,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "sigma": {
     "value": 0.0498,
     "unit": "N/m",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -546,18 +573,21 @@
      "value": 0.00135,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -609,9 +639,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -628,13 +658,15 @@
     "value": 1045.5,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "sigma": {
     "value": 0.0715,
     "unit": "N/m",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -642,18 +674,21 @@
      "value": 0.00166,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -705,9 +740,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -724,13 +759,15 @@
     "value": 1153.4,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "sigma": {
     "value": 0.0678,
     "unit": "N/m",
     "source": "published",
-    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -738,18 +775,21 @@
      "value": 0.00941,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)"
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -801,9 +841,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -820,13 +860,15 @@
     "value": 997.2375,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "sigma": {
     "value": 0.07246,
     "unit": "N/m",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -834,18 +876,21 @@
      "value": 0.000943923,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Moze 2025 dataset (mean of listed values)"
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -897,9 +942,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -916,13 +961,15 @@
     "value": 1045.1541552013423,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "sigma": {
     "value": 0.07109458837919463,
     "unit": "N/m",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -930,18 +977,21 @@
      "value": 0.001596420033557047,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Moze 2025 dataset (mean of listed values)"
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -993,9 +1043,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -1012,13 +1062,15 @@
     "value": 1152.2425999999998,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "sigma": {
     "value": 0.0676192208,
     "unit": "N/m",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1026,18 +1078,21 @@
      "value": 0.009100751266666667,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Moze 2025 dataset (mean of listed values)"
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1089,9 +1144,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -1108,13 +1163,15 @@
     "value": 1199.29971,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "sigma": {
     "value": 0.066904766,
     "unit": "N/m",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1122,18 +1179,21 @@
      "value": 0.036624511266666666,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Moze 2025 dataset (mean of listed values)"
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1185,9 +1245,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -1204,13 +1264,15 @@
     "value": 1230.5424125,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "sigma": {
     "value": 0.06575272576666666,
     "unit": "N/m",
     "source": "published",
-    "ref": "Moze 2025 dataset (mean of listed values)"
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1218,18 +1280,21 @@
      "value": 0.15110750266666664,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Moze 2025 dataset (mean of listed values)"
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1281,9 +1346,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -1300,13 +1365,15 @@
     "value": 998.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "sigma": {
     "value": 0.072,
     "unit": "N/m",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1314,18 +1381,21 @@
      "value": 0.001,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Xie 2025, authors' MATLAB code"
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1377,9 +1447,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -1396,13 +1466,15 @@
     "value": 920.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "sigma": {
     "value": 0.02,
     "unit": "N/m",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1410,18 +1482,21 @@
      "value": 0.0045,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Xie 2025, authors' MATLAB code"
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1473,9 +1548,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -1492,13 +1567,15 @@
     "value": 930.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "sigma": {
     "value": 0.02,
     "unit": "N/m",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1506,18 +1583,21 @@
      "value": 0.0096,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Xie 2025, authors' MATLAB code"
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1569,9 +1649,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
-     "level": null,
-     "why_not": "no model"
+     "ok": true,
+     "level": 4,
+     "why_not": ""
     },
     "breakup": {
      "ok": false,
@@ -1588,13 +1668,15 @@
     "value": 950.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "sigma": {
     "value": 0.02,
     "unit": "N/m",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1602,18 +1684,21 @@
      "value": 0.0192,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Xie 2025, authors' MATLAB code"
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1665,9 +1750,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
+     "ok": true,
      "level": null,
-     "why_not": "no model"
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
     },
     "breakup": {
      "ok": false,
@@ -1684,13 +1769,15 @@
     "value": 960.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "sigma": {
     "value": 0.02,
     "unit": "N/m",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1698,18 +1785,21 @@
      "value": 0.048,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Xie 2025, authors' MATLAB code"
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1761,9 +1851,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
+     "ok": true,
      "level": null,
-     "why_not": "no model"
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
     },
     "breakup": {
      "ok": false,
@@ -1780,13 +1870,15 @@
     "value": 960.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "sigma": {
     "value": 0.02,
     "unit": "N/m",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1794,18 +1886,21 @@
      "value": 0.097,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Xie 2025, authors' MATLAB code"
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1857,9 +1952,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
+     "ok": true,
      "level": null,
-     "why_not": "no model"
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
     },
     "breakup": {
      "ok": false,
@@ -1876,13 +1971,15 @@
     "value": 968.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "sigma": {
     "value": 0.02,
     "unit": "N/m",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1890,18 +1987,21 @@
      "value": 0.35,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Xie 2025, authors' MATLAB code"
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -1953,9 +2053,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
+     "ok": true,
      "level": null,
-     "why_not": "no model"
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
     },
     "breakup": {
      "ok": false,
@@ -1972,13 +2072,15 @@
     "value": 970.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "sigma": {
     "value": 0.02,
     "unit": "N/m",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -1986,18 +2088,21 @@
      "value": 0.5,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Xie 2025, authors' MATLAB code"
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -2049,9 +2154,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
+     "ok": true,
      "level": null,
-     "why_not": "no model"
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
     },
     "breakup": {
      "ok": false,
@@ -2068,13 +2173,15 @@
     "value": 970.0,
     "unit": "kg/m3",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "sigma": {
     "value": 0.02,
     "unit": "N/m",
     "source": "published",
-    "ref": "Xie 2025, authors' MATLAB code"
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -2082,18 +2189,21 @@
      "value": 0.935,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Xie 2025, authors' MATLAB code"
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -2145,9 +2255,9 @@
      "why_not": ""
     },
     "non_newtonian_impact": {
-     "ok": false,
+     "ok": true,
      "level": null,
-     "why_not": "no model"
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
     },
     "breakup": {
      "ok": false,
@@ -2164,13 +2274,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not in the processed files"
+    "ref": "not in the processed files",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated in the paper"
+    "ref": "not stated in the paper",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -2178,18 +2290,21 @@
      "value": null,
      "unit": "Pa s",
      "source": "unavailable",
-     "ref": "not in the processed files"
+     "ref": "not in the processed files",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -2243,7 +2358,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "missing ['rho', 'sigma', 'shear']"
     },
     "breakup": {
      "ok": false,
@@ -2260,13 +2375,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not in the processed files"
+    "ref": "not in the processed files",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated in the paper"
+    "ref": "not stated in the paper",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -2274,18 +2391,21 @@
      "value": null,
      "unit": "Pa s",
      "source": "unavailable",
-     "ref": "not in the processed files"
+     "ref": "not in the processed files",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -2339,7 +2459,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "missing ['rho', 'sigma', 'shear']"
     },
     "breakup": {
      "ok": false,
@@ -2356,13 +2476,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not in the processed files"
+    "ref": "not in the processed files",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated in the paper"
+    "ref": "not stated in the paper",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -2370,18 +2492,21 @@
      "value": null,
      "unit": "Pa s",
      "source": "unavailable",
-     "ref": "not in the processed files"
+     "ref": "not in the processed files",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -2435,7 +2560,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "missing ['rho', 'sigma', 'shear']"
     },
     "breakup": {
      "ok": false,
@@ -2452,13 +2577,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not in the processed files"
+    "ref": "not in the processed files",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated in the paper"
+    "ref": "not stated in the paper",
+    "unc": null
    },
    "shear_law": "Newtonian",
    "shear": {
@@ -2466,18 +2593,21 @@
      "value": null,
      "unit": "Pa s",
      "source": "unavailable",
-     "ref": "not in the processed files"
+     "ref": "not in the processed files",
+     "unc": null
     }
    },
    "tau": {
     "value": 0.0,
     "unit": "s",
     "source": "inferred",
-    "ref": "Newtonian liquid"
+    "ref": "Newtonian liquid",
+    "unc": null
    },
    "behaviour": {
     "shear": "newtonian",
-    "viscoelastic": false
+    "viscoelastic": false,
+    "yield_stress": false
    },
    "rheology": [
     "newtonian"
@@ -2531,7 +2661,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "missing ['rho', 'sigma', 'shear']"
     },
     "breakup": {
      "ok": false,
@@ -2548,13 +2678,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not stated"
+    "ref": "not stated",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated (sigma/d only via Ec)"
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
    },
    "shear_law": "ZeroShearOnly",
    "shear": {
@@ -2562,18 +2694,21 @@
      "value": 0.101,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)"
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
     }
    },
    "tau": {
     "value": 0.0002186,
     "unit": "s",
     "source": "published",
-    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)"
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
    },
    "behaviour": {
     "shear": "unknown",
-    "viscoelastic": true
+    "viscoelastic": true,
+    "yield_stress": false
    },
    "rheology": [
     "viscoelastic"
@@ -2627,7 +2762,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "model does not cover ['viscoelastic']"
     },
     "breakup": {
      "ok": false,
@@ -2644,13 +2779,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not stated"
+    "ref": "not stated",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated (sigma/d only via Ec)"
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
    },
    "shear_law": "ZeroShearOnly",
    "shear": {
@@ -2658,18 +2795,21 @@
      "value": 0.537,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)"
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
     }
    },
    "tau": {
     "value": 0.004355,
     "unit": "s",
     "source": "published",
-    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)"
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
    },
    "behaviour": {
     "shear": "unknown",
-    "viscoelastic": true
+    "viscoelastic": true,
+    "yield_stress": false
    },
    "rheology": [
     "viscoelastic"
@@ -2723,7 +2863,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "model does not cover ['viscoelastic']"
     },
     "breakup": {
      "ok": false,
@@ -2740,13 +2880,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not stated"
+    "ref": "not stated",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated (sigma/d only via Ec)"
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
    },
    "shear_law": "ZeroShearOnly",
    "shear": {
@@ -2754,18 +2896,21 @@
      "value": 1.324,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)"
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
     }
    },
    "tau": {
     "value": 0.02218,
     "unit": "s",
     "source": "published",
-    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)"
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
    },
    "behaviour": {
     "shear": "unknown",
-    "viscoelastic": true
+    "viscoelastic": true,
+    "yield_stress": false
    },
    "rheology": [
     "viscoelastic"
@@ -2819,7 +2964,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "model does not cover ['viscoelastic']"
     },
     "breakup": {
      "ok": false,
@@ -2836,13 +2981,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not stated"
+    "ref": "not stated",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated (sigma/d only via Ec)"
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
    },
    "shear_law": "ZeroShearOnly",
    "shear": {
@@ -2850,18 +2997,21 @@
      "value": 0.054,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)"
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
     }
    },
    "tau": {
     "value": 0.002646,
     "unit": "s",
     "source": "published",
-    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)"
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
    },
    "behaviour": {
     "shear": "unknown",
-    "viscoelastic": true
+    "viscoelastic": true,
+    "yield_stress": false
    },
    "rheology": [
     "viscoelastic"
@@ -2915,7 +3065,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "model does not cover ['viscoelastic']"
     },
     "breakup": {
      "ok": false,
@@ -2932,13 +3082,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not stated"
+    "ref": "not stated",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated (sigma/d only via Ec)"
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
    },
    "shear_law": "ZeroShearOnly",
    "shear": {
@@ -2946,18 +3098,21 @@
      "value": 0.495,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)"
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
     }
    },
    "tau": {
     "value": 0.0162,
     "unit": "s",
     "source": "published",
-    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)"
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
    },
    "behaviour": {
     "shear": "unknown",
-    "viscoelastic": true
+    "viscoelastic": true,
+    "yield_stress": false
    },
    "rheology": [
     "viscoelastic"
@@ -3011,7 +3166,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "model does not cover ['viscoelastic']"
     },
     "breakup": {
      "ok": false,
@@ -3028,13 +3183,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not stated"
+    "ref": "not stated",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated (sigma/d only via Ec)"
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
    },
    "shear_law": "ZeroShearOnly",
    "shear": {
@@ -3042,18 +3199,21 @@
      "value": 3.34,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)"
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
     }
    },
    "tau": {
     "value": 0.0162,
     "unit": "s",
     "source": "published",
-    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)"
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
    },
    "behaviour": {
     "shear": "unknown",
-    "viscoelastic": true
+    "viscoelastic": true,
+    "yield_stress": false
    },
    "rheology": [
     "viscoelastic"
@@ -3107,7 +3267,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "model does not cover ['viscoelastic']"
     },
     "breakup": {
      "ok": false,
@@ -3124,13 +3284,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not stated"
+    "ref": "not stated",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated (sigma/d only via Ec)"
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
    },
    "shear_law": "ZeroShearOnly",
    "shear": {
@@ -3138,18 +3300,21 @@
      "value": 0.21,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)"
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
     }
    },
    "tau": {
     "value": 0.288,
     "unit": "s",
     "source": "published",
-    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)"
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
    },
    "behaviour": {
     "shear": "unknown",
-    "viscoelastic": true
+    "viscoelastic": true,
+    "yield_stress": false
    },
    "rheology": [
     "viscoelastic"
@@ -3203,7 +3368,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "model does not cover ['viscoelastic']"
     },
     "breakup": {
      "ok": false,
@@ -3220,13 +3385,15 @@
     "value": null,
     "unit": "kg/m3",
     "source": "unavailable",
-    "ref": "not stated"
+    "ref": "not stated",
+    "unc": null
    },
    "sigma": {
     "value": null,
     "unit": "N/m",
     "source": "unavailable",
-    "ref": "not stated (sigma/d only via Ec)"
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
    },
    "shear_law": "ZeroShearOnly",
    "shear": {
@@ -3234,18 +3401,21 @@
      "value": 2.45,
      "unit": "Pa s",
      "source": "published",
-     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)"
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
     }
    },
    "tau": {
     "value": 2.31,
     "unit": "s",
     "source": "published",
-    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)"
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
    },
    "behaviour": {
     "shear": "unknown",
-    "viscoelastic": true
+    "viscoelastic": true,
+    "yield_stress": false
    },
    "rheology": [
     "viscoelastic"
@@ -3299,7 +3469,7 @@
     "non_newtonian_impact": {
      "ok": false,
      "level": null,
-     "why_not": "no model"
+     "why_not": "model does not cover ['viscoelastic']"
     },
     "breakup": {
      "ok": false,
@@ -3307,6 +3477,866 @@
      "why_not": "no model"
     }
    }
+  }
+ ],
+ "wetting": [
+  {
+   "liquid": "panjan:EG",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 101.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 79.27,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:EG",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 167.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 165.44,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:EG",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 69.73,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 58.85,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:EtOH",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 40.75,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 36.31,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:EtOH",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 14.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 10.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:IPA",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 40.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 34.58,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:IPA",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 9.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 7.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Alu",
+   "theta_adv": {
+    "value": 104.95,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 70.37,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Alu-Au",
+   "theta_adv": {
+    "value": 81.53,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 66.08,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Alu-FHib",
+   "theta_adv": {
+    "value": 104.21,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 86.14,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Alu-Hib",
+   "theta_adv": {
+    "value": 92.48,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 68.25,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Glass",
+   "theta_adv": {
+    "value": 45.95,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 39.58,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 108.83,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 106.03,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:PEEK",
+   "theta_adv": {
+    "value": 79.84,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 69.47,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:PEEK-Au",
+   "theta_adv": {
+    "value": 88.47,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 71.97,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:PETG",
+   "theta_adv": {
+    "value": 83.29,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 65.22,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 159.74,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 157.98,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 104.36,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 63.47,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Ti",
+   "theta_adv": {
+    "value": 70.31,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 42.77,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Ti-Au",
+   "theta_adv": {
+    "value": 84.13,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 56.54,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH17",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 87.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 80.24,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH17",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 168.167,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 160.2,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH17",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 167.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 158.54,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH8.5",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 108.8,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 81.83,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH8.5",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 167.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 158.54,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH8.5",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 70.4,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 62.99,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly20",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 126.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 104.95,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly20",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 169.67,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 162.35,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly20",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 101.2,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 77.04,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly60",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 119.58,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 99.95,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly60",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 171.03,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 167.22,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly60",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 96.17,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 85.7,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "rostami:Water",
+   "surface": "silanised glass",
+   "theta_adv": {
+    "value": 105.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025 (water on the silanised glass; per-liquid angles not given)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": 80.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025 (water on the silanised glass; per-liquid angles not given)",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 90.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025 (water on the silanised glass; per-liquid angles not given)",
+    "unc": null
+   },
+   "hysteresis_deg": 25.0
   }
  ]
 }

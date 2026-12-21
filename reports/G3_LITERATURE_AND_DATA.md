@@ -1,0 +1,47 @@
+# G3 literature inventory and dataset catalogue (21 Dec 2026)
+
+Search route: Zenodo API, arXiv (via the arXiv GCS mirror), web search; Crossref/OpenAlex/Semantic Scholar APIs, PMC,
+PNAS and the UMN data repository were blocked or rate limited from this environment, so those entries are from landing
+pages or the arXiv versions. "not checked" means the field was not verified, never guessed.
+Data availability codes: OPEN-TAB (tabulated data downloaded or downloadable), OPEN-RAW (videos/images only),
+FIG (figures/SI only), REQ (on request), NONE.
+
+## A. Sources with open data (catalogue)
+
+| # | Source | DOI / record | Year | Phenomenon | Fluid type | Surface / conditions | Variables | Data | Licence | Uncertainty | Relevance | Status here |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Mo\u017ee et al., Data in Brief 61, 111697 | 10.1016/j.dib.2025.111697 | 2025 | impact, spreading, rebound | Newtonian water-glycerol | 12 laser textured + smooth | beta_max, t_c, eta, We, Re | OPEN-TAB | CC BY | replicates | core training set | in repo |
+| 2 | Panjan et al. | Mendeley 10.17632/z3kdfnkjx2.1 | 2026 | impact, spreading, splash | Newtonian, 8 fluids, 4 families | 13 smooth/coated | beta_max, splash, theta_adv/rec per fluid and surface | OPEN-TAB | CC BY | replicates | unseen-fluid test (G1, G2), CFD validation (V1) | in repo |
+| 3 | Xie, Corpart, Deblais, Bonn, PRF 10 L042001 | Zenodo 15467489 | 2025 | coalescence | Newtonian 1-1000 cSt | free drops | r(t), raw stacks | OPEN-TAB + RAW | CC BY | not stated | coalescence law (C1, D2) | in repo |
+| 4 | Rostami & Auernhammer, PRF 10 063603 | Zenodo 15384569 | 2025 | coalescence (sessile) | Newtonian water-glycerol, viscoelastic PEO | silanised glass | h(t), r_b(t) | OPEN-TAB (processed) | CC BY | not stated | viscoelastic (C2), cross-lab test (C3) | in repo |
+| 5 | Heitmeier, D'Angelo, Jalaal, Voigtmann, arXiv 2507.04379 | Zenodo 15806543 (+15806731) | 2025 | deposition, final shape | yield stress (Carbopol, HB, 6.5-55 Pa) | pre-wetted glass, 1 g and micro-g | height, radius, volume | OPEN-TAB (exp + sim, separate keys) | CC BY 4.0 | not stated | only open yield-stress set | downloaded (data_external/heitmeier2025_carbopol) |
+| 6 | Kamal et al. | Zenodo 12684794 | not checked | impact on moving substrate, aerodynamic rebound | Newtonian | moving substrate | txt data + videos | OPEN-TAB + RAW | CC BY 4.0 | not checked | rebound, outside our geometry | catalogued only |
+| 7 | Zhao ... Auernhammer | RODARE 10.14278/rodare.4379 | 2026 | contact angle hysteresis, post-impact oscillation | Newtonian | not checked | not checked (6.1 MB) | OPEN | CC BY 4.0 | not checked | dynamic wettability | catalogued; next to fetch |
+| 8 | CALS droplet friction | Zenodo 22748955 | 2026 | contact-line friction | MD simulation | simulated | friction | OPEN (simulated) | not checked | n/a | simulation only, never as experiment | catalogued only |
+| 9 | Inertia-dilatancy shear-thickening drop impact (Cheng group) | UMN Data Repository item | 2025-26 | impact | shear thickening (cornstarch) | not checked | not checked | OPEN per landing page, not fetchable here | not checked | not checked | only shear-thickening impact data known | blocked here; ask Parth to download |
+| 10 | Viscoelastic drops on granular bed | Mendeley kt5wxjptzd / DRUM | not checked | impact on granular bed | viscoelastic | granular | not checked | OPEN (Mendeley files blocked) | not checked | not checked | low (granular target) | catalogued only |
+
+## B. Literature without open tabulated data
+
+| Source | ID | Year | Phenomenon | Fluid | Conditions | Data | Use for DI |
+|---|---|---|---|---|---|---|---|
+| Mobaseri, Kumar, Cheng, PNAS | arXiv 2503.23555, PMC12146732 | 2025 | spreading | shear thinning/thickening (xanthan, cornstarch), Carreau sims | We, Re ranges in paper | FIG (SI Table S1 rheology) | model implemented (R1); data needed for non-Newtonian test |
+| Mobaseri ... Cheng, PRL 136 148201 | arXiv 2601.12642 | 2026 | impact force | dense cornstarch phi 0.30-0.43 | D0 4 mm, U0 0.5-7.2 m/s, aluminium | FIG, no data statement | force, not spreading |
+| Abbot ... Bonn | arXiv 2608.10851 | 2026 | impact | Boger, PEO, PAAM viscoelastic | not checked | pending (email draft) | viscoelastic impact |
+| Hasegawa et al. | arXiv 2609.14055 | 2026 | retraction | polymer laden | not checked | REQ | recoil of viscoelastic drops |
+| D\u00edaz ... Tammisola | arXiv 2502.10081 | 2025 | elastic rebound (balloon regime) | viscoelastic, Basilisk sims | simulated | sims | simulation reference only |
+| Dhar, Mishra, Samanta | arXiv 1907.00051 | 2019 | rebound suppression | non-Newtonian | superhydrophobic | FIG | rebound vs deposition |
+| Gu\u00e9mas, Marin, Lohse | arXiv 1706.05732 | 2017 | impact | non-Newtonian | micro-structured | FIG | shear-thinning on texture |
+| Stevens | arXiv 1403.3145 | 2014 | splash threshold | low viscosity Newtonian | smooth | FIG | splash model |
+| Jalaal et al. | arXiv 2010.02894 | 2021 | spreading | viscoplastic | smooth | FIG | yield-stress final radius |
+| Boyer et al. | arXiv 1306.3320 | 2016 | impact | shear thickening | smooth | FIG | shear thickening |
+| Yang et al. | arXiv 2104.03475 | 2021 | splash | viscosity series | smooth | REQ | splash viscosity |
+| Shah & Driscoll review | arXiv 2012.10433 | 2020 | review | various | various | n/a | background |
+
+## C. Gaps (what blocks each phenomenon)
+- Shear-thinning/thickening impact: no open per-impact table found. Options: Cheng group UMN item (Parth download),
+  Mobaseri SI via PMC (rate limited here), digitisation of Mobaseri figures as supplementary (labelled 'digitised').
+- Viscoelastic impact: Bonn group data pending (email needs Parth's address and approval).
+- Yield stress: only deposition data (Heitmeier). No yield-stress impact data.
+- Sessile coalescence: one lab (Rostami). Free-drop law fails there (C3).
+- Breakup: nothing found that is tabulated.

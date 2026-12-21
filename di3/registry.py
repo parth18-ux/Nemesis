@@ -11,7 +11,7 @@ from . import DEPLOYED, EXP
 STATUS = {1: 'completed and experimentally validated', 2: 'implemented, insufficiently validated', 3: 'partially implemented',
           4: 'research prototype', 5: 'not implemented'}
 TOL = 1.1  # 10% margin on dataset property ranges (per-fluid values, not per-impact)
-RHEOLOGY = ('newtonian', 'shear_thinning', 'shear_thickening', 'viscoelastic', 'yield_stress')
+RHEOLOGY = ('newtonian', 'shear_thinning', 'shear_thickening', 'discontinuous_thickening', 'viscoelastic', 'yield_stress')
 
 DATASETS = {
     'moze2025': {'kind': 'experimental', 'ref': 'Moze et al., Data in Brief 61 (2025) 111697', 'fluids': 'water and glycerol 20-91 wt% (Newtonian)',
@@ -27,6 +27,9 @@ DATASETS = {
                       'path': 'data_external/heitmeier2025_carbopol'},
     'kamal2024': {'kind': 'experimental', 'ref': 'Kamal et al. 2024, Zenodo 12684794 (moving substrate, aerodynamic rebound)',
                   'fluids': 'water micro-drops', 'surfaces': 'plate moving at 46-156 m/s', 'path': 'data_external/kamal2024_moving_substrate'},
+    'mobaseri2026': {'kind': 'experimental', 'ref': 'Mobaseri et al. PRL 2026 (10.1103/fyx7-jb1d), DRUM 10.13020/5tdy-1f17, CC0 (authors\' extracted figure values)',
+                     'fluids': 'cornstarch in water, phi 0.30-0.43 (shear thickening, dense suspension)', 'surfaces': 'aluminium, D0 4 mm, U0 0.5-7.2 m/s',
+                     'path': 'data_external/mobaseri2026_shear_thickening'},
     'basilisk_sweep': {'kind': 'simulated', 'ref': 'own Basilisk axisymmetric VOF runs (cfd/)', 'fluids': 'Moze fluid properties', 'surfaces': 'imposed contact angle',
                        'path': 'experiments/p4_cfd'},
 }
@@ -69,9 +72,11 @@ PHENOMENA = [
        'wetting surfaces and at high We; less accurate than the two-constant G2 model. Does not improve the learned model.'),
     _p('non_newtonian_impact', 'Maximum spreading of shear-thinning or shear-thickening drops', 4, ['newtonian', 'shear_thinning', 'shear_thickening'],
        'Mobaseri, Kumar and Cheng 2025: characteristic shear rate + Pade approximant (di3.rheo_impact)', ['panjan2026', 'moze2025'],
-       ['experiments/r1_rheo_impact/summary.json'],
+       ['experiments/r1_rheo_impact/summary.json', 'experiments/u1_dst_impact/summary.json'],
        'Published model, constants from the authors\' Carreau simulations. Our test covers only its Newtonian limit: good for '
-       'advancing angles of 130 deg and above, strongly over-predicts on wetting surfaces (below 130 deg the router flags extrapolation). Not yet tested on non-Newtonian data.'),
+       'advancing angles of 130 deg and above, strongly over-predicts on wetting surfaces (below 130 deg the router flags extrapolation). '
+       'Not yet tested on beta_max of non-Newtonian drops. Refuses suspensions whose flow curve shows discontinuous thickening: '
+       'in Mobaseri 2026 those drops lose momentum to dilatancy and stop spreading as liquids (u1).'),
     _p('yield_deposition', 'Final shape of deposited yield-stress drops (no impact)', 4, ['yield_stress', 'shear_thinning'],
        'Jalaal 2021 Bingham thin-film scaling, Heitmeier 2025 convention (di3.yield_stress)', ['heitmeier2025'],
        ['experiments/y1_yield_stress/summary.json'],

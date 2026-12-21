@@ -13,7 +13,7 @@ Evidence for every line: the report and summary.json named. Levels as in di3/reg
 
 ## Blocked (needs Parth)
 1. Viscoelastic impact data: Bonn group email (draft ready, needs address and approval to send).
-2. Shear-thickening impact data: UMN Data Repository item (host not reachable here): download and upload.
+2. Shear-thickening impact data: DONE 21 Dec (Parth's Drive upload). U1: rheometry predicts dilatant impacts 6/6 fractions; no beta_max in the data.
 3. Contact-angle hysteresis / oscillation data: RODARE 10.14278/rodare.4379 (host blocked): download, or allow rodare.hzdr.de.
 4. Mobaseri SI Table S1 (rheology) from PNAS/PMC: download the SI PDF.
 

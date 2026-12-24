@@ -58,5 +58,8 @@ def predict(phenomenon, fluid, ranges=None, **conditions):
     if phenomenon == 'non_newtonian_impact' and conditions.get('theta_adv', 180) < THETA_MIN_RHEO:
         s = s | {'level': None, 'why_not': f'extrapolation: advancing angle below {THETA_MIN_RHEO} deg, where the model over-predicts (r1_rheo_impact)'}
     v = MODELS[phenomenon](fluid, **conditions)
-    return {'ok': True, 'phenomenon': phenomenon, 'fluid': fluid.name, 'value': v.tolist() if isinstance(v, np.ndarray) else v,
-            'level': s['level'], 'extrapolation': s['level'] is None, 'note': s['why_not']}
+    out = {'ok': True, 'phenomenon': phenomenon, 'fluid': fluid.name, 'value': v.tolist() if isinstance(v, np.ndarray) else v,
+           'level': s['level'], 'extrapolation': s['level'] is None, 'note': s['why_not']}
+    if phenomenon == 'fluid_transfer':   # 90 % conformal interval on ln beta from held-out families (u2_transfer_interval)
+        q = _const('u2_transfer_interval/summary.json', 'shipped_half_width_ln'); out['interval90'] = [v * np.exp(-q), v * np.exp(q)]
+    return out

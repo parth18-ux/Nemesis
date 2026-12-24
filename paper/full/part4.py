@@ -10,7 +10,8 @@ def f2(x): return f'{x:.2f}'
 
 g2, u2, r1, u1 = j('g2_wet_transfer/summary.json'), j('u2_transfer_interval/summary.json'), j('r1_rheo_impact/summary.json'), j('u1_dst_impact/summary.json')
 y1, s2, b6, c3 = j('y1_yield_stress/summary.json'), j('s2_splash_rg/summary.json'), j('b6_splash/summary.json'), j('c3_coalescence_cross/summary.json')
-v1, v2 = j('v1_cfd_validation/summary.json'), j('v2_ve_impact/summary.json')
+v1, v2, v3 = j('v1_cfd_validation/summary.json'), j('v2_ve_impact/summary.json'), j('v3_ve_correction/summary.json')
+v3l = v3['lab_adjusted']['LOLO']
 c = g2['laanA_th_constants_all_rows']; sp = g2['splits']
 row = lambda s, m: sp[s][m]['rmse']; ci = lambda s: sp[s]['compare']['laanA_th_only_vs_laan_pub']['ci95']
 worst = {s: u2['splits'][s]['worst_group_conformal'] for s in u2['splits']}
@@ -71,7 +72,9 @@ viscosity. Its error on viscoelastic drops exceeds that on the same lab's Newton
 [{f2(ve['offset_by_substrate']['glass']['ci95'][0])}, {f2(ve['offset_by_substrate']['glass']['ci95'][1])}]) and
 {f2(ve['offset_by_substrate']['paper']['ve_minus_newtonian_mean_res_ln'])} on paper: elastic drops spread about 10\% less
 than a Newtonian model predicts. The departure is not monotonic in relaxation time (largest for {peak[0].split('/')[0].replace('ppm', '~ppm')},
-$\lambda={f(peak[1]['lam_ms'], 2)}$\,ms), as the authors also report. Viscoelastic fluids therefore stay refused for spreading.
+$\lambda={f(peak[1]['lam_ms'], 2)}$\,ms), as the authors also report. A correction linear in $\ln De$ ($De=\lambda U_0/D_0$) does not beat a constant offset on
+held-out liquids (RMSE {f2(v3l['lnDe'])} against {f2(v3l['const'])}; difference 95\% interval [{v3l['lnDe_minus_const_ci95'][0]:.3f},
+{v3l['lnDe_minus_const_ci95'][1]:.3f}]), so the departure cannot yet be predicted from the relaxation time. Viscoelastic fluids therefore stay refused for spreading.
 
 \textbf{{Yield-stress deposition.}} On Carbopol drops deposited without impact (Heitmeier et al.\ 2025), the Bingham
 thin-film scaling with nothing fitted gives final radii within a median ratio of

@@ -1,0 +1,112 @@
+{
+ "source": "Heitmeier et al. 2025, Zenodo 15806543, expdata (experiments only)",
+ "assumed": {
+  "sigma_N_m": 0.072,
+  "rho_kg_m3": 1000.0
+ },
+ "note": "g=1 Earth gravity uses the B>>1 law, g=0 microgravity the B->0 law. Nothing fitted.",
+ "micro_L": {
+  "R": {
+   "n": 18,
+   "rmse_cm": 0.2367459328016342,
+   "bias_cm": 0.19767453243469157,
+   "median_ratio_pred_over_meas": 1.2469245335161756,
+   "rmse_log10": 0.1012667967333565
+  },
+  "h": {
+   "n": 18,
+   "rmse_cm": 0.1776811559412478,
+   "bias_cm": -0.10742609891145898,
+   "median_ratio_pred_over_meas": 0.8784951219971656,
+   "rmse_log10": 0.08812921052915929
+  }
+ },
+ "earth_L": {
+  "R": {
+   "n": 17,
+   "rmse_cm": 0.27011873070581727,
+   "bias_cm": 0.06384489524790322,
+   "median_ratio_pred_over_meas": 1.0371313349805924,
+   "rmse_log10": 0.09218480613635324
+  },
+  "h": {
+   "n": 17,
+   "rmse_cm": 0.2718661416048579,
+   "bias_cm": 0.19848172616230564,
+   "median_ratio_pred_over_meas": 1.3449272057078647,
+   "rmse_log10": 0.17700926519369575
+  }
+ },
+ "micro_L_eff": {
+  "R": {
+   "n": 18,
+   "rmse_cm": 0.15914386826485086,
+   "bias_cm": 0.1353925474118684,
+   "median_ratio_pred_over_meas": 1.1492502401525193,
+   "rmse_log10": 0.06786779834286515
+  },
+  "h": {
+   "n": 18,
+   "rmse_cm": 0.19816910164475382,
+   "bias_cm": -0.1590542751969923,
+   "median_ratio_pred_over_meas": 0.8156793652236749,
+   "rmse_log10": 0.11216709525627065
+  }
+ },
+ "earth_L_eff": {
+  "R": {
+   "n": 17,
+   "rmse_cm": 0.36276410129404546,
+   "bias_cm": -0.22744219809112134,
+   "median_ratio_pred_over_meas": 0.851848053504422,
+   "rmse_log10": 0.12883997426176547
+  },
+  "h": {
+   "n": 17,
+   "rmse_cm": 0.2553086878445361,
+   "bias_cm": 0.13383107144712136,
+   "median_ratio_pred_over_meas": 1.1584660934002806,
+   "rmse_log10": 0.1676976829173373
+  }
+ },
+ "micro_L_tau0_mean_only": {
+  "R": {
+   "n": 18,
+   "rmse_cm": 0.18916466853009817,
+   "bias_cm": 0.14181021443238268,
+   "median_ratio_pred_over_meas": 1.1527602444082998,
+   "rmse_log10": 0.08979683750037049
+  },
+  "law_minus_mean_tau0": {
+   "delta": 0.04758126427153603,
+   "ci95": [
+    -0.05062048188272625,
+    0.1406958706905608
+   ],
+   "p_a_better": 0.1805,
+   "surface_wins": "2/6"
+  }
+ },
+ "earth_L_tau0_mean_only": {
+  "R": {
+   "n": 17,
+   "rmse_cm": 0.16064251103066146,
+   "bias_cm": -0.020360154472669086,
+   "median_ratio_pred_over_meas": 1.012710134956102,
+   "rmse_log10": 0.061789112897421394
+  },
+  "law_minus_mean_tau0": {
+   "delta": 0.1094762196751558,
+   "ci95": [
+    0.01941650412141964,
+    0.16475889766368773
+   ],
+   "p_a_better": 0.00725,
+   "surface_wins": "1/5"
+  }
+ },
+ "volume_ratio_meas_over_nominal_median": {
+  "micro": 0.9454170161409137,
+  "earth": 0.5935013402113994
+ }
+}

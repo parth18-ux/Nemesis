@@ -8,6 +8,8 @@ from di3.candidates import ImageDescGP
 
 W = dict(D_mm=2.4, V=1.2, rho=997.24, mu=0.000944, sigma=0.07246)
 
+# the legacy v3 platform bundle is generated (python -m di3.platform.export) and gitignored
+@unittest.skipUnless((ROOT / 'models_v3/di3_sem_gp.json').exists(), 'run python -m di3.platform.export first')
 class T(unittest.TestCase):
     @classmethod
     def setUpClass(cls): cls.e = Engine()

@@ -1,0 +1,170 @@
+{
+ "model": "laanA_th_only",
+ "level": 0.9,
+ "source": "experiments/g2_wet_transfer/predictions.csv",
+ "splits": {
+  "LOFFO": {
+   "pooled_conformal_cov": 0.9012158054711246,
+   "pooled_gauss_cov": 0.8662613981762919,
+   "worst_group_conformal": {
+    "group": "polyol",
+    "conformal_cov": 0.7910447761194029
+   },
+   "worst_group_gauss": {
+    "group": "polyol",
+    "gauss_cov": 0.7089552238805971
+   },
+   "per_group": [
+    {
+     "group": "alcohol",
+     "n": 119,
+     "conformal_cov": 0.9831932773109243,
+     "gauss_cov": 0.9747899159663865,
+     "conformal_half_width_ln": 0.12821857582304064,
+     "gauss_half_width_ln": 0.12647805292955894
+    },
+    {
+     "group": "polyol",
+     "n": 268,
+     "conformal_cov": 0.7910447761194029,
+     "gauss_cov": 0.7089552238805971,
+     "conformal_half_width_ln": 0.09245040422963324,
+     "gauss_half_width_ln": 0.07624827602635285
+    },
+    {
+     "group": "water",
+     "n": 95,
+     "conformal_cov": 0.9473684210526315,
+     "gauss_cov": 0.9473684210526315,
+     "conformal_half_width_ln": 0.1256162434671254,
+     "gauss_half_width_ln": 0.12186524005746582
+    },
+    {
+     "group": "water-alcohol",
+     "n": 176,
+     "conformal_cov": 0.9886363636363636,
+     "gauss_cov": 0.9886363636363636,
+     "conformal_half_width_ln": 0.13941431379607028,
+     "gauss_half_width_ln": 0.1273481819733105
+    }
+   ]
+  },
+  "LOFO": {
+   "pooled_conformal_cov": 0.8996960486322187,
+   "pooled_gauss_cov": 0.9012158054711246,
+   "worst_group_conformal": {
+    "group": "EG",
+    "conformal_cov": 0.6292134831460674
+   },
+   "worst_group_gauss": {
+    "group": "EG",
+    "gauss_cov": 0.6629213483146067
+   },
+   "per_group": [
+    {
+     "group": "EG",
+     "n": 89,
+     "conformal_cov": 0.6292134831460674,
+     "gauss_cov": 0.6629213483146067,
+     "conformal_half_width_ln": 0.09382185296582024,
+     "gauss_half_width_ln": 0.1061678219396128
+    },
+    {
+     "group": "EtOH",
+     "n": 60,
+     "conformal_cov": 1.0,
+     "gauss_cov": 1.0,
+     "conformal_half_width_ln": 0.1274079295619368,
+     "gauss_half_width_ln": 0.12229549473316204
+    },
+    {
+     "group": "IPA",
+     "n": 59,
+     "conformal_cov": 1.0,
+     "gauss_cov": 1.0,
+     "conformal_half_width_ln": 0.12650714684210695,
+     "gauss_half_width_ln": 0.12198776865645708
+    },
+    {
+     "group": "water",
+     "n": 95,
+     "conformal_cov": 0.9473684210526315,
+     "gauss_cov": 0.9473684210526315,
+     "conformal_half_width_ln": 0.12602915148113059,
+     "gauss_half_width_ln": 0.12186524005746582
+    },
+    {
+     "group": "water-EtOH17",
+     "n": 89,
+     "conformal_cov": 0.9775280898876404,
+     "gauss_cov": 0.9775280898876404,
+     "conformal_half_width_ln": 0.1274079295619368,
+     "gauss_half_width_ln": 0.12252988123315643
+    },
+    {
+     "group": "water-EtOH8.5",
+     "n": 87,
+     "conformal_cov": 0.9195402298850575,
+     "gauss_cov": 0.9195402298850575,
+     "conformal_half_width_ln": 0.11894456323650004,
+     "gauss_half_width_ln": 0.12088209883046543
+    },
+    {
+     "group": "water-gly20",
+     "n": 90,
+     "conformal_cov": 0.9555555555555556,
+     "gauss_cov": 0.9555555555555556,
+     "conformal_half_width_ln": 0.12650714684210695,
+     "gauss_half_width_ln": 0.12233772781762918
+    },
+    {
+     "group": "water-gly60",
+     "n": 89,
+     "conformal_cov": 0.8314606741573034,
+     "gauss_cov": 0.8089887640449438,
+     "conformal_half_width_ln": 0.10727907148892823,
+     "gauss_half_width_ln": 0.09836940587159566
+    }
+   ]
+  },
+  "LOSO": {
+   "pooled_conformal_cov": 0.878419452887538,
+   "pooled_gauss_cov": 0.9072948328267477,
+   "worst_group_conformal": {
+    "group": "P:SHPO",
+    "conformal_cov": 0.6629213483146067
+   },
+   "worst_group_gauss": {
+    "group": "P:SHPO",
+    "gauss_cov": 0.7640449438202247
+   },
+   "per_group": [
+    {
+     "group": "P:HPO",
+     "n": 239,
+     "conformal_cov": 1.0,
+     "gauss_cov": 1.0,
+     "conformal_half_width_ln": 0.14756789035743267,
+     "gauss_half_width_ln": 0.13678878505431413
+    },
+    {
+     "group": "P:SHPO",
+     "n": 178,
+     "conformal_cov": 0.6629213483146067,
+     "gauss_cov": 0.7640449438202247,
+     "conformal_half_width_ln": 0.07835389458830644,
+     "gauss_half_width_ln": 0.10335455592075879
+    },
+    {
+     "group": "P:SS",
+     "n": 241,
+     "conformal_cov": 0.91701244813278,
+     "gauss_cov": 0.921161825726141,
+     "conformal_half_width_ln": 0.10683385741359075,
+     "gauss_half_width_ln": 0.11103732603811217
+    }
+   ]
+  }
+ },
+ "shipped_half_width_ln": 0.12105255194852182
+}

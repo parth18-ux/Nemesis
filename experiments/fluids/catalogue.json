@@ -1,0 +1,4512 @@
+{
+ "ranges": {
+  "moze2025": {
+   "mu": [
+    0.000943923,
+    0.15110750266666664
+   ],
+   "sigma": [
+    0.06575272576666666,
+    0.07246
+   ],
+   "rho": [
+    997.2375,
+    1230.5424125
+   ]
+  },
+  "panjan2026": {
+   "mu": [
+    0.0009180000000000001,
+    0.016829999999999998
+   ],
+   "sigma": [
+    0.0212,
+    0.072
+   ],
+   "rho": [
+    785.0,
+    1153.4
+   ]
+  },
+  "xie2025": {
+   "mu": [
+    0.001,
+    0.935
+   ],
+   "sigma": [
+    0.02,
+    0.072
+   ],
+   "rho": [
+    920.0,
+    998.0
+   ]
+  }
+ },
+ "fluids": [
+  {
+   "name": "panjan:EG",
+   "family": "polyol",
+   "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+   "rho": {
+    "value": 1109.9,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.0482,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.016829999999999998,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "panjan:EtOH",
+   "family": "alcohol",
+   "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+   "rho": {
+    "value": 785.1,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.0219,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.00108,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "panjan:IPA",
+   "family": "alcohol",
+   "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+   "rho": {
+    "value": 785.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.0212,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.00204,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "panjan:water",
+   "family": "water",
+   "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+   "rho": {
+    "value": 997.1,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.072,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.0009180000000000001,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": 1,
+     "why_not": ""
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "panjan:water-EtOH17",
+   "family": "water-alcohol",
+   "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+   "rho": {
+    "value": 971.9,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.0395,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.0017800000000000001,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "panjan:water-EtOH8.5",
+   "family": "water-alcohol",
+   "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+   "rho": {
+    "value": 984.5,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.0498,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.00135,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "panjan:water-gly20",
+   "family": "polyol",
+   "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+   "rho": {
+    "value": 1045.5,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.0715,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.00166,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": 1,
+     "why_not": ""
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "panjan:water-gly60",
+   "family": "polyol",
+   "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+   "rho": {
+    "value": 1153.4,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.0678,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.00941,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": 1,
+     "why_not": ""
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "moze:gly0",
+   "family": "water",
+   "ref": "Moze 2025 dataset (mean of listed values)",
+   "rho": {
+    "value": 997.2375,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.07246,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.000943923,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": 1,
+     "why_not": ""
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "moze:gly20",
+   "family": "polyol",
+   "ref": "Moze 2025 dataset (mean of listed values)",
+   "rho": {
+    "value": 1045.1541552013423,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.07109458837919463,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.001596420033557047,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": 1,
+     "why_not": ""
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "moze:gly60",
+   "family": "polyol",
+   "ref": "Moze 2025 dataset (mean of listed values)",
+   "rho": {
+    "value": 1152.2425999999998,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.0676192208,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.009100751266666667,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": 1,
+     "why_not": ""
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "moze:gly78",
+   "family": "polyol",
+   "ref": "Moze 2025 dataset (mean of listed values)",
+   "rho": {
+    "value": 1199.29971,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.066904766,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.036624511266666666,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": 1,
+     "why_not": ""
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "splash": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "coalescence": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "moze:gly91",
+   "family": "polyol",
+   "ref": "Moze 2025 dataset (mean of listed values)",
+   "rho": {
+    "value": 1230.5424125,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.06575272576666666,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Moze 2025 dataset (mean of listed values)",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.15110750266666664,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Moze 2025 dataset (mean of listed values)",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": 1,
+     "why_not": ""
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "splash": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "coalescence": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "xie:1cSt",
+   "family": "water",
+   "ref": "Xie 2025, authors' MATLAB code",
+   "rho": {
+    "value": 998.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.072,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.001,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": 1,
+     "why_not": ""
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "xie:5cSt",
+   "family": "silicone oil",
+   "ref": "Xie 2025, authors' MATLAB code",
+   "rho": {
+    "value": 920.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.02,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.0045,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "xie:10cSt",
+   "family": "silicone oil",
+   "ref": "Xie 2025, authors' MATLAB code",
+   "rho": {
+    "value": 930.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.02,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.0096,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "xie:20cSt",
+   "family": "silicone oil",
+   "ref": "Xie 2025, authors' MATLAB code",
+   "rho": {
+    "value": 950.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.02,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.0192,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "xie:50cSt",
+   "family": "silicone oil",
+   "ref": "Xie 2025, authors' MATLAB code",
+   "rho": {
+    "value": 960.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.02,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.048,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "xie:100cSt",
+   "family": "silicone oil",
+   "ref": "Xie 2025, authors' MATLAB code",
+   "rho": {
+    "value": 960.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.02,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.097,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "xie:350cSt",
+   "family": "silicone oil",
+   "ref": "Xie 2025, authors' MATLAB code",
+   "rho": {
+    "value": 968.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.02,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.35,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "xie:500cSt",
+   "family": "silicone oil",
+   "ref": "Xie 2025, authors' MATLAB code",
+   "rho": {
+    "value": 970.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.02,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.5,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "xie:1000cSt",
+   "family": "silicone oil",
+   "ref": "Xie 2025, authors' MATLAB code",
+   "rho": {
+    "value": 970.0,
+    "unit": "kg/m3",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "sigma": {
+    "value": 0.02,
+    "unit": "N/m",
+    "source": "published",
+    "ref": "Xie 2025, authors' MATLAB code",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": 0.935,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Xie 2025, authors' MATLAB code",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "fluid_transfer": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "rebound": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "splash": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "coalescence": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "wettability": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "cfd": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "non_newtonian_impact": {
+     "ok": true,
+     "level": null,
+     "why_not": "extrapolation: fluid properties outside the experimental data of this model"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:Water",
+   "family": "water",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not in the processed files",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated in the paper",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": null,
+     "unit": "Pa s",
+     "source": "unavailable",
+     "ref": "not in the processed files",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:50perGlycerin-50per-Water",
+   "family": "polyol",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not in the processed files",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated in the paper",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": null,
+     "unit": "Pa s",
+     "source": "unavailable",
+     "ref": "not in the processed files",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:80perGlycerin-20per-Water",
+   "family": "polyol",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not in the processed files",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated in the paper",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": null,
+     "unit": "Pa s",
+     "source": "unavailable",
+     "ref": "not in the processed files",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:Glycerin",
+   "family": "polyol",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not in the processed files",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated in the paper",
+    "unc": null
+   },
+   "shear_law": "Newtonian",
+   "shear": {
+    "mu": {
+     "value": null,
+     "unit": "Pa s",
+     "source": "unavailable",
+     "ref": "not in the processed files",
+     "unc": null
+    }
+   },
+   "tau": {
+    "value": 0.0,
+    "unit": "s",
+    "source": "inferred",
+    "ref": "Newtonian liquid",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "newtonian",
+    "viscoelastic": false,
+    "yield_stress": false
+   },
+   "rheology": [
+    "newtonian"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "viscoelastic": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "inverse": {
+     "ok": true,
+     "level": 2,
+     "why_not": ""
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "missing ['rho', 'sigma', 'shear']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['newtonian']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:PEO 3per-300K",
+   "family": "polymer solution",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not stated",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
+   },
+   "shear_law": "ZeroShearOnly",
+   "shear": {
+    "mu0": {
+     "value": 0.101,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
+    }
+   },
+   "tau": {
+    "value": 0.0002186,
+    "unit": "s",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "unknown",
+    "viscoelastic": true,
+    "yield_stress": false
+   },
+   "rheology": [
+    "viscoelastic"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "viscoelastic": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "inverse": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:PEO 3per-600K",
+   "family": "polymer solution",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not stated",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
+   },
+   "shear_law": "ZeroShearOnly",
+   "shear": {
+    "mu0": {
+     "value": 0.537,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
+    }
+   },
+   "tau": {
+    "value": 0.004355,
+    "unit": "s",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "unknown",
+    "viscoelastic": true,
+    "yield_stress": false
+   },
+   "rheology": [
+    "viscoelastic"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "viscoelastic": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "inverse": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:PEO 4per-600K",
+   "family": "polymer solution",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not stated",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
+   },
+   "shear_law": "ZeroShearOnly",
+   "shear": {
+    "mu0": {
+     "value": 1.324,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
+    }
+   },
+   "tau": {
+    "value": 0.02218,
+    "unit": "s",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "unknown",
+    "viscoelastic": true,
+    "yield_stress": false
+   },
+   "rheology": [
+    "viscoelastic"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "viscoelastic": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "inverse": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:PEO 1per-1M",
+   "family": "polymer solution",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not stated",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
+   },
+   "shear_law": "ZeroShearOnly",
+   "shear": {
+    "mu0": {
+     "value": 0.054,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
+    }
+   },
+   "tau": {
+    "value": 0.002646,
+    "unit": "s",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "unknown",
+    "viscoelastic": true,
+    "yield_stress": false
+   },
+   "rheology": [
+    "viscoelastic"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "viscoelastic": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "inverse": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:PEO 2per-1M",
+   "family": "polymer solution",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not stated",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
+   },
+   "shear_law": "ZeroShearOnly",
+   "shear": {
+    "mu0": {
+     "value": 0.495,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
+    }
+   },
+   "tau": {
+    "value": 0.0162,
+    "unit": "s",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "unknown",
+    "viscoelastic": true,
+    "yield_stress": false
+   },
+   "rheology": [
+    "viscoelastic"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "viscoelastic": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "inverse": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:PEO 3per-1M",
+   "family": "polymer solution",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not stated",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
+   },
+   "shear_law": "ZeroShearOnly",
+   "shear": {
+    "mu0": {
+     "value": 3.34,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
+    }
+   },
+   "tau": {
+    "value": 0.0162,
+    "unit": "s",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "unknown",
+    "viscoelastic": true,
+    "yield_stress": false
+   },
+   "rheology": [
+    "viscoelastic"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "viscoelastic": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "inverse": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:PEO 0.25per-8M",
+   "family": "polymer solution",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not stated",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
+   },
+   "shear_law": "ZeroShearOnly",
+   "shear": {
+    "mu0": {
+     "value": 0.21,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
+    }
+   },
+   "tau": {
+    "value": 0.288,
+    "unit": "s",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "unknown",
+    "viscoelastic": true,
+    "yield_stress": false
+   },
+   "rheology": [
+    "viscoelastic"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "viscoelastic": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "inverse": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  },
+  {
+   "name": "rostami:PEO 0.5per-8M",
+   "family": "polymer solution",
+   "ref": "Rostami and Auernhammer 2025, Tables I and II",
+   "rho": {
+    "value": null,
+    "unit": "kg/m3",
+    "source": "unavailable",
+    "ref": "not stated",
+    "unc": null
+   },
+   "sigma": {
+    "value": null,
+    "unit": "N/m",
+    "source": "unavailable",
+    "ref": "not stated (sigma/d only via Ec)",
+    "unc": null
+   },
+   "shear_law": "ZeroShearOnly",
+   "shear": {
+    "mu0": {
+     "value": 2.45,
+     "unit": "Pa s",
+     "source": "published",
+     "ref": "Rostami and Auernhammer 2025, Tables I and II (Cross fit eta0; full curve only in an Origin file)",
+     "unc": 0.0005
+    }
+   },
+   "tau": {
+    "value": 2.31,
+    "unit": "s",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025, Tables I and II (tau_ve; 3% 1M value inconsistent with Ec, see C2)",
+    "unc": null
+   },
+   "behaviour": {
+    "shear": "unknown",
+    "viscoelastic": true,
+    "yield_stress": false
+   },
+   "rheology": [
+    "viscoelastic"
+   ],
+   "support": {
+    "spreading": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "fluid_transfer": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "rebound": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "splash": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "coalescence": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "viscoelastic": {
+     "ok": true,
+     "level": 4,
+     "why_not": ""
+    },
+    "inverse": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "wettability": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "cfd": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "non_newtonian_impact": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "yield_deposition": {
+     "ok": false,
+     "level": null,
+     "why_not": "model does not cover ['viscoelastic']"
+    },
+    "breakup": {
+     "ok": false,
+     "level": null,
+     "why_not": "no model"
+    }
+   }
+  }
+ ],
+ "wetting": [
+  {
+   "liquid": "panjan:EG",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 101.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 79.27,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:EG",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 167.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 165.44,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:EG",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 69.73,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 58.85,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:EtOH",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 40.75,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 36.31,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:EtOH",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 14.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 10.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:IPA",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 40.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 34.58,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:IPA",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 9.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 7.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Alu",
+   "theta_adv": {
+    "value": 104.95,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 70.37,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Alu-Au",
+   "theta_adv": {
+    "value": 81.53,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 66.08,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Alu-FHib",
+   "theta_adv": {
+    "value": 104.21,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 86.14,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Alu-Hib",
+   "theta_adv": {
+    "value": 92.48,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 68.25,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Glass",
+   "theta_adv": {
+    "value": 45.95,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 39.58,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 108.83,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 106.03,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:PEEK",
+   "theta_adv": {
+    "value": 79.84,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 69.47,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:PEEK-Au",
+   "theta_adv": {
+    "value": 88.47,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 71.97,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:PETG",
+   "theta_adv": {
+    "value": 83.29,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 65.22,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 159.74,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 157.98,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 104.36,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 63.47,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Ti",
+   "theta_adv": {
+    "value": 70.31,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 42.77,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water",
+   "surface": "P:Ti-Au",
+   "theta_adv": {
+    "value": 84.13,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 56.54,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH17",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 87.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 80.24,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH17",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 168.167,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 160.2,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH17",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 167.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 158.54,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH8.5",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 108.8,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 81.83,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH8.5",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 167.5,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 158.54,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-EtOH8.5",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 70.4,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 62.99,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly20",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 126.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 104.95,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly20",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 169.67,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 162.35,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly20",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 101.2,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 77.04,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly60",
+   "surface": "P:HPO",
+   "theta_adv": {
+    "value": 119.58,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 99.95,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly60",
+   "surface": "P:SHPO",
+   "theta_adv": {
+    "value": 171.03,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 167.22,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "panjan:water-gly60",
+   "surface": "P:SS",
+   "theta_adv": {
+    "value": 96.17,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": null,
+    "unit": "deg",
+    "source": "unavailable",
+    "ref": "not reported",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 85.7,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Panjan 2026 dataset (Mendeley 10.17632/z3kdfnkjx2.1)",
+    "unc": null
+   },
+   "hysteresis_deg": null
+  },
+  {
+   "liquid": "rostami:Water",
+   "surface": "silanised glass",
+   "theta_adv": {
+    "value": 105.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025 (water on the silanised glass; per-liquid angles not given)",
+    "unc": null
+   },
+   "theta_rec": {
+    "value": 80.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025 (water on the silanised glass; per-liquid angles not given)",
+    "unc": null
+   },
+   "theta_static": {
+    "value": 90.0,
+    "unit": "deg",
+    "source": "published",
+    "ref": "Rostami and Auernhammer 2025 (water on the silanised glass; per-liquid angles not given)",
+    "unc": null
+   },
+   "hysteresis_deg": 25.0
+  }
+ ]
+}

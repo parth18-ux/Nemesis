@@ -1,0 +1,120 @@
+{
+ "fractions_tested": 6,
+ "fractions_correct": 6,
+ "impacts_tested": 50,
+ "impacts_correct": 50,
+ "criterion": "fitted d ln mu/d ln g >= 1 above viscosity minimum (Brown and Jaeger 2014), fixed before reading impact labels",
+ "single_step_variant_correct": 3,
+ "slope_gap": {
+  "max_no_dst": 0.713,
+  "min_dst": 1.718
+ },
+ "spreading_exponent_n": {
+  "no_dst": {
+   "n": 3,
+   "min": 0.495,
+   "median": 0.503,
+   "max": 0.506
+  },
+  "dst": {
+   "n": 6,
+   "min": 0.418,
+   "median": 0.451,
+   "max": 0.482
+  }
+ },
+ "sidewall_angle_deg": {
+  "no_dst": {
+   "n": 26,
+   "min": 88.177,
+   "median": 91.876,
+   "max": 100.678
+  },
+  "dst": {
+   "n": 24,
+   "min": 85.75,
+   "median": 117.425,
+   "max": 146.264
+  }
+ },
+ "mapping": "rheometry curve to fraction inferred from legend marker and viscosity order",
+ "per_fraction": [
+  {
+   "phi": 0.301,
+   "branch_slope": 0.62,
+   "max_step_slope": 1.166,
+   "shear_rate_at_min_viscosity": 14.62,
+   "dst_predicted": false,
+   "impacts": 9,
+   "impacts_with_dilatancy": 0,
+   "dilatancy_observed": false,
+   "router_non_newtonian_impact": "missing ['rho', 'sigma']"
+  },
+  {
+   "phi": 0.345,
+   "branch_slope": 0.593,
+   "max_step_slope": 1.135,
+   "shear_rate_at_min_viscosity": 14.62,
+   "dst_predicted": false,
+   "impacts": 9,
+   "impacts_with_dilatancy": 0,
+   "dilatancy_observed": false,
+   "router_non_newtonian_impact": "missing ['rho', 'sigma']"
+  },
+  {
+   "phi": 0.364,
+   "branch_slope": 0.605,
+   "max_step_slope": 1.076,
+   "shear_rate_at_min_viscosity": 21.43,
+   "dst_predicted": false,
+   "impacts": 9,
+   "impacts_with_dilatancy": 0,
+   "dilatancy_observed": false,
+   "router_non_newtonian_impact": "missing ['rho', 'sigma']"
+  },
+  {
+   "phi": 0.373,
+   "branch_slope": 0.713,
+   "max_step_slope": 1.33,
+   "shear_rate_at_min_viscosity": 21.42,
+   "dst_predicted": false,
+   "impacts": 0,
+   "impacts_with_dilatancy": 0,
+   "dilatancy_observed": null,
+   "router_non_newtonian_impact": "missing ['rho', 'sigma']"
+  },
+  {
+   "phi": 0.392,
+   "branch_slope": 1.718,
+   "max_step_slope": 6.255,
+   "shear_rate_at_min_viscosity": 14.59,
+   "dst_predicted": true,
+   "impacts": 9,
+   "impacts_with_dilatancy": 9,
+   "dilatancy_observed": true,
+   "router_non_newtonian_impact": "model does not cover ['discontinuous_thickening']"
+  },
+  {
+   "phi": 0.411,
+   "branch_slope": 2.457,
+   "max_step_slope": 8.874,
+   "shear_rate_at_min_viscosity": 14.62,
+   "dst_predicted": true,
+   "impacts": 8,
+   "impacts_with_dilatancy": 8,
+   "dilatancy_observed": true,
+   "router_non_newtonian_impact": "model does not cover ['discontinuous_thickening']"
+  },
+  {
+   "phi": 0.431,
+   "branch_slope": 2.135,
+   "max_step_slope": 9.388,
+   "shear_rate_at_min_viscosity": 9.96,
+   "dst_predicted": true,
+   "impacts": 6,
+   "impacts_with_dilatancy": 6,
+   "dilatancy_observed": true,
+   "router_non_newtonian_impact": "model does not cover ['discontinuous_thickening']"
+  }
+ ]
+}

@@ -41,3 +41,18 @@ Shipped: half-width 0.1211 on ln beta (quantile of all LOFFO residuals); di3.phe
 - Coverage is marginal, not per group. Polyols (ethylene glycol, 60 % glycerol) and the superhydrophobic surface stay well below 90 %
   with either interval: the model is biased there, and a wider band would hide that rather than fix it. The registry says so.
 - Four families only, so the quantile rests on few exchangeable groups.
+
+## Weak-spot check, 25 Dec: width scaled by physics disagreement (not shipped)
+
+Band q (c + |G2 - Pasandideh-Fard|) on ln beta, the two physics models' disagreement needing no labels; nested exactly like
+the constant band; summary.json key `normalised_pf`. c in {0.05, 0.1, 0.2} was chosen on these same data, so the best c is optimistic.
+
+| c | LOFFO pooled / worst | LOFO pooled / worst | LOSO pooled / worst |
+|---|---|---|---|
+| constant band | 0.901 / polyol 0.791 | 0.900 / EG 0.629 | 0.878 / SHPO 0.663 |
+| 0.1 | 0.895 / water 0.842 | 0.898 / water-EtOH8.5 0.782 | 0.865 / SHPO 0.612 |
+| 0.2 | 0.892 / polyol 0.821 | 0.892 / EG 0.719 | 0.874 / SHPO 0.629 |
+
+It lifts the worst unseen family and unseen fluid, but makes the superhydrophobic surface worse under leave one surface out,
+and no c improves all three splits. The constant band stays shipped. SHPO under-coverage is a surface effect (one SHPO
+surface in the data), so it needs a second superhydrophobic surface, not a different interval.

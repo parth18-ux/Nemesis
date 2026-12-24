@@ -65,10 +65,12 @@ PHENOMENA = [
        'wrong regime at Oh 3. t0 discrepancy for 100 cSt; A(Oh) hypothesis rejected.'),
     _p('viscoelastic', 'Viscoelastic coalescence and impact spreading', 4, ['viscoelastic'],
        'observed exponents and departures only (di3.visco, di3.ve_impact), no predictive model',
-       ['rostami2025', 'avni2026'], ['experiments/c2_viscoelastic/summary.json', 'experiments/v2_ve_impact/summary.json'],
+       ['rostami2025', 'avni2026'], ['experiments/c2_viscoelastic/summary.json', 'experiments/v2_ve_impact/summary.json',
+        'experiments/v3_ve_correction/summary.json'],
        'Coalescence: exponents from the authors\' processed curves; tau_ve or Ec inconsistency for PEO 3% 1M; kept separate from Xie. '
        'Impact (v2, digitised data): Newtonian spreading models fed the zero-shear viscosity over-predict dilute PAAm drops beyond '
-       'the same lab\'s Newtonian offset, most at relaxation times of 6-8 ms (non-monotonic), so viscoelastic cards stay refused for spreading.',
+       'the same lab\'s Newtonian offset, most at relaxation times of 6-8 ms (non-monotonic), so viscoelastic cards stay refused for spreading. '
+       'A ln(De) correction does not beat a constant offset on held-out liquids (v3).',
        needs=('tau',)),
     _p('inverse', 'Fluid identification from beta_max', 2, ['newtonian'], 'GP likelihood (di3.inverse)', ['moze2025'], ['experiments/b5_inverse/summary.json'],
        'Only among the five Moze fluids.', needs=()),

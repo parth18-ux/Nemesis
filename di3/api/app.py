@@ -11,7 +11,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
-from .. import EXP, V21, __version__, jobs
+from .. import EXP, V21, __version__, jobs, registry
 from . import design as dz
 from . import explorer
 from .schemas import CFDIn, CompareIn, CurveIn, DesignIn, ImpactIn, ModelsIn, PredictIn, RecommendIn, WettabilityIn
@@ -95,6 +95,17 @@ def compare_models(p: ModelsIn, response: Response):
     out = [_predict(body, m) | {'model': m} for m in p.models]
     return stored('compare', p.model_dump(exclude_none=True), out, response)
 
+@app.get('/api/phenomena')
+def phenomena():
+    """Every droplet phenomenon with its model, data provenance, evidence files and validation status (di3.registry)."""
+    return {'status_levels': registry.STATUS, 'phenomena': registry.PHENOMENA, 'datasets': registry.DATASETS}
+
+@app.get('/api/route')
+def route(phenomenon: str, rheology: str = 'newtonian'):
+    r = registry.route(phenomenon, rheology)
+    if 'known' in r: raise HTTPException(404, r['reason'])
+    return r
+
 @app.get('/api/metadata')
 def metadata():
     s = svc()
@@ -103,7 +114,11 @@ def metadata():
 
 RESULTS = {p.stem: p for d in (V21 / 'results', V21 / 'results' / 'sem') for p in d.glob('*.json')}
 # research programme results shown on the site (B5 inverse problem, B6 splash onset)
-RESULTS |= {'b5_inverse': EXP / 'b5_inverse/summary.json', 'b5_viscosity': EXP / 'b5_inverse/lofo_viscosity.json', 'b6_splash': EXP / 'b6_splash/summary.json'}
+RESULTS |= {'b5_inverse': EXP / 'b5_inverse/summary.json', 'b5_viscosity': EXP / 'b5_inverse/lofo_viscosity.json', 'b6_splash': EXP / 'b6_splash/summary.json',
+            'g1_fluid_transfer': EXP / 'g1_fluid_transfer/summary.json', 'g2_wet_transfer': EXP / 'g2_wet_transfer/summary.json',
+            'fluids': EXP / 'fluids/catalogue.json'}
+RESULTS |= {k: EXP / f'{k}/summary.json' for k in ('r1_rheo_impact', 'c3_coalescence_cross', 'v1_cfd_validation', 'y1_yield_stress',
+                                                     's2_splash_rg', 'u1_dst_impact', 'u2_transfer_interval')}
 
 @app.get('/api/results/{name}')
 def results(name: str):

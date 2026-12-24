@@ -1,0 +1,77 @@
+Brebound[/]    delta/D[/]    Author
+
+
+1.0163	0.51641	Gauthier
+1.51255	0.3142	Gauthier
+1.26021	0.29203	Gauthier
+1.34498	0.26769	Gauthier
+1.09687	0.22112	Gauthier
+0.66815	0.2625	Gauthier
+1.18924	0.27264	Gauthier
+1.03125	0.19515	Gauthier
+0.7422	0.30121	Gauthier
+1.08153	0.25366	Gauthier
+0.9572	0.1866	Gauthier
+0.67753	0.25246	Gauthier
+0.55328	0.21027	Gauthier
+0.8971	0.17892	Gauthier
+0.98916	0.23898	Gauthier
+0.59938	0.22392	Gauthier
+0.50308	0.18182	Gauthier
+0.80023	0.19146	Gauthier
+0.73414	0.18548	Gauthier
+0.52049	0.22459	Gauthier
+0.43741	0.18624	Gauthier
+0.3675	0.19415	Gauthier
+8.76447	0.43936	Povarov
+5.81507	0.26161	Povarov
+4.93391	0.29366	Povarov
+3.49207	0.31418	Povarov
+2.52604	0.26082	Povarov
+2.0944	0.22031	Povarov
+1.81708	0.21314	Povarov
+0.63347	0.62426	Povarov
+0.47867	0.64667	Povarov
+0.40488	0.25694	Povarov
+0.35923	0.33047	Povarov
+
+28.07434	0.37766	Povarov
+27.25631	0.3277	Povarov
+25.90234	0.3038	Povarov
+25.05199	0.27602	Povarov
+10.56225	0.26589	Povarov
+10.249	0.27984	Povarov
+9.79296	0.25873	Povarov
+9.46541	0.25505	Povarov
+9.36807	0.24475	Povarov
+2.11948	0.39704	Povarov
+2.08423	0.45289	Povarov
+2.03202	0.33763	Povarov
+1.95154	0.31732	Povarov
+1.88277	0.33925	Povarov
+1.84781	0.28268	Povarov
+36.8934	1.26403	present data
+62.26792	0.73293	present data
+24.81406	0.72915	present data
+47.59887	0.68034	present data
+38.79643	0.65264	present data
+46.668	0.60103	present data
+23.35556	0.5806	present data
+21.43566	0.5599	present data
+19.95127	0.54575	present data
+48.97924	0.53768	present data
+20.83479	0.52553	present data
+21.79822	0.52549	present data
+23.28466	0.51382	present data
+54.58434	0.50953	present data
+21.86806	0.50589	present data
+22.03763	0.47366	present data
+8.99483	0.4465	present data
+9.09313	0.44599	present data
+43.2512	0.38765	present data
+22.56561	0.37996	present data
+50.71929	0.35622	present data
+
+
+
+

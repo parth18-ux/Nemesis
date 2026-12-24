@@ -553,6 +553,8 @@
       <div class="step"><div class="k">03 · TEST</div><h3>Hold out whole surfaces</h3><p>Leave one surface out picks the model. A change counts only if its 95% bootstrap interval over surfaces excludes zero. The smooth plate is never used for training.</p>
           <div class="formula"><span class="n-folds"></span> folds · <span id="n-draws"></span> bootstrap draws</div></div>
     </div>
+    <div class="panel-title" style="margin-top:20px">What each part can be trusted for</div>
+    <div id="phen" class="list" style="font-size:14px">Needs the API.</div>
     <div class="panel-title" style="margin-top:20px">Prediction pipeline</div>
     <div class="flow">
       <div><b>Input</b><span>Drop, fluid, surface</span><small>D₀, V, ρ, μ, σ and the surface name or descriptors</small></div>
@@ -681,6 +683,14 @@ async function beyond() {
   } catch (e) { $('b5-note').textContent = 'Results need the API and could not load.'; }
 }
 
+async function phen() {
+  try {
+    const j = await fetch('/api/phenomena').then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
+    const kinds = p => [...new Set(p.data.map(k => j.datasets[k].kind))].join(', ') || 'no data';
+    $('phen').innerHTML = '<table style="width:100%;border-collapse:collapse">' + j.phenomena.map(p => `<tr style="border-top:1px solid #333"><td style="padding:6px 8px 6px 0"><b>${p.label}</b></td><td style="padding:6px 8px">${p.status} · ${p.status_text}</td><td style="padding:6px 8px">${kinds(p)}</td><td style="padding:6px 0;opacity:.8">${p.limits}</td></tr>`).join('') + '</table>';
+  } catch (e) { $('phen').textContent = 'Status needs the API and could not load.'; }
+}
+
 async function init() {
   try {
     [release, stats] = await Promise.all([fetch('./models/release.json').then(r => r.json()), fetch('./stats.json').then(r => r.json())]);
@@ -688,7 +698,7 @@ async function init() {
     $('h-loso').textContent = fmt(b.loso, 3); $('h-refh').textContent = fmt(stats.refh_mape, 1) + '%';
     $('h-cov').textContent = fmt(b.loso_cov * 100, 1) + '%'; $('ver').textContent = '3.0 (model v' + release.version + ')';
     $('surface').innerHTML = ORDER.map(k => `<option value="${k}"${k === 'D200' ? ' selected' : ''}>${k}${k === 'REF-H' ? ' (smooth plate)' : ` (${stats.surfaces[k].spacing} µm, ${stats.surfaces[k].depth > 15 ? 'deep' : 'shallow'})`}</option>`).join('');
-    gallery(); mark(); fluidNote(); wInit(); gRun(); cJobs(); beyond();
+    gallery(); mark(); fluidNote(); wInit(); gRun(); cJobs(); beyond(); phen();
     const zoo = stats.zoo.filter(z => z.loso < .12);
     bars($('zoo'), zoo.map((z, i) => ({ label: z.name, value: z.loso, text: fmt(z.loso, 3), hi: i === 0 })), Math.max(...zoo.map(z => z.loso)) * 1.05);
     const lab = g => g === 0 ? 'Water' : `${g} wt% glycerol`;

@@ -12,6 +12,7 @@ g2, u2, r1, u1 = j('g2_wet_transfer/summary.json'), j('u2_transfer_interval/summ
 y1, s2, b6, c3 = j('y1_yield_stress/summary.json'), j('s2_splash_rg/summary.json'), j('b6_splash/summary.json'), j('c3_coalescence_cross/summary.json')
 v1, v2, v3 = j('v1_cfd_validation/summary.json'), j('v2_ve_impact/summary.json'), j('v3_ve_correction/summary.json')
 v3l = v3['lab_adjusted']['LOLO']
+x1 = j('x1_xanthan_impact/summary.json'); x1b = {k: v['bias'] for k, v in x1['models']['r1']['by_fluid'].items()}
 c = g2['laanA_th_constants_all_rows']; sp = g2['splits']
 row = lambda s, m: sp[s][m]['rmse']; ci = lambda s: sp[s]['compare']['laanA_th_only_vs_laan_pub']['ci95']
 worst = {s: u2['splits'][s]['worst_group_conformal'] for s in u2['splits']}
@@ -52,10 +53,15 @@ disagreement of two physics models helped the first two and hurt the third, so i
 
 \subsection{{Non-Newtonian drops}}\label{{sec:nonnewt}}
 \textbf{{Shear-thinning and continuous thickening.}} The model of Mobaseri, Kumar and Cheng (2025) evaluates the viscosity at
-the impact's own characteristic shear rate. Without per-impact non-Newtonian data, only its Newtonian limit could be tested:
-on Panjan it is good for $\theta_a\ge130^\circ$ (RMSE {f(band['130-180 deg']['rmse'])} against
+the impact's own characteristic shear rate. Its Newtonian limit,
+on Panjan, it is good for $\theta_a\ge130^\circ$ (RMSE {f(band['130-180 deg']['rmse'])} against
 {f(band['130-180 deg']['laan_pub_rmse'])} for Laan) and strongly over-predicts on wetting surfaces (RMSE
-{f(band['0-90 deg']['rmse'])} below $90^\circ$), so the router flags $\theta_a<130^\circ$ as extrapolation.
+{f(band['0-90 deg']['rmse'])} below $90^\circ$), so the router flags $\theta_a<130^\circ$ as extrapolation. On {x1['n']} xanthan impacts
+(400--2500~ppm, power law) on a superhydrophobic surface, which we digitised from the figures of Biroun et al.\ \cite{{biroun}},
+it over-predicts $\bmax$ by {f2(min(x1b.values()))} to {f2(max(x1b.values()))}, beyond the same lab's water control
+({f2(x1['water_control_1p4_m_s']['r1'])} predicted against {f2(x1['water_control_1p4_m_s']['measured_fig4b'])} measured). In
+{x1['mu_c_below_solvent_fraction'] * 100:.0f}\% of these impacts the power law, extrapolated to the characteristic shear rate,
+gives a viscosity below that of water, so shear-thinning spreading remains unsupported.
 
 \textbf{{Discontinuous thickening.}} On the shear-thickening impacts of Mobaseri et al.\ (2026, the authors' own extracted
 values), a rule fixed before reading the impact labels (fitted $d\ln\mu/d\ln\dot\gamma\ge1$ above the viscosity minimum)
@@ -100,7 +106,7 @@ Result-file keys in parentheses (experiments/).}}\label{{tab:general}}
 \begin{{tabularx}}{{\linewidth}}{{@{{}}p{{2.6cm}}p{{3.2cm}}Lp{{0.6cm}}@{{}}}}\toprule
 Phenomenon & Data (kind) & Result & Level\\\midrule
 Unseen Newtonian fluids & Panjan, 8 fluids (exp.) & RMSE {f(row('LOFO', 'laanA_th_only'))} vs Laan {f(row('LOFO', 'laan_pub'))}; 90\% band pooled, not per group (g2, u2) & 2\\
-Shear-thinning & none open & Newtonian limit only; good for $\theta_a\ge130^\circ$ (r1) & 4\\
+Shear-thinning & Biroun (digitised) & over-predicts xanthan by {f2(min(x1b.values()))}--{f2(max(x1b.values()))} in $\bmax$ (r1, x1) & 4\\
 Discontinuous thickening & Mobaseri 2026 (exp.) & refusal rule {u1['fractions_correct']}/{u1['fractions_tested']} fractions (u1) & 4\\
 Viscoelastic impact & Avni (digitised) & Newtonian law over-predicts by {f2(ve['offset_by_substrate']['paper']['ve_minus_newtonian_mean_res_ln'])} in $\ln\bmax$; refused (v2) & 4\\
 Yield-stress deposition & Heitmeier (exp.) & radius median ratio {f(y1['earth_L']['R']['median_ratio_pred_over_meas'])} (y1) & 4\\

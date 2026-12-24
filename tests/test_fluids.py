@@ -99,8 +99,21 @@ def test_digitised_viscoelastic_impacts_are_consistent():
 
 def test_ve_correction_is_scored_on_held_out_liquids():
     import numpy as np
-    from di3.ve_impact import load, laan
+
     from di3.ve_correction import evaluate
+    from di3.ve_impact import laan, load
     d = load(); d = d[d.ve].reset_index(drop=True); d['r'] = laan(d, 1.24) - np.log(d.beta)
     r = evaluate(d, 'LOLO')
     assert len(r['per_group_rmse']) == d.fluid.nunique() and r['const'] > 0 and r['lnDe'] > 0
+
+def test_digitised_xanthan_impacts_match_second_figure():
+    import json
+
+    import pandas as pd
+
+    from di3.xanthan_impact import DATA
+    d = pd.read_csv(DATA / 'biroun2023_digitised.csv')
+    chk = json.loads((DATA / 'fig4b_check.json').read_text())['fig4b_beta_at_1p4_m_s']
+    assert len(d) == 34 and set(d.fluid) == {'X400', 'X800', 'X1500', 'X2500'}
+    near = d[(d.We - 52.6).abs() < 3].set_index('fluid').beta          # same impacts, two figures
+    assert all(abs(near[k] - chk[k]) < .06 for k in near.index)

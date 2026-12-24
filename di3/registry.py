@@ -44,9 +44,11 @@ PHENOMENA = [
        'Validated on held-out surfaces and fluids of one dataset (Moze range: textured, We 8-119, water-glycerol). '
        'Outside it accuracy drops several fold (p1_external, g1_fluid_transfer); no independent-lab test.'),
     _p('fluid_transfer', 'Spreading of unseen fluids and fluid families', 2, ['newtonian'], 'Laan with A = a + b(1 - cos theta_adv) (di3.wet_transfer)',
-       ['panjan2026', 'moze2025'], ['experiments/g1_fluid_transfer/summary.json', 'experiments/g2_wet_transfer/summary.json'],
+       ['panjan2026', 'moze2025'], ['experiments/g1_fluid_transfer/summary.json', 'experiments/g2_wet_transfer/summary.json',
+                                       'experiments/u2_transfer_interval/summary.json'],
        'Newtonian, smooth or coated surfaces, needs the advancing angle of the liquid on the surface. One lab group; '
-       'on laser-textured surfaces texture descriptors are still needed.'),
+       'on laser-textured surfaces texture descriptors are still needed. The 90 % interval (u2) holds pooled over unseen '
+       'families and fluids but not per group: ethylene glycol, polyols and the superhydrophobic surface are under-covered.'),
     _p('rebound', 'Rebound efficiency and contact time', 2, ['newtonian'], 'GP (b2_eta_gp_lin)', ['moze2025'],
        ['experiments/b2_eta_gp_lin/summary.json', 'experiments/b2_eta_gp_lin__lofo/summary.json', 'experiments/b2_tc_gp/summary.json'],
        'Contact time is mostly replicate scatter. No rebound versus deposition classifier: every Moze impact rebounds (all rows have '

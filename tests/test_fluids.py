@@ -48,6 +48,8 @@ def test_rheo_spreading_newtonian_limit_and_routing():
     low = phenomena.predict('non_newtonian_impact', f, D=2e-3, U=1., theta_adv=60.)
     assert low['ok'] and low['extrapolation'] and '130' in low['note']
     assert not phenomena.predict('fluid_transfer', card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-'))), D=2e-3, U=1., theta_adv=160.)['ok']
+    p = phenomena.predict('fluid_transfer', f, D=2e-3, U=1., theta_adv=110.)
+    lo, hi = p['interval90']; assert lo < p['value'] < hi and np.isclose(np.log(hi / p['value']), np.log(p['value'] / lo))
 
 def test_support_refuses_unvalidated_combinations():
     s = registry.support(card(PowerLaw(Q(.1, 'Pa s^n'), Q(.5, '-'))))

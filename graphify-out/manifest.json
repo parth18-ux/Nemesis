@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "di3/api/app.py": {
-    "mtime": 1798145975.3616343,
-    "seen": 1798145988.375392,
-    "ast_hash": "1bc245ecf279b288e3f39f90da105ca3",
+    "mtime": 1798146450.2263541,
+    "seen": 1798146496.4057379,
+    "ast_hash": "9a653c8b0981b3289da401bab399d893",
     "semantic_hash": ""
   },
   "di3/api/design.py": {
@@ -468,8 +468,8 @@
     "semantic_hash": ""
   },
   "install.sh": {
-    "mtime": 1797833422.091817,
-    "seen": 1797835009.8071494,
+    "mtime": 1798146096.493637,
+    "seen": 1798146496.4063103,
     "ast_hash": "7f039dbe7390691d7f2ad921afa7487e",
     "semantic_hash": ""
   },
@@ -1992,8 +1992,8 @@
     "semantic_hash": ""
   },
   "pyproject.toml": {
-    "mtime": 1797833422.0896819,
-    "seen": 1797835009.8077166,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.4070656,
     "ast_hash": "a7679b97b3c887762467b6a84fabaad7",
     "semantic_hash": ""
   },
@@ -2004,9 +2004,9 @@
     "semantic_hash": ""
   },
   "talk/deck/deck.json": {
-    "mtime": 1797831916.1556723,
-    "seen": 1797835009.8077223,
-    "ast_hash": "b59579e856e6d60060d1e4d6466108e7",
+    "mtime": 1798146416.7176447,
+    "seen": 1798146496.407071,
+    "ast_hash": "2bc21937a3ba312c16ca1f85ee97ea31",
     "semantic_hash": ""
   },
   "tests/conftest.py": {
@@ -2052,8 +2052,8 @@
     "semantic_hash": ""
   },
   "tests_v3/test_platform.py": {
-    "mtime": 1797832579.9529672,
-    "seen": 1797835009.807755,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.407117,
     "ast_hash": "798ab9ce6034d9393c0d6a122ef9b7b3",
     "semantic_hash": ""
   },
@@ -2340,8 +2340,8 @@
     "semantic_hash": ""
   },
   "web/index.html": {
-    "mtime": 1797832602.8443916,
-    "seen": 1797835009.8080666,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.4076521,
     "ast_hash": "0b4e42d3be4c28cbb75116418bb31e50",
     "semantic_hash": ""
   },
@@ -2388,9 +2388,9 @@
     "semantic_hash": ""
   },
   "paper/full/main.pdf": {
-    "mtime": 1797831916.121598,
-    "seen": 1797835009.808085,
-    "ast_hash": "a5f276f3b7d58fa53e179684045e5ef1",
+    "mtime": 1798146416.7176447,
+    "seen": 1798146496.4077652,
+    "ast_hash": "fed016babe09e889412ad6c87e62e38b",
     "semantic_hash": ""
   },
   "paper/handout/Droplet_Intelligence_Paper_Updated_Dec2026.pdf": {
@@ -2820,8 +2820,8 @@
     "semantic_hash": ""
   },
   "di3/cfd_validate.py": {
-    "mtime": 1797835586.906587,
-    "seen": 1797835830.8842425,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.405775,
     "ast_hash": "0cbd8155e2ad1e1ca6f66c7f89d93c06",
     "semantic_hash": ""
   },
@@ -2832,20 +2832,20 @@
     "semantic_hash": ""
   },
   "di3/coalescence_cross.py": {
-    "mtime": 1797834408.8229127,
-    "seen": 1797835009.8068345,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.405785,
     "ast_hash": "58985efab2dbded143a3613f9620352c",
     "semantic_hash": ""
   },
   "di3/fluid_transfer.py": {
-    "mtime": 1797833182.982229,
-    "seen": 1797835009.8068423,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4058022,
     "ast_hash": "ea62f133cf61900ba416d3c8bdcf5e5f",
     "semantic_hash": ""
   },
   "di3/fluids.py": {
-    "mtime": 1797882488.3322284,
-    "seen": 1797882596.4217062,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4058063,
     "ast_hash": "a5b542a6ab3a327c3ecb573839843067",
     "semantic_hash": ""
   },
@@ -2874,20 +2874,20 @@
     "semantic_hash": ""
   },
   "di3/phenomena.py": {
-    "mtime": 1798136770.6086936,
-    "seen": 1798136905.7272243,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4058442,
     "ast_hash": "1c176954ff2bf879928424920e7e5b78",
     "semantic_hash": ""
   },
   "di3/registry.py": {
-    "mtime": 1798145979.6981134,
-    "seen": 1798145988.3754551,
-    "ast_hash": "83372bd733ed9e4b07ace088e80f73f2",
+    "mtime": 1798146450.2259786,
+    "seen": 1798146496.4058611,
+    "ast_hash": "7c331038e00daae110cfb78d1b4a40fe",
     "semantic_hash": ""
   },
   "di3/rheo_impact.py": {
-    "mtime": 1797834635.6765594,
-    "seen": 1797835009.8068843,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4058645,
     "ast_hash": "46f5b150143ea408907ee741bd6e975a",
     "semantic_hash": ""
   },
@@ -2904,8 +2904,8 @@
     "semantic_hash": ""
   },
   "di3/wet_transfer.py": {
-    "mtime": 1797833189.1394598,
-    "seen": 1797835009.8069012,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.405947,
     "ast_hash": "8407b0a5fcdd9dcdd7f2857a146d4c34",
     "semantic_hash": ""
   },
@@ -3174,8 +3174,8 @@
     "semantic_hash": ""
   },
   "experiments/c3_coalescence_cross/summary.json": {
-    "mtime": 1797834401.2021732,
-    "seen": 1797835009.8070023,
+    "mtime": 1798146096.0487194,
+    "seen": 1798146496.4061031,
     "ast_hash": "a4f0b852da85dad2e3796520f4a930fb",
     "semantic_hash": ""
   },
@@ -3186,20 +3186,20 @@
     "semantic_hash": ""
   },
   "experiments/fluids/catalogue.json": {
-    "mtime": 1797836045.5164518,
-    "seen": 1797836049.14517,
+    "mtime": 1798146096.0487194,
+    "seen": 1798146496.4061093,
     "ast_hash": "c83ec5aa94266059d6f398db7cefac0c",
     "semantic_hash": ""
   },
   "experiments/g1_fluid_transfer/summary.json": {
-    "mtime": 1797832464.9240823,
-    "seen": 1797835009.8070083,
+    "mtime": 1798146096.289637,
+    "seen": 1798146496.4061124,
     "ast_hash": "3ec2a0701c536ae98d24903f999ad945",
     "semantic_hash": ""
   },
   "experiments/g2_wet_transfer/summary.json": {
-    "mtime": 1797833231.250596,
-    "seen": 1797835009.8070107,
+    "mtime": 1798146096.357637,
+    "seen": 1798146496.4061162,
     "ast_hash": "282ae179d415a11b2c7fc905797c7fe8",
     "semantic_hash": ""
   },
@@ -3222,8 +3222,8 @@
     "semantic_hash": ""
   },
   "experiments/r1_rheo_impact/summary.json": {
-    "mtime": 1797834636.3706543,
-    "seen": 1797835009.807137,
+    "mtime": 1798146096.3604379,
+    "seen": 1798146496.406265,
     "ast_hash": "40c7ef56e4edc6bdd0f7338af5faf4f5",
     "semantic_hash": ""
   },
@@ -3258,9 +3258,9 @@
     "semantic_hash": ""
   },
   "tests/test_fluids.py": {
-    "mtime": 1798145975.3616343,
-    "seen": 1798145988.3762157,
-    "ast_hash": "8cb25ca1b0e691de10435a57de47ec7d",
+    "mtime": 1798146453.0336456,
+    "seen": 1798146496.4070916,
+    "ast_hash": "dfea762ffc9a92b07bdff79ec6f4e6ff",
     "semantic_hash": ""
   },
   "tests/test_inverse.py": {
@@ -3270,14 +3270,14 @@
     "semantic_hash": ""
   },
   "tests/test_neck.py": {
-    "mtime": 1797832575.4616373,
-    "seen": 1797835009.8077435,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.407098,
     "ast_hash": "08de60e169e9cc62427721070d9b7d49",
     "semantic_hash": ""
   },
   "tests/test_registry.py": {
-    "mtime": 1798145975.3616343,
-    "seen": 1798145988.3762197,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.4071012,
     "ast_hash": "bf659a06f73d77d0433f63993004aae6",
     "semantic_hash": ""
   },
@@ -3432,8 +3432,8 @@
     "semantic_hash": ""
   },
   "data_external/heitmeier2025_carbopol/SOURCE.md": {
-    "mtime": 1797834813.0147443,
-    "seen": 1797835009.8078077,
+    "mtime": 1798146096.0411716,
+    "seen": 1798146496.407199,
     "ast_hash": "5df035fb6d3162b0cd8432f72823c1a8",
     "semantic_hash": ""
   },
@@ -3546,8 +3546,8 @@
     "semantic_hash": ""
   },
   "experiments/c3_coalescence_cross/C3_REPORT.md": {
-    "mtime": 1797834835.1465209,
-    "seen": 1797835009.8078446,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4072788,
     "ast_hash": "9b3bc98eace7a9b41a248e4025c171a0",
     "semantic_hash": ""
   },
@@ -3564,14 +3564,14 @@
     "semantic_hash": ""
   },
   "experiments/g1_fluid_transfer/G1_REPORT.md": {
-    "mtime": 1797832698.3375852,
-    "seen": 1797835009.8078492,
+    "mtime": 1798146096.0487194,
+    "seen": 1798146496.407293,
     "ast_hash": "292effe7a0cf53adde13a08bdcb8445d",
     "semantic_hash": ""
   },
   "experiments/g2_wet_transfer/G2_REPORT.md": {
-    "mtime": 1797833257.3025818,
-    "seen": 1797835009.8078508,
+    "mtime": 1798146096.289637,
+    "seen": 1798146496.4072967,
     "ast_hash": "671de38471547817b23c965bb9c8b851",
     "semantic_hash": ""
   },
@@ -3588,332 +3588,332 @@
     "semantic_hash": ""
   },
   "experiments/leaderboard/leaderboard.md": {
-    "mtime": 1798145960.2214394,
-    "seen": 1798145988.3763084,
+    "mtime": 1798146460.1239595,
+    "seen": 1798146496.407305,
     "ast_hash": "20c8c0f4d486a321e3d68699911032f7",
     "semantic_hash": ""
   },
   "experiments/r1_rheo_impact/R1_REPORT.md": {
-    "mtime": 1797834835.1478887,
-    "seen": 1797835009.8078709,
+    "mtime": 1798146096.357637,
+    "seen": 1798146496.4073215,
     "ast_hash": "470065ca06c5c21a022172d868c02190",
     "semantic_hash": ""
   },
   "graphify-out/converted/Fig13_alcohol_data_dba47f6d.md": {
-    "mtime": 1797835000.5679874,
-    "seen": 1797835009.8078725,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.407347,
     "ast_hash": "23bebf252d807352dc2ae44bbc46dbb8",
     "semantic_hash": ""
   },
   "graphify-out/converted/Paulsen_prl_2011_29c8d54f.md": {
-    "mtime": 1797835000.5628877,
-    "seen": 1797835009.807874,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073498,
     "ast_hash": "cc70263a508d5599faa9f24f08ac24c0",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-0.25per-8M-Hydrophobic-10kfps_C001H001S0001_d510e5ce.md": {
-    "mtime": 1797834999.6037447,
-    "seen": 1797835009.8078773,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073527,
     "ast_hash": "2b8129887f21554435c3bab6d2034ce8",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-0.25per-8M-Hydrophobic-10kfps_C001H001S0004_550067e6.md": {
-    "mtime": 1797834999.9973562,
-    "seen": 1797835009.8078792,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073567,
     "ast_hash": "2a607c254e4882d8fdc48977601d9f43",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-0.25per-8M-Hydrophobic-10kfps_C001H001S0005.avi_36df4c6d.md": {
-    "mtime": 1797835000.0054595,
-    "seen": 1797835009.8078809,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073608,
     "ast_hash": "f6894b16cca0fb4998a947c060301154",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-0.5per-8M-Hydrophobic-10kfps_C001H001S0001_3e4dbc7d.md": {
-    "mtime": 1797835000.0182168,
-    "seen": 1797835009.807883,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073641,
     "ast_hash": "6030854e387163b89de350895b7b6a9e",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-0.5per-8M-Hydrophobic-10kfps_C001H001S0002_b46f50d2.md": {
-    "mtime": 1797834999.63233,
-    "seen": 1797835009.8078847,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.407368,
     "ast_hash": "bb9cee723931c38fae3109c3d93425d8",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-0.5per-8M-Hydrophobic-10kfps_C001H001S0004_737c9dfc.md": {
-    "mtime": 1797835000.0266886,
-    "seen": 1797835009.8078861,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073713,
     "ast_hash": "138edc519504c5c1e94bccf7ced3a134",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-1per-1M-Hydrophobic-10kfps_C001H001S0001_8ac83c48.md": {
-    "mtime": 1797834999.8555014,
-    "seen": 1797835009.807888,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073744,
     "ast_hash": "2864e060597476487494cfaf5c424571",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-1per-1M-Hydrophobic-10kfps_C001H001S0002_ab635b4f.md": {
-    "mtime": 1797834999.9670599,
-    "seen": 1797835009.80789,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073777,
     "ast_hash": "7d21e20c7455021e839d261323b8dc16",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-1per-1M-Hydrophobic-10kfps_C001H001S0003_697a497b.md": {
-    "mtime": 1797835000.0386424,
-    "seen": 1797835009.8078914,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073806,
     "ast_hash": "8eb001e72883386251c69fd792c095e6",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-1per-1M-Hydrophobic-10kfps_C001H001S0003_752ccfc3.md": {
-    "mtime": 1797834999.8626177,
-    "seen": 1797835009.8078935,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.407384,
     "ast_hash": "0c9d3aba10ac7b03a2f4aad8bb19c58a",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-2per-1M-Hydrophobic-10kfps_C001H001S0001_e7630f92.md": {
-    "mtime": 1797835000.0457568,
-    "seen": 1797835009.8078952,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073868,
     "ast_hash": "59f11dc3a33de8adaf24eddeb731c041",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-2per-1M-Hydrophobic-10kfps_C001H001S0003_99cf0028.md": {
-    "mtime": 1797834999.8667555,
-    "seen": 1797835009.8078976,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073908,
     "ast_hash": "b3047fd2fea2ed5ec3347f2aa2302f9c",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-2per-1M-Hydrophobic-10kfps_C001H001S0004_4504fd2f.md": {
-    "mtime": 1797834999.8759084,
-    "seen": 1797835009.8079004,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073935,
     "ast_hash": "9f85164804bad114aecc98ff9a616dd3",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-2per-1M-Hydrophobic-10kfps_C001H001S0005_c133e1da.md": {
-    "mtime": 1797834999.8822322,
-    "seen": 1797835009.807902,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073968,
     "ast_hash": "4c825e908f97f2ff26fc881cd89150a0",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-1M-Hydrophobic-10kfps_C001H001S0001_0148be4a.md": {
-    "mtime": 1797834999.984106,
-    "seen": 1797835009.807904,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4073997,
     "ast_hash": "6e8531ac615ab94c5001d1d24a7291f7",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-1M-Hydrophobic-10kfps_C001H001S0001_444ad9d4.md": {
-    "mtime": 1797834999.8885624,
-    "seen": 1797835009.8079057,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.407403,
     "ast_hash": "0cfbf9d95ffc34f79c51b343ee1465b0",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-1M-Hydrophobic-10kfps_C001H001S0001_71e9b0b0.md": {
-    "mtime": 1797835000.06332,
-    "seen": 1797835009.8079076,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.407406,
     "ast_hash": "f75d3e18c7dcdafd04336b8859498e4c",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-1M-Hydrophobic-10kfps_C001H001S0005_9abf532b.md": {
-    "mtime": 1797834999.8955202,
-    "seen": 1797835009.8079095,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.407409,
     "ast_hash": "22ece146b7a570a8e404ac20b2110ea2",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-1M-Hydrophobic-10kfps_C001H001S0006_410afcd2.md": {
-    "mtime": 1797834999.9020536,
-    "seen": 1797835009.8079112,
+    "mtime": 1798146096.4066205,
+    "seen": 1798146496.4074118,
     "ast_hash": "a9cf8102dd3c1ed9f45bcdb220068e00",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-300K-Hydrophobic-10kfps_C001H001S0002_099e184f.md": {
-    "mtime": 1797834999.6528523,
-    "seen": 1797835009.8079126,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.4074154,
     "ast_hash": "5e338869d32f7599a671b65e5feb396a",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-300K-Hydrophobic-10kfps_C001H001S0003_aa357347.md": {
-    "mtime": 1797834999.908241,
-    "seen": 1797835009.8079143,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.407418,
     "ast_hash": "3f7c13933d977977051ff3e9a146a3d4",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-300k-Hydrophobic-10kfps_C001H001S0004_b9609180.md": {
-    "mtime": 1797835000.0703542,
-    "seen": 1797835009.8079154,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.4074209,
     "ast_hash": "288a3171c57cd78267051c5aa115c49b",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-600K-Hydrophobic-10kfps_C001H001S0003_fe52e172.md": {
-    "mtime": 1797834999.9238665,
-    "seen": 1797835009.8079178,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.4074242,
     "ast_hash": "b62208d64dc508229068a9846775bfba",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-600K-Hydrophobic-10kfps_C001H001S0005_46619a58.md": {
-    "mtime": 1797834999.9365258,
-    "seen": 1797835009.80792,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.4074273,
     "ast_hash": "596f9e1fcfd324ab8dca5b1b1c4d86b0",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-3per-600k-Hydrophobic-10kfps_C001H001S0001_af5d9b2d.md": {
-    "mtime": 1797835000.0805433,
-    "seen": 1797835009.8079214,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.4074304,
     "ast_hash": "76028b2a11ecd7172bba193623f53b9a",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-4per-600K-Hydrophobic-10kfps_C001H001S0003_cecf5754.md": {
-    "mtime": 1797834999.9465647,
-    "seen": 1797835009.8079236,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.4074337,
     "ast_hash": "e701c21b60971f83544f2b563d8b85a8",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-4per-600K-Hydrophobic-10kfps_C001H001S0004_4e00af10.md": {
-    "mtime": 1797834999.6766798,
-    "seen": 1797835009.8079247,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.4074364,
     "ast_hash": "4d9390afdc01ea588c72cf913f80c744",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-4per-600K-Hydrophobic-10kfps_C001H001S0005_48c4752c.md": {
-    "mtime": 1797834999.9568913,
-    "seen": 1797835009.8079262,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.4074395,
     "ast_hash": "2873e10fa1459af4ff360cc9ae118878",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-4per-600k-Hydrophobic-10kfps_C001H001S0001_cb0bd37e.md": {
-    "mtime": 1797835000.0927987,
-    "seen": 1797835009.8079276,
+    "mtime": 1798146096.409637,
+    "seen": 1798146496.407442,
     "ast_hash": "7ad14f1086873e7074b9685b03d1e05c",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-4per-600k-Hydrophobic-10kfps_C001H001S0002_873055f6.md": {
-    "mtime": 1797835000.1395905,
-    "seen": 1797835009.8079295,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074454,
     "ast_hash": "43e6c647a1f01d8cf0653719bff58e86",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-50perGlycerin-50per-Water-Hydrophobic-10kfps_C001H001S0002_f2880648.md": {
-    "mtime": 1797834999.7118967,
-    "seen": 1797835009.8079324,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.407448,
     "ast_hash": "fddf1b018234845bde4f9c16c2f934fb",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-80perGlycerin-20per-Water-Hydrophobic-10kfps_C001H001S0003_5b44c41f.md": {
-    "mtime": 1797834999.748287,
-    "seen": 1797835009.8079343,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074514,
     "ast_hash": "0ea40d97b05802dcc89a80e7d552452f",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-Glycerin-Hydrophobic-10kfps_C001H001S0001_e248da28.md": {
-    "mtime": 1797835000.156709,
-    "seen": 1797835009.8079357,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074543,
     "ast_hash": "d1c5a0b1776e55178d53a6bf3eef2d89",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-Glycerin-Hydrophobic-10kfps_C001H001S0004_94952fc0.md": {
-    "mtime": 1797835000.1740062,
-    "seen": 1797835009.8079374,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074583,
     "ast_hash": "19dbfd10f82e83de90d7c867b3867b19",
     "semantic_hash": ""
   },
   "graphify-out/converted/Two-Water-Hydrophobic-10kfps_C001H001S0001_2b21c399.md": {
-    "mtime": 1797834999.8436825,
-    "seen": 1797835009.8079393,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074612,
     "ast_hash": "32b27b094a4ad0b74fe2f6df9641922e",
     "semantic_hash": ""
   },
   "graphify-out/converted/Xia_pnas_2019_c3d6f161.md": {
-    "mtime": 1797835000.587333,
-    "seen": 1797835009.8079414,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074645,
     "ast_hash": "f5bca34485b0e207879995479312d95a",
     "semantic_hash": ""
   },
   "graphify-out/converted/test58_water_fps_371024p73_post_process_663d6fd9.md": {
-    "mtime": 1797835000.350471,
-    "seen": 1797835009.8079438,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074667,
     "ast_hash": "d13780c3dd0775b07dc712bd9660e9c1",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO13_10cSt_fps230263p15_data_post_process_21db8728.md": {
-    "mtime": 1797835000.3222227,
-    "seen": 1797835009.8079457,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074695,
     "ast_hash": "525b1383e686bd8cef765fd6bad9e360",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO15_10cSt_fps230263p15_data_post_process_e8c0d910.md": {
-    "mtime": 1797835000.3363383,
-    "seen": 1797835009.8079472,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074724,
     "ast_hash": "c6ca99d8e52f66c8e7c93f4c504a1bde",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO16_20cSt_fps230263p15_data_post_process_e75e26fd.md": {
-    "mtime": 1797835000.3675053,
-    "seen": 1797835009.8079488,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.4074752,
     "ast_hash": "f8f887db709536773883a9d1b7bccaab",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO23_50cSt_fps230263p15_data_post_process_22d641df.md": {
-    "mtime": 1797835000.5383987,
-    "seen": 1797835009.8079503,
+    "mtime": 1798146096.413637,
+    "seen": 1798146496.407478,
     "ast_hash": "f102af5e66656d2e59feff7f5e5e7708",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO24_350cSt_fps230263p15_data_post_process_265bd992.md": {
-    "mtime": 1797835000.4124146,
-    "seen": 1797835009.8079522,
+    "mtime": 1798146096.417637,
+    "seen": 1798146496.4074807,
     "ast_hash": "1c04b7e157a6ac39e5ff42bc5aab36e0",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO31_500cSt_fps_230263p15fps_data_post_process_a38b6835.md": {
-    "mtime": 1797835000.4667482,
-    "seen": 1797835009.8079536,
+    "mtime": 1798146096.417637,
+    "seen": 1798146496.4074836,
     "ast_hash": "c370a92089cff974e25a79ec3d620f09",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO33_500cSt_fps_230263p15fps_data_post_process_ada9af83.md": {
-    "mtime": 1797835000.5172896,
-    "seen": 1797835009.8079553,
+    "mtime": 1798146096.417637,
+    "seen": 1798146496.407487,
     "ast_hash": "03061c6eccb5d3c3f2c6965f68a589db",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO39_1000cSt_fps230263p15_data_post_process_db1d5fc2.md": {
-    "mtime": 1797835000.2855186,
-    "seen": 1797835009.807957,
+    "mtime": 1798146096.485637,
+    "seen": 1798146496.4074893,
     "ast_hash": "e558c8f7a3eb79afb09dff05b7f5865c",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO41_100cSt_fps230263p15_e928c141.md": {
-    "mtime": 1797835000.6709294,
-    "seen": 1797835009.8079588,
+    "mtime": 1798146096.485637,
+    "seen": 1798146496.4074922,
     "ast_hash": "222bed0a616b247e1761df25793bbbee",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO44_100cSt_fps230263p15_data_post_process_043f1c17.md": {
-    "mtime": 1797835000.3099077,
-    "seen": 1797835009.8079603,
+    "mtime": 1798146096.485637,
+    "seen": 1798146496.4074953,
     "ast_hash": "bd5e79c22c4c55ce14c787b3c9689b3b",
     "semantic_hash": ""
   },
   "graphify-out/converted/testSO4_5cSt_fps230263p15_data_post_process_d06d79b7.md": {
-    "mtime": 1797835000.5477872,
-    "seen": 1797835009.807962,
+    "mtime": 1798146096.485637,
+    "seen": 1798146496.407498,
     "ast_hash": "dfa42558906df49f2e349b6f62a3cb5a",
     "semantic_hash": ""
   },
   "reports/AUDIT_2026-12-21.md": {
-    "mtime": 1797833526.8486688,
-    "seen": 1797835009.807988,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.4075336,
     "ast_hash": "bcc176b9ed92fec10576a08c2e21c8ed",
     "semantic_hash": ""
   },
   "reports/DATA_ACQUISITION_NON_NEWTONIAN.md": {
-    "mtime": 1797833519.0216398,
-    "seen": 1797835009.80799,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.407543,
     "ast_hash": "0988cee04536ccc7c657f450b6fdebf3",
     "semantic_hash": ""
   },
   "reports/RELEASE_TAGS.md": {
-    "mtime": 1797833519.0233245,
-    "seen": 1797835009.807994,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.4075522,
     "ast_hash": "f8b8e737754ee29895df724c20bdba8c",
     "semantic_hash": ""
   },
@@ -3966,8 +3966,8 @@
     "semantic_hash": ""
   },
   "reports/G3_LITERATURE_AND_DATA.md": {
-    "mtime": 1797882589.418141,
-    "seen": 1797882596.4223278,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.4077897,
     "ast_hash": "e438bddcd966bfb2cc9bdabe3bae67b4",
     "semantic_hash": ""
   },
@@ -4260,195 +4260,225 @@
     "semantic_hash": ""
   },
   "di3/yield_stress.py": {
-    "mtime": 1797835774.7509305,
-    "seen": 1797835830.8843005,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4059548,
     "ast_hash": "7fdea0604473d3cdaf7d6b99c4b798db",
     "semantic_hash": ""
   },
   "experiments/v1_cfd_validation/summary.json": {
-    "mtime": 1797835587.4268646,
-    "seen": 1797835830.8844523,
+    "mtime": 1798146096.3632998,
+    "seen": 1798146496.406291,
     "ast_hash": "368399af3e7e618bab38385013c92b8a",
     "semantic_hash": ""
   },
   "experiments/y1_yield_stress/summary.json": {
-    "mtime": 1797835775.0760102,
-    "seen": 1797835830.8844569,
+    "mtime": 1798146096.365133,
+    "seen": 1798146496.4063063,
     "ast_hash": "1e0c4fc51f6071fa2feea0cb9993c837",
     "semantic_hash": ""
   },
   "experiments/v1_cfd_validation/V1_REPORT.md": {
-    "mtime": 1797835613.4870813,
-    "seen": 1797835830.8849142,
+    "mtime": 1798146096.3627145,
+    "seen": 1798146496.4073305,
     "ast_hash": "c6a4f4d9b9856d61a691340c064628f7",
     "semantic_hash": ""
   },
   "experiments/y1_yield_stress/Y1_REPORT.md": {
-    "mtime": 1797835805.187774,
-    "seen": 1797835830.8849158,
+    "mtime": 1798146096.3641598,
+    "seen": 1798146496.4073398,
     "ast_hash": "306d0f9a46fe772350c1e8eeffc714c7",
     "semantic_hash": ""
   },
   "di3/splash_rg.py": {
-    "mtime": 1797836012.8159797,
-    "seen": 1797836049.1450698,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4059212,
     "ast_hash": "6511fe5e6cc9c13d7c184b911e1e0a7f",
     "semantic_hash": ""
   },
   "experiments/s2_splash_rg/summary.json": {
-    "mtime": 1797836014.2141073,
-    "seen": 1797836049.1452298,
+    "mtime": 1798146096.3608854,
+    "seen": 1798146496.4062743,
     "ast_hash": "32d30df21afbb8eae826a35b7c183c62",
     "semantic_hash": ""
   },
   "data_external/kamal2024_moving_substrate/B over Weaero.txt": {
-    "mtime": 1797835863.8275526,
-    "seen": 1797836049.1456103,
+    "mtime": 1798146096.0417042,
+    "seen": 1798146496.4072022,
     "ast_hash": "d6842434e3577e8ade30e548b881c0ff",
     "semantic_hash": ""
   },
   "data_external/kamal2024_moving_substrate/Brebound over dimensionlessdistance.txt": {
-    "mtime": 1797835864.5157292,
-    "seen": 1797836049.1456118,
+    "mtime": 1798146096.0433478,
+    "seen": 1798146496.407205,
     "ast_hash": "8c485ee05c6b68095e5b516f4ac29e9c",
     "semantic_hash": ""
   },
   "data_external/kamal2024_moving_substrate/ExperimentalData.txt": {
-    "mtime": 1797835863.2308068,
-    "seen": 1797836049.145613,
+    "mtime": 1798146096.0433478,
+    "seen": 1798146496.4072087,
     "ast_hash": "3d4978f7e69213421e938b73a8f305f0",
     "semantic_hash": ""
   },
   "data_external/kamal2024_moving_substrate/README.txt": {
-    "mtime": 1797835862.4036808,
-    "seen": 1797836049.1456141,
+    "mtime": 1798146096.0433478,
+    "seen": 1798146496.4072125,
     "ast_hash": "d7772b489f5cdbdafebb855439eb23f2",
     "semantic_hash": ""
   },
   "data_external/kamal2024_moving_substrate/SOURCE.md": {
-    "mtime": 1797835882.6690454,
-    "seen": 1797836049.1456149,
+    "mtime": 1798146096.0433478,
+    "seen": 1798146496.407215,
     "ast_hash": "60760d2473e17ae9b82e1b7e74c1ee09",
     "semantic_hash": ""
   },
   "reports/G3_ROADMAP.md": {
-    "mtime": 1798144258.9417615,
-    "seen": 1798144442.2923133,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.4077926,
     "ast_hash": "d60427fa1637d44290362bf666fcbaf4",
     "semantic_hash": ""
   },
   "experiments/s2_splash_rg/S2_REPORT.md": {
-    "mtime": 1797836025.099667,
-    "seen": 1797836049.1457784,
+    "mtime": 1798146096.3604379,
+    "seen": 1798146496.4077487,
     "ast_hash": "5a490308e138bb44628a3bb25ba70c97",
     "semantic_hash": ""
   },
   "di3/dst_impact.py": {
-    "mtime": 1797882531.3063853,
-    "seen": 1797882596.4217,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4057918,
     "ast_hash": "0718fe7d48986635b5f32c9355bc9419",
     "semantic_hash": ""
   },
   "experiments/u1_dst_impact/summary.json": {
-    "mtime": 1797882531.535024,
-    "seen": 1797882596.4218783,
+    "mtime": 1798146096.3617074,
+    "seen": 1798146496.4062777,
     "ast_hash": "a50bd80069503e681dc9643120ed615c",
     "semantic_hash": ""
   },
   "data_external/mobaseri2026_shear_thickening/SOURCE.md": {
-    "mtime": 1797882592.486324,
-    "seen": 1797882596.4221842,
+    "mtime": 1798146096.0445647,
+    "seen": 1798146496.4072182,
     "ast_hash": "b971e835cd0a8c4c7008a721e7983808",
     "semantic_hash": ""
   },
   "data_external/zhao2026_rodare/SOURCE.md": {
-    "mtime": 1797838336.6730154,
-    "seen": 1797882596.4221973,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4072611,
     "ast_hash": "ba998886f2652eb6af6b4e9bcf1c5589",
     "semantic_hash": ""
   },
   "experiments/u1_dst_impact/U1_REPORT.md": {
-    "mtime": 1797882589.4020014,
-    "seen": 1797882596.422217,
+    "mtime": 1798146096.3608854,
+    "seen": 1798146496.4073243,
     "ast_hash": "e38bfaec6a13aee872c5553142640575",
     "semantic_hash": ""
   },
   "graphify-out/converted/Experimental data_97d5c256.md": {
-    "mtime": 1797882594.2485442,
-    "seen": 1797882596.4222202,
+    "mtime": 1798146096.401637,
+    "seen": 1798146496.4073439,
     "ast_hash": "487991ed05affc6c897c737fe7f9c84c",
     "semantic_hash": ""
   },
   "di3/transfer_interval.py": {
-    "mtime": 1798144406.203372,
-    "seen": 1798144442.2913787,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4059289,
     "ast_hash": "afd3ed08544ed6723ef29a9854d4a845",
     "semantic_hash": ""
   },
   "experiments/u2_transfer_interval/summary.json": {
-    "mtime": 1798144406.7121906,
-    "seen": 1798144442.2916212,
+    "mtime": 1798146096.3627145,
+    "seen": 1798146496.4062808,
     "ast_hash": "b76d5a20f8f190e076c55f68c42c9f21",
     "semantic_hash": ""
   },
   "experiments/u2_transfer_interval/U2_REPORT.md": {
-    "mtime": 1798144415.6725445,
-    "seen": 1798144442.2921298,
+    "mtime": 1798146096.3617074,
+    "seen": 1798146496.4073272,
     "ast_hash": "7dbaf0a073466748982bd62511f61e0b",
     "semantic_hash": ""
   },
   "reports/CLOSING_2026-12-24.md": {
-    "mtime": 1798144258.9430094,
-    "seen": 1798144442.2922347,
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.4075363,
     "ast_hash": "e5c88a67adbc5734145bbd7cdb77ab67",
     "semantic_hash": ""
   },
   "di3/spec.py": {
-    "mtime": 1798145975.3616343,
-    "seen": 1798145988.3754618,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.405912,
     "ast_hash": "dbf66fc00c8dd3f9ba4d1f10e31458f2",
     "semantic_hash": ""
   },
   "reports/DATASET_LEADS_2026-12-25.md": {
-    "mtime": 1798144380.2605436,
-    "seen": 1798144442.2922363,
-    "ast_hash": "fba719c820309f96ac8cd9b5c9f75bdf",
+    "mtime": 1798146096.497637,
+    "seen": 1798146496.4075394,
+    "ast_hash": "407e59a6ebf9b8c610e41570a62bef18",
     "semantic_hash": ""
   },
   "reports/MODEL_SPEC.md": {
-    "mtime": 1798145975.3616343,
-    "seen": 1798145988.3764186,
+    "mtime": 1798146488.0651913,
+    "seen": 1798146496.4075458,
     "ast_hash": "c90c955a8a83c6590558adad590ddb75",
     "semantic_hash": ""
   },
   "di3/digitise.py": {
-    "mtime": 1798145730.8016284,
-    "seen": 1798145988.3754203,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.4057887,
     "ast_hash": "c2a9e64d03913b5bf6cb6ab4ac735c75",
     "semantic_hash": ""
   },
   "di3/ve_impact.py": {
-    "mtime": 1798145810.7342231,
-    "seen": 1798145988.3754709,
+    "mtime": 1798146096.045817,
+    "seen": 1798146496.405937,
     "ast_hash": "20d76ab4536bb93fd395b030e6b7b75f",
     "semantic_hash": ""
   },
   "experiments/v2_ve_impact/summary.json": {
-    "mtime": 1798145812.5729802,
-    "seen": 1798145988.3757799,
+    "mtime": 1798146096.3641598,
+    "seen": 1798146496.4062994,
     "ast_hash": "b629f9ef6a9f436341b2b1865a734ea9",
     "semantic_hash": ""
   },
   "experiments/v2_ve_impact/V2_REPORT.md": {
-    "mtime": 1798145944.7867029,
-    "seen": 1798145988.3763218,
+    "mtime": 1798146096.3632998,
+    "seen": 1798146496.4073339,
     "ast_hash": "b6c0e4d58d07cd2e0f97f88f25f6976f",
     "semantic_hash": ""
   },
   "data_external/avni2026_viscoelastic/SOURCE.md": {
-    "mtime": 1798145833.778075,
-    "seen": 1798145988.3764675,
+    "mtime": 1798146096.037637,
+    "seen": 1798146496.4077373,
     "ast_hash": "189e5db0d9ac48f87d6c794517ece7ed",
+    "semantic_hash": ""
+  },
+  "di3/ve_correction.py": {
+    "mtime": 1798146483.2177572,
+    "seen": 1798146496.4059324,
+    "ast_hash": "69bb6722c296e7639c5c48af15bc0d78",
+    "semantic_hash": ""
+  },
+  "experiments/v3_ve_correction/summary.json": {
+    "mtime": 1798146484.4225342,
+    "seen": 1798146496.4063025,
+    "ast_hash": "36ca6d66f1c73827b15cb13ca4a429fc",
+    "semantic_hash": ""
+  },
+  "paper/full/part4.py": {
+    "mtime": 1798146416.7176447,
+    "seen": 1798146496.4070456,
+    "ast_hash": "da90d6f7634521a89548f8c5d4bf7096",
+    "semantic_hash": ""
+  },
+  "experiments/v3_ve_correction/V3_REPORT.md": {
+    "mtime": 1798146484.422759,
+    "seen": 1798146496.4073367,
+    "ast_hash": "f9b3f316e0ccf7c9ebdc03a38fa4cb82",
+    "semantic_hash": ""
+  },
+  "talk/deck/slides/general.html": {
+    "mtime": 1798146416.7176447,
+    "seen": 1798146496.407622,
+    "ast_hash": "b93b54ca9c104aa83a0e89a52c42bfb6",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

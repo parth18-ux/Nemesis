@@ -96,3 +96,11 @@ def test_digitised_viscoelastic_impacts_are_consistent():
     d = load()
     assert len(d) == 421 and d.pair_mismatch_ln.max() < .002 and d.theta_e.notna().all()
     assert d.U.between(.75, 2.6).all() and d.D0_mm.between(2.1, 4.3).all()   # paper: 1.0-2.5 m/s, 2.5-4.0 mm
+
+def test_ve_correction_is_scored_on_held_out_liquids():
+    import numpy as np
+    from di3.ve_impact import load, laan
+    from di3.ve_correction import evaluate
+    d = load(); d = d[d.ve].reset_index(drop=True); d['r'] = laan(d, 1.24) - np.log(d.beta)
+    r = evaluate(d, 'LOLO')
+    assert len(r['per_group_rmse']) == d.fluid.nunique() and r['const'] > 0 and r['lnDe'] > 0

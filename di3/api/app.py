@@ -117,6 +117,8 @@ RESULTS = {p.stem: p for d in (V21 / 'results', V21 / 'results' / 'sem') for p i
 RESULTS |= {'b5_inverse': EXP / 'b5_inverse/summary.json', 'b5_viscosity': EXP / 'b5_inverse/lofo_viscosity.json', 'b6_splash': EXP / 'b6_splash/summary.json',
             'g1_fluid_transfer': EXP / 'g1_fluid_transfer/summary.json', 'g2_wet_transfer': EXP / 'g2_wet_transfer/summary.json',
             'fluids': EXP / 'fluids/catalogue.json'}
+RESULTS |= {k: EXP / f'{k}/summary.json' for k in ('r1_rheo_impact', 'c3_coalescence_cross', 'v1_cfd_validation', 'y1_yield_stress',
+                                                     's2_splash_rg', 'u1_dst_impact', 'u2_transfer_interval')}
 
 @app.get('/api/results/{name}')
 def results(name: str):

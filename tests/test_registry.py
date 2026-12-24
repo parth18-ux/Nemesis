@@ -24,3 +24,5 @@ def test_api():
         assert c.get('/api/route', params={'phenomenon': 'coalescence'}).json()['ok']
         assert c.get('/api/route', params={'phenomenon': 'nope'}).status_code == 404
         assert c.get('/api/results/g1_fluid_transfer').status_code == 200
+        assert c.get('/api/results/u1_dst_impact').json()['fractions_correct'] == 6
+        assert not c.get('/api/route', params={'phenomenon': 'non_newtonian_impact', 'rheology': 'discontinuous_thickening'}).json()['ok']

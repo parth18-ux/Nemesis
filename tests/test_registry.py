@@ -26,3 +26,9 @@ def test_api():
         assert c.get('/api/results/g1_fluid_transfer').status_code == 200
         assert c.get('/api/results/u1_dst_impact').json()['fractions_correct'] == 6
         assert not c.get('/api/route', params={'phenomenon': 'non_newtonian_impact', 'rheology': 'discontinuous_thickening'}).json()['ok']
+
+def test_model_spec_reads_every_number_from_files(tmp_path, monkeypatch):
+    from di3 import spec
+    monkeypatch.setattr(spec, 'OUT', tmp_path / 'MODEL_SPEC.md'); spec.run()
+    text = spec.OUT.read_text()
+    assert 'None' not in text and 'nan' not in text and text.count('## ') == 6

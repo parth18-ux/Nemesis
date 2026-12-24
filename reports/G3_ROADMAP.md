@@ -14,7 +14,7 @@ Evidence for every line: the report and summary.json named. Levels as in di3/reg
 | Literature and dataset catalogue | done, living | 10 open sources, 12 without data | reports/G3_LITERATURE_AND_DATA.md |
 
 ## Blocked (needs Parth)
-1. Viscoelastic impact data: Bonn group email (draft ready, needs address and approval to send).
+1. Viscoelastic impact data: OUT OF SCOPE for now (24 Dec: contacting the Bonn group is not possible; no open per-impact data exists). Registry level unchanged.
 2. Shear-thickening impact data: DONE 21 Dec (Parth's Drive upload). U1: rheometry predicts dilatant impacts 6/6 fractions; no beta_max in the data.
 3. Contact-angle hysteresis / oscillation data: RODARE file received 21 Dec, but the paper (doi 10.1002/dro2.70047) is needed for liquid, D0, U0, theta_adv/theta_rec and time unit; the journal PDF link does not serve here (checked 24 Dec).
 4. Mobaseri PNAS 2025 SI Table S1 (rheology) and the per-impact beta_max: not in the arXiv preprint 2503.23555 (checked 24 Dec); PMC/PNAS refuse automated access. Needs the SI PDF.

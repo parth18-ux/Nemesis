@@ -119,7 +119,7 @@ RESULTS |= {'b5_inverse': EXP / 'b5_inverse/summary.json', 'b5_viscosity': EXP /
             'fluids': EXP / 'fluids/catalogue.json'}
 RESULTS |= {k: EXP / f'{k}/summary.json' for k in ('r1_rheo_impact', 'c3_coalescence_cross', 'v1_cfd_validation', 'y1_yield_stress',
                                                      's2_splash_rg', 'u1_dst_impact', 'u2_transfer_interval', 'v2_ve_impact',
-                                                     'v3_ve_correction')}
+                                                     'v3_ve_correction', 'x1_xanthan_impact')}
 
 @app.get('/api/results/{name}')
 def results(name: str):

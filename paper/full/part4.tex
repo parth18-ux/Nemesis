@@ -29,10 +29,15 @@ disagreement of two physics models helped the first two and hurt the third, so i
 
 \subsection{Non-Newtonian drops}\label{sec:nonnewt}
 \textbf{Shear-thinning and continuous thickening.} The model of Mobaseri, Kumar and Cheng (2025) evaluates the viscosity at
-the impact's own characteristic shear rate. Without per-impact non-Newtonian data, only its Newtonian limit could be tested:
-on Panjan it is good for $\theta_a\ge130^\circ$ (RMSE 0.174 against
+the impact's own characteristic shear rate. Its Newtonian limit,
+on Panjan, it is good for $\theta_a\ge130^\circ$ (RMSE 0.174 against
 0.244 for Laan) and strongly over-predicts on wetting surfaces (RMSE
-0.641 below $90^\circ$), so the router flags $\theta_a<130^\circ$ as extrapolation.
+0.641 below $90^\circ$), so the router flags $\theta_a<130^\circ$ as extrapolation. On 34 xanthan impacts
+(400--2500~ppm, power law) on a superhydrophobic surface, which we digitised from the figures of Biroun et al.\ \cite{biroun},
+it over-predicts $\bmax$ by 0.69 to 1.06, beyond the same lab's water control
+(2.56 predicted against 2.25 measured). In
+94\% of these impacts the power law, extrapolated to the characteristic shear rate,
+gives a viscosity below that of water, so shear-thinning spreading remains unsupported.
 
 \textbf{Discontinuous thickening.} On the shear-thickening impacts of Mobaseri et al.\ (2026, the authors' own extracted
 values), a rule fixed before reading the impact labels (fitted $d\ln\mu/d\ln\dot\gamma\ge1$ above the viscosity minimum)
@@ -77,7 +82,7 @@ Result-file keys in parentheses (experiments/).}\label{tab:general}
 \begin{tabularx}{\linewidth}{@{}p{2.6cm}p{3.2cm}Lp{0.6cm}@{}}\toprule
 Phenomenon & Data (kind) & Result & Level\\\midrule
 Unseen Newtonian fluids & Panjan, 8 fluids (exp.) & RMSE 0.206 vs Laan 0.306; 90\% band pooled, not per group (g2, u2) & 2\\
-Shear-thinning & none open & Newtonian limit only; good for $\theta_a\ge130^\circ$ (r1) & 4\\
+Shear-thinning & Biroun (digitised) & over-predicts xanthan by 0.69--1.06 in $\bmax$ (r1, x1) & 4\\
 Discontinuous thickening & Mobaseri 2026 (exp.) & refusal rule 6/6 fractions (u1) & 4\\
 Viscoelastic impact & Avni (digitised) & Newtonian law over-predicts by 0.11 in $\ln\bmax$; refused (v2) & 4\\
 Yield-stress deposition & Heitmeier (exp.) & radius median ratio 1.04 (y1) & 4\\

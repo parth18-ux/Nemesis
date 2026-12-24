@@ -166,5 +166,121 @@
    ]
   }
  },
+ "normalised_pf": {
+  "0.05": {
+   "LOFFO": {
+    "pooled_conformal_cov": 0.8966565349544073,
+    "pooled_gauss_cov": 0.8662613981762919,
+    "worst_group_conformal": {
+     "group": "water",
+     "conformal_cov": 0.7052631578947368
+    },
+    "worst_group_gauss": {
+     "group": "polyol",
+     "gauss_cov": 0.7089552238805971
+    }
+   },
+   "LOFO": {
+    "pooled_conformal_cov": 0.89209726443769,
+    "pooled_gauss_cov": 0.9012158054711246,
+    "worst_group_conformal": {
+     "group": "water",
+     "conformal_cov": 0.7052631578947368
+    },
+    "worst_group_gauss": {
+     "group": "EG",
+     "gauss_cov": 0.6629213483146067
+    }
+   },
+   "LOSO": {
+    "pooled_conformal_cov": 0.8632218844984803,
+    "pooled_gauss_cov": 0.9072948328267477,
+    "worst_group_conformal": {
+     "group": "P:SHPO",
+     "conformal_cov": 0.6292134831460674
+    },
+    "worst_group_gauss": {
+     "group": "P:SHPO",
+     "gauss_cov": 0.7640449438202247
+    }
+   }
+  },
+  "0.1": {
+   "LOFFO": {
+    "pooled_conformal_cov": 0.8951367781155015,
+    "pooled_gauss_cov": 0.8662613981762919,
+    "worst_group_conformal": {
+     "group": "water",
+     "conformal_cov": 0.8421052631578947
+    },
+    "worst_group_gauss": {
+     "group": "polyol",
+     "gauss_cov": 0.7089552238805971
+    }
+   },
+   "LOFO": {
+    "pooled_conformal_cov": 0.8981762917933132,
+    "pooled_gauss_cov": 0.9012158054711246,
+    "worst_group_conformal": {
+     "group": "water-EtOH8.5",
+     "conformal_cov": 0.7816091954022989
+    },
+    "worst_group_gauss": {
+     "group": "EG",
+     "gauss_cov": 0.6629213483146067
+    }
+   },
+   "LOSO": {
+    "pooled_conformal_cov": 0.8647416413373861,
+    "pooled_gauss_cov": 0.9072948328267477,
+    "worst_group_conformal": {
+     "group": "P:SHPO",
+     "conformal_cov": 0.6123595505617978
+    },
+    "worst_group_gauss": {
+     "group": "P:SHPO",
+     "gauss_cov": 0.7640449438202247
+    }
+   }
+  },
+  "0.2": {
+   "LOFFO": {
+    "pooled_conformal_cov": 0.8920972644376899,
+    "pooled_gauss_cov": 0.8662613981762919,
+    "worst_group_conformal": {
+     "group": "polyol",
+     "conformal_cov": 0.8208955223880597
+    },
+    "worst_group_gauss": {
+     "group": "polyol",
+     "gauss_cov": 0.7089552238805971
+    }
+   },
+   "LOFO": {
+    "pooled_conformal_cov": 0.89209726443769,
+    "pooled_gauss_cov": 0.9012158054711246,
+    "worst_group_conformal": {
+     "group": "EG",
+     "conformal_cov": 0.7191011235955056
+    },
+    "worst_group_gauss": {
+     "group": "EG",
+     "gauss_cov": 0.6629213483146067
+    }
+   },
+   "LOSO": {
+    "pooled_conformal_cov": 0.8738601823708206,
+    "pooled_gauss_cov": 0.9072948328267477,
+    "worst_group_conformal": {
+     "group": "P:SHPO",
+     "conformal_cov": 0.6292134831460674
+    },
+    "worst_group_gauss": {
+     "group": "P:SHPO",
+     "gauss_cov": 0.7640449438202247
+    }
+   }
+  }
+ },
  "shipped_half_width_ln": 0.12105255194852182
 }

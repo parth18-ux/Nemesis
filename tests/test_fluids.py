@@ -90,3 +90,9 @@ def test_tabulated_dst_refused_by_spreading_model():
     assert 'shear_thickening' in cst.rheology() and cst.behaviour()['dst'] is False
     assert 'discontinuous_thickening' in dst.rheology()
     assert support(cst)['non_newtonian_impact']['ok'] and not support(dst)['non_newtonian_impact']['ok']
+
+def test_digitised_viscoelastic_impacts_are_consistent():
+    from di3.ve_impact import load
+    d = load()
+    assert len(d) == 421 and d.pair_mismatch_ln.max() < .002 and d.theta_e.notna().all()
+    assert d.U.between(.75, 2.6).all() and d.D0_mm.between(2.1, 4.3).all()   # paper: 1.0-2.5 m/s, 2.5-4.0 mm

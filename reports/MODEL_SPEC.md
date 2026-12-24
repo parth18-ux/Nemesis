@@ -58,6 +58,9 @@ Below 130 deg the router flags extrapolation. Discontinuous shear thickening is 
 ln mu against ln shear rate at least 1 above the viscosity minimum) matched the observed dilatant impacts in
 6 of 6 volume fractions and 50 of 50 impacts (u1_dst_impact). Not yet tested on beta_max of
 non-Newtonian drops: no open per-impact data.
+Viscoelastic drops are refused: on dilute PAAm drops digitised from Avni et al. (v2_ve_impact), published Laan with the
+zero-shear viscosity over-predicts by 0.1 (glass) and
+0.11 (paper) in ln beta beyond its error on the same lab's Newtonian drops.
 
 ## 4. Splash threshold (`splash`, level 4)
 

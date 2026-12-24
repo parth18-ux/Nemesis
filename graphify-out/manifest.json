@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "di3/api/app.py": {
-    "mtime": 1797833416.4662106,
-    "seen": 1797835009.8067968,
-    "ast_hash": "03dafda716710fe10c676ffb1d03ed85",
+    "mtime": 1798136843.34471,
+    "seen": 1798136905.7271748,
+    "ast_hash": "76fe325efa681ff3e169ab3acd5d6a45",
     "semantic_hash": ""
   },
   "di3/api/design.py": {
@@ -2874,15 +2874,15 @@
     "semantic_hash": ""
   },
   "di3/phenomena.py": {
-    "mtime": 1797835792.615252,
-    "seen": 1797835830.8842733,
-    "ast_hash": "e96bacea6545d725ca599db589f91c00",
+    "mtime": 1798136770.6086936,
+    "seen": 1798136905.7272243,
+    "ast_hash": "1c176954ff2bf879928424920e7e5b78",
     "semantic_hash": ""
   },
   "di3/registry.py": {
-    "mtime": 1797882516.4307644,
-    "seen": 1797882596.4217234,
-    "ast_hash": "3fba25d9652c68200fa9b938319592af",
+    "mtime": 1798136774.878751,
+    "seen": 1798136905.7272322,
+    "ast_hash": "2460f72c6b8580208ef9c35f2d2a5299",
     "semantic_hash": ""
   },
   "di3/rheo_impact.py": {
@@ -3258,9 +3258,9 @@
     "semantic_hash": ""
   },
   "tests/test_fluids.py": {
-    "mtime": 1797882539.1082258,
-    "seen": 1797882596.4221418,
-    "ast_hash": "016ab6c064961432f45528e851d5315a",
+    "mtime": 1798136781.2688336,
+    "seen": 1798136905.7277725,
+    "ast_hash": "d222d935c38458d4671e550cfbbbd524",
     "semantic_hash": ""
   },
   "tests/test_inverse.py": {
@@ -3276,9 +3276,9 @@
     "semantic_hash": ""
   },
   "tests/test_registry.py": {
-    "mtime": 1797832575.4616373,
-    "seen": 1797835009.8077452,
-    "ast_hash": "fcf0e760e66d7c9ee7fcb59bce7b41eb",
+    "mtime": 1798136847.1514738,
+    "seen": 1798136905.727776,
+    "ast_hash": "d50c10bb4389c5a8dd58a266e35f7057",
     "semantic_hash": ""
   },
   "tests/test_splash.py": {
@@ -3588,8 +3588,8 @@
     "semantic_hash": ""
   },
   "experiments/leaderboard/leaderboard.md": {
-    "mtime": 1797882551.751748,
-    "seen": 1797882596.4222102,
+    "mtime": 1798136888.7485695,
+    "seen": 1798136905.7278717,
     "ast_hash": "20c8c0f4d486a321e3d68699911032f7",
     "semantic_hash": ""
   },
@@ -4332,9 +4332,9 @@
     "semantic_hash": ""
   },
   "reports/G3_ROADMAP.md": {
-    "mtime": 1797882589.4183905,
-    "seen": 1797882596.4222808,
-    "ast_hash": "a6450c5d9868687eaaffe471e3d40eed",
+    "mtime": 1798136864.5870562,
+    "seen": 1798136905.7280405,
+    "ast_hash": "18018b4dfb9bcd420ca3d6da8b365a5b",
     "semantic_hash": ""
   },
   "experiments/s2_splash_rg/S2_REPORT.md": {
@@ -4377,6 +4377,30 @@
     "mtime": 1797882594.2485442,
     "seen": 1797882596.4222202,
     "ast_hash": "487991ed05affc6c897c737fe7f9c84c",
+    "semantic_hash": ""
+  },
+  "di3/transfer_interval.py": {
+    "mtime": 1798136755.9676635,
+    "seen": 1798136905.7272434,
+    "ast_hash": "b4fd6836bc86541523e0abd9564fbf4c",
+    "semantic_hash": ""
+  },
+  "experiments/u2_transfer_interval/summary.json": {
+    "mtime": 1798136760.7241204,
+    "seen": 1798136905.727412,
+    "ast_hash": "bb61ce43ab33a4d0f742f8c30e42f8a3",
+    "semantic_hash": ""
+  },
+  "experiments/u2_transfer_interval/U2_REPORT.md": {
+    "mtime": 1798136821.1842337,
+    "seen": 1798136905.727883,
+    "ast_hash": "8629343a8be514b2968634de0445185d",
+    "semantic_hash": ""
+  },
+  "reports/CLOSING_2026-12-24.md": {
+    "mtime": 1798136884.1596665,
+    "seen": 1798136905.7279704,
+    "ast_hash": "ed6c68c03c313b33fb55318aab0d51c6",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

@@ -30,6 +30,9 @@ DATASETS = {
     'mobaseri2026': {'kind': 'experimental', 'ref': 'Mobaseri et al. PRL 2026 (10.1103/fyx7-jb1d), DRUM 10.13020/5tdy-1f17, CC0 (authors\' extracted figure values)',
                      'fluids': 'cornstarch in water, phi 0.30-0.43 (shear thickening, dense suspension)', 'surfaces': 'aluminium, D0 4 mm, U0 0.5-7.2 m/s',
                      'path': 'data_external/mobaseri2026_shear_thickening'},
+    'avni2026': {'kind': 'digitised', 'ref': 'Avni, Wang, Ravisankar, Zenit, PRF (10.1103/q5jw-yjbl), arXiv 2601.15246',
+                 'fluids': 'dilute PAAm 6-300 ppm in water-glycerol (lambda 4.6-84 ms) and 3 Newtonian', 'surfaces': 'glass and hydrophobic paper',
+                 'path': 'data_external/avni2026_viscoelastic'},
     'basilisk_sweep': {'kind': 'simulated', 'ref': 'own Basilisk axisymmetric VOF runs (cfd/)', 'fluids': 'Moze fluid properties', 'surfaces': 'imposed contact angle',
                        'path': 'experiments/p4_cfd'},
 }
@@ -60,9 +63,13 @@ PHENOMENA = [
        ['experiments/c1_coalescence/summary.json', 'experiments/d2_neck/summary.json', 'experiments/c3_coalescence_cross/summary.json'],
        'Free drops only. On sessile drops from another lab (Rostami) it fails without refit (c3): constant over-prediction at low Oh, '
        'wrong regime at Oh 3. t0 discrepancy for 100 cSt; A(Oh) hypothesis rejected.'),
-    _p('viscoelastic', 'Viscoelastic coalescence', 4, ['viscoelastic'], 'observed exponents only (di3.visco), no predictive model', ['rostami2025'],
-       ['experiments/c2_viscoelastic/summary.json'],
-       'Exponents from the authors\' processed curves; tau_ve or Ec inconsistency for PEO 3% 1M; kept separate from Xie.', needs=('tau',)),
+    _p('viscoelastic', 'Viscoelastic coalescence and impact spreading', 4, ['viscoelastic'],
+       'observed exponents and departures only (di3.visco, di3.ve_impact), no predictive model',
+       ['rostami2025', 'avni2026'], ['experiments/c2_viscoelastic/summary.json', 'experiments/v2_ve_impact/summary.json'],
+       'Coalescence: exponents from the authors\' processed curves; tau_ve or Ec inconsistency for PEO 3% 1M; kept separate from Xie. '
+       'Impact (v2, digitised data): Newtonian spreading models fed the zero-shear viscosity over-predict dilute PAAm drops beyond '
+       'the same lab\'s Newtonian offset, most at relaxation times of 6-8 ms (non-monotonic), so viscoelastic cards stay refused for spreading.',
+       needs=('tau',)),
     _p('inverse', 'Fluid identification from beta_max', 2, ['newtonian'], 'GP likelihood (di3.inverse)', ['moze2025'], ['experiments/b5_inverse/summary.json'],
        'Only among the five Moze fluids.', needs=()),
     _p('wettability', 'Dynamic wettability, hysteresis and pinning', 4, ['newtonian'], 'Cox-Voinov angle in CFD (cfd/impact.c); wettability GP on static angle',

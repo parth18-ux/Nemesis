@@ -31,3 +31,12 @@ environment, so anything hosted there needs Parth to download it (or to allow th
 
 Viscoelastic impact data of Abbot, Samanta and Bonn (arXiv 2608.10851): emails to Prof. Bonn and Dr Samanta sent 24 Dec;
 no reply expected, so no work is planned on it.
+
+## Update later on 25 Dec (arxiv.org now reachable)
+
+- Avni et al.: digitised from the vector figures of the arXiv source and tested (experiments/v2_ve_impact/V2_REPORT.md).
+  Item 1 above is now optional: the authors' own table would only replace our digitisation.
+- Guemas et al.: not digitised; spread is plotted against We only, so no deployed model can be run on it.
+- Abbot, Samanta, Bonn (arXiv 2608.10851): the arXiv source contains their plotted values and fluid tables, but only as
+  averages in combined groups without We per point. The data request still stands.
+- Mobaseri, Kumar, Cheng (arXiv 2503.23555): the source has no Table S1.

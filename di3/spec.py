@@ -72,6 +72,7 @@ not per group (worst groups above are under-covered).
 def others():
     R = _j('r1_rheo_impact/summary.json'); B = R['panjan_by_theta_adv_band']; Y = _j('y1_yield_stress/summary.json')
     S = _j('b6_splash/summary.json'); C = _j('c1_coalescence/summary.json'); U1 = _j('u1_dst_impact/summary.json')
+    V = _j('v2_ve_impact/summary.json')['models']['laan_pub']['offset_by_substrate']
     bands = ', '.join(f"{k} RMSE {_f(v['rmse'])} (published Laan {_f(v['laan_pub_rmse'])})" for k, v in B.items())
     return f"""## 3. Shear-thinning or shear-thickening drops (`non_newtonian_impact`, level {registry.BY_KEY['non_newtonian_impact']['status']})
 
@@ -81,6 +82,9 @@ Below 130 deg the router flags extrapolation. Discontinuous shear thickening is 
 ln mu against ln shear rate at least 1 above the viscosity minimum) matched the observed dilatant impacts in
 {U1['fractions_correct']} of {U1['fractions_tested']} volume fractions and {U1['impacts_correct']} of {U1['impacts_tested']} impacts (u1_dst_impact). Not yet tested on beta_max of
 non-Newtonian drops: no open per-impact data.
+Viscoelastic drops are refused: on dilute PAAm drops digitised from Avni et al. (v2_ve_impact), published Laan with the
+zero-shear viscosity over-predicts by {_f(V['glass']['ve_minus_newtonian_mean_res_ln'], 2)} (glass) and
+{_f(V['paper']['ve_minus_newtonian_mean_res_ln'], 2)} (paper) in ln beta beyond its error on the same lab's Newtonian drops.
 
 ## 4. Splash threshold (`splash`, level {registry.BY_KEY['splash']['status']})
 

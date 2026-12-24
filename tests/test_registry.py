@@ -9,7 +9,7 @@ def test_evidence_files_exist():
     assert registry.missing_evidence() == []
 
 def test_every_dataset_has_provenance():
-    assert {d['kind'] for d in registry.DATASETS.values()} <= {'experimental', 'simulated'}
+    assert {d['kind'] for d in registry.DATASETS.values()} <= {'experimental', 'digitised', 'simulated'}  # digitised = read by us from published figures
     assert all(k in registry.DATASETS for p in registry.PHENOMENA for k in p['data'])
 
 def test_route_refuses_unsupported_fluid_class():

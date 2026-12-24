@@ -1,0 +1,235 @@
+{
+ "source": "Avni et al. PRF (10.1103/q5jw-yjbl), arXiv 2601.15246; DIGITISED from vector figures; properties from Table 1",
+ "n": 421,
+ "n_ve": 318,
+ "fluids": 11,
+ "digitisation": {
+  "pair_mismatch_ln_max": 0.00128,
+  "panel_a_mismatch_ln_median": 0.000183,
+  "n_without_panel_a_twin": 15
+ },
+ "recovered_ranges": {
+  "U_m_s": [
+   0.8074425286074338,
+   2.465353036750161
+  ],
+  "D0_mm": [
+   2.2352366992149495,
+   4.1441441230454235
+  ],
+  "paper_states": "U0 1.0-2.5 m/s, D0 2.5-4.0 mm"
+ },
+ "note": "Nothing refitted. G2 needs the advancing angle; the equilibrium angle is used as a proxy, so its absolute error is not a validation. Residuals are ln(predicted / measured beta).",
+ "models": {
+  "laan_pub": {
+   "rmse_ln_all": 0.09514913521569449,
+   "rmse_ln_newtonian": 0.08847180928278453,
+   "rmse_ln_ve": 0.09721363045016412,
+   "bias_ln_newtonian": -0.0731698524934274,
+   "bias_ln_ve": 0.04100995879071986,
+   "offset_by_substrate": {
+    "glass": {
+     "ve_minus_newtonian_mean_res_ln": 0.10423347955514804,
+     "ci95": [
+      0.08306568119898448,
+      0.12584893480423698
+     ]
+    },
+    "paper": {
+     "ve_minus_newtonian_mean_res_ln": 0.10597517715814944,
+     "ci95": [
+      0.08674532315768059,
+      0.12479470696345409
+     ]
+    }
+   },
+   "per_fluid": {
+    "100ppm/paper": {
+     "n": 26,
+     "lam_ms": 61.9,
+     "median_res_ln": 0.06298938491620543
+    },
+    "150ppm/paper": {
+     "n": 27,
+     "lam_ms": 70.3,
+     "median_res_ln": 0.0762540788722299
+    },
+    "200ppm/paper": {
+     "n": 27,
+     "lam_ms": 83.6,
+     "median_res_ln": 0.07061428133298708
+    },
+    "25ppm/glass": {
+     "n": 29,
+     "lam_ms": 5.7,
+     "median_res_ln": 0.14653698393546488
+    },
+    "25ppm/paper": {
+     "n": 29,
+     "lam_ms": 5.7,
+     "median_res_ln": 0.17633707100008222
+    },
+    "300ppm/paper": {
+     "n": 26,
+     "lam_ms": 79.7,
+     "median_res_ln": 0.051258641281470285
+    },
+    "30ppm/glass": {
+     "n": 25,
+     "lam_ms": 8.0,
+     "median_res_ln": 0.03939802621506017
+    },
+    "30ppm/paper": {
+     "n": 27,
+     "lam_ms": 8.0,
+     "median_res_ln": 0.060847651071383346
+    },
+    "50ppm/glass": {
+     "n": 24,
+     "lam_ms": 17.2,
+     "median_res_ln": -0.059974351598276465
+    },
+    "50ppm/paper": {
+     "n": 26,
+     "lam_ms": 17.2,
+     "median_res_ln": 0.06888805626357691
+    },
+    "6ppm/glass": {
+     "n": 26,
+     "lam_ms": 4.6,
+     "median_res_ln": -0.10640920373303225
+    },
+    "6ppm/paper": {
+     "n": 26,
+     "lam_ms": 4.6,
+     "median_res_ln": -0.05984686574925313
+    },
+    "N0/glass": {
+     "n": 24,
+     "lam_ms": 0.0,
+     "median_res_ln": -0.08694907086800374
+    },
+    "N30/paper": {
+     "n": 19,
+     "lam_ms": 0.0,
+     "median_res_ln": 0.017108144637370648
+    },
+    "N80/glass": {
+     "n": 29,
+     "lam_ms": 0.0,
+     "median_res_ln": -0.10343810985891633
+    },
+    "N80/paper": {
+     "n": 31,
+     "lam_ms": 0.0,
+     "median_res_ln": -0.07694064682612001
+    }
+   }
+  },
+  "g2_theta_e_proxy": {
+   "rmse_ln_all": 0.1059209429435638,
+   "rmse_ln_newtonian": 0.06332180290769937,
+   "rmse_ln_ve": 0.11642349238740125,
+   "bias_ln_newtonian": -0.025944280195740833,
+   "bias_ln_ve": 0.07206308026369773,
+   "offset_by_substrate": {
+    "glass": {
+     "ve_minus_newtonian_mean_res_ln": 0.1091460748631152,
+     "ci95": [
+      0.08453020886351063,
+      0.13428754901867812
+     ]
+    },
+    "paper": {
+     "ve_minus_newtonian_mean_res_ln": 0.09881998189269714,
+     "ci95": [
+      0.07822733846935326,
+      0.11910431679861813
+     ]
+    }
+   },
+   "per_fluid": {
+    "100ppm/paper": {
+     "n": 26,
+     "lam_ms": 61.9,
+     "median_res_ln": 0.06080054779283994
+    },
+    "150ppm/paper": {
+     "n": 27,
+     "lam_ms": 70.3,
+     "median_res_ln": 0.08323992183681761
+    },
+    "200ppm/paper": {
+     "n": 27,
+     "lam_ms": 83.6,
+     "median_res_ln": 0.06863402653629591
+    },
+    "25ppm/glass": {
+     "n": 29,
+     "lam_ms": 5.7,
+     "median_res_ln": 0.2295524692527442
+    },
+    "25ppm/paper": {
+     "n": 29,
+     "lam_ms": 5.7,
+     "median_res_ln": 0.19856905197884
+    },
+    "300ppm/paper": {
+     "n": 26,
+     "lam_ms": 79.7,
+     "median_res_ln": 0.04884985555800925
+    },
+    "30ppm/glass": {
+     "n": 25,
+     "lam_ms": 8.0,
+     "median_res_ln": 0.12079267376194269
+    },
+    "30ppm/paper": {
+     "n": 27,
+     "lam_ms": 8.0,
+     "median_res_ln": 0.0693765657808787
+    },
+    "50ppm/glass": {
+     "n": 24,
+     "lam_ms": 17.2,
+     "median_res_ln": 0.041381236691833245
+    },
+    "50ppm/paper": {
+     "n": 26,
+     "lam_ms": 17.2,
+     "median_res_ln": 0.06611872683468506
+    },
+    "6ppm/glass": {
+     "n": 26,
+     "lam_ms": 4.6,
+     "median_res_ln": -0.03722406205209272
+    },
+    "6ppm/paper": {
+     "n": 26,
+     "lam_ms": 4.6,
+     "median_res_ln": -0.057794015242208396
+    },
+    "N0/glass": {
+     "n": 24,
+     "lam_ms": 0.0,
+     "median_res_ln": 0.034870056922209236
+    },
+    "N30/paper": {
+     "n": 19,
+     "lam_ms": 0.0,
+     "median_res_ln": 0.0363794106096873
+    },
+    "N80/glass": {
+     "n": 29,
+     "lam_ms": 0.0,
+     "median_res_ln": -0.047522047688032254
+    },
+    "N80/paper": {
+     "n": 31,
+     "lam_ms": 0.0,
+     "median_res_ln": -0.07069013546838454
+    }
+   }
+  }
+ }
+}

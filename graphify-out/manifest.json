@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "di3/api/app.py": {
-    "mtime": 1798136911.9399161,
-    "seen": 1798144442.2912953,
-    "ast_hash": "76fe325efa681ff3e169ab3acd5d6a45",
+    "mtime": 1798145975.3616343,
+    "seen": 1798145988.375392,
+    "ast_hash": "1bc245ecf279b288e3f39f90da105ca3",
     "semantic_hash": ""
   },
   "di3/api/design.py": {
@@ -2880,9 +2880,9 @@
     "semantic_hash": ""
   },
   "di3/registry.py": {
-    "mtime": 1798136774.878751,
-    "seen": 1798136905.7272322,
-    "ast_hash": "2460f72c6b8580208ef9c35f2d2a5299",
+    "mtime": 1798145979.6981134,
+    "seen": 1798145988.3754551,
+    "ast_hash": "83372bd733ed9e4b07ace088e80f73f2",
     "semantic_hash": ""
   },
   "di3/rheo_impact.py": {
@@ -3258,9 +3258,9 @@
     "semantic_hash": ""
   },
   "tests/test_fluids.py": {
-    "mtime": 1798136781.2688336,
-    "seen": 1798136905.7277725,
-    "ast_hash": "d222d935c38458d4671e550cfbbbd524",
+    "mtime": 1798145975.3616343,
+    "seen": 1798145988.3762157,
+    "ast_hash": "8cb25ca1b0e691de10435a57de47ec7d",
     "semantic_hash": ""
   },
   "tests/test_inverse.py": {
@@ -3276,9 +3276,9 @@
     "semantic_hash": ""
   },
   "tests/test_registry.py": {
-    "mtime": 1798144341.722145,
-    "seen": 1798144442.2920048,
-    "ast_hash": "0a10bc6c6fcad8641a0e4c78189d174f",
+    "mtime": 1798145975.3616343,
+    "seen": 1798145988.3762197,
+    "ast_hash": "bf659a06f73d77d0433f63993004aae6",
     "semantic_hash": ""
   },
   "tests/test_splash.py": {
@@ -3588,8 +3588,8 @@
     "semantic_hash": ""
   },
   "experiments/leaderboard/leaderboard.md": {
-    "mtime": 1798144422.4679844,
-    "seen": 1798144442.2921169,
+    "mtime": 1798145960.2214394,
+    "seen": 1798145988.3763084,
     "ast_hash": "20c8c0f4d486a321e3d68699911032f7",
     "semantic_hash": ""
   },
@@ -4404,9 +4404,9 @@
     "semantic_hash": ""
   },
   "di3/spec.py": {
-    "mtime": 1798144341.722145,
-    "seen": 1798144442.2913694,
-    "ast_hash": "648bb31ba8ff95eda32c9701472e374b",
+    "mtime": 1798145975.3616343,
+    "seen": 1798145988.3754618,
+    "ast_hash": "dbf66fc00c8dd3f9ba4d1f10e31458f2",
     "semantic_hash": ""
   },
   "reports/DATASET_LEADS_2026-12-25.md": {
@@ -4416,9 +4416,39 @@
     "semantic_hash": ""
   },
   "reports/MODEL_SPEC.md": {
-    "mtime": 1798144346.0753794,
-    "seen": 1798144442.2922397,
-    "ast_hash": "32d8a7ab5d6cfee41072e0e0264485e2",
+    "mtime": 1798145975.3616343,
+    "seen": 1798145988.3764186,
+    "ast_hash": "c90c955a8a83c6590558adad590ddb75",
+    "semantic_hash": ""
+  },
+  "di3/digitise.py": {
+    "mtime": 1798145730.8016284,
+    "seen": 1798145988.3754203,
+    "ast_hash": "c2a9e64d03913b5bf6cb6ab4ac735c75",
+    "semantic_hash": ""
+  },
+  "di3/ve_impact.py": {
+    "mtime": 1798145810.7342231,
+    "seen": 1798145988.3754709,
+    "ast_hash": "20d76ab4536bb93fd395b030e6b7b75f",
+    "semantic_hash": ""
+  },
+  "experiments/v2_ve_impact/summary.json": {
+    "mtime": 1798145812.5729802,
+    "seen": 1798145988.3757799,
+    "ast_hash": "b629f9ef6a9f436341b2b1865a734ea9",
+    "semantic_hash": ""
+  },
+  "experiments/v2_ve_impact/V2_REPORT.md": {
+    "mtime": 1798145944.7867029,
+    "seen": 1798145988.3763218,
+    "ast_hash": "b6c0e4d58d07cd2e0f97f88f25f6976f",
+    "semantic_hash": ""
+  },
+  "data_external/avni2026_viscoelastic/SOURCE.md": {
+    "mtime": 1798145833.778075,
+    "seen": 1798145988.3764675,
+    "ast_hash": "189e5db0d9ac48f87d6c794517ece7ed",
     "semantic_hash": ""
   },
   "web/package-lock.json": {

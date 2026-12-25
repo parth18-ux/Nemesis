@@ -72,3 +72,20 @@ def recommend(svc, p):
         out.append({'design': f'{g} family ({d:g} um deep), spacing {sp} um', 'depth_family': g, 'spacing_um': sp, 'phi_interpolated': round(phi, 3),
                     'variance_reduction_pct': 100 * red / base, 'per_cost': 100 * red / base / cost})
     return sorted(out, key=lambda x: -x['per_cost'])[:p.n]
+
+def inverse(pred, p, n=16):
+    """Which measured surface, at which speed, gives the wanted spread? Scans the frozen v2.1 baseline over its measured speed
+    range, interpolates the speed where the curve crosses the target and predicts again there (nothing reported is interpolated).
+    A surface whose curve never crosses gets its closest speed and reached False."""
+    Vs = np.linspace(*pred.release['support']['V'], n); out = []
+    ask = lambda s, v: pred.predict({'D_mm': p.D_mm, 'V': float(v), 'rho': p.rho, 'mu': p.mu, 'sigma': p.sigma, 'surface': s, 'model': 'baseline'})
+    for s in pred.release['surfaces']:
+        if s == 'REF-H' and not p.include_refh: continue
+        gap = np.array([ask(s, v)['beta_max'] for v in Vs]) - p.target
+        cross = np.flatnonzero(gap[:-1] * gap[1:] <= 0)
+        if len(cross):
+            i = int(cross[0]); step = gap[i + 1] - gap[i]; v = Vs[i] - gap[i] * (Vs[i + 1] - Vs[i]) / step if step else Vs[i]
+        else: v = Vs[int(np.abs(gap).argmin())]
+        r = ask(s, v)
+        out.append({'surface': s, 'V': float(v), 'reached': bool(len(cross)), 'beta_max': r['beta_max'], 'interval': r['interval'], 'reliability': r['reliability']})
+    return sorted(out, key=lambda x: (not x['reached'], abs(x['beta_max'] - p.target) if not x['reached'] else x['interval']['upper'] - x['interval']['lower']))

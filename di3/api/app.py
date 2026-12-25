@@ -203,7 +203,7 @@ def dataset(name: Literal['moze', 'panjan', 'loso', 'cfd'], surface: str | None 
 
 MAX_UPLOAD = 30 * 1024 * 1024
 MAX_PIXELS = 40_000_000  # a small file can hold a huge image; the dataset SEM images have 5 million
-HOSTED_BODY = int(4.5 * 1024 * 1024)  # Vercel function request body limit
+HOSTED_BODY = 4_400_000  # largest file that fits Vercel's 4.5 MB request body with the form fields around it
 
 def mask_png(I, um_per_px):
     """The middle setting's texture mask (tracks dark, plateaus light), at most 640 px wide, as a PNG data URL for inspection."""

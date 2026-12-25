@@ -62,10 +62,3 @@ export function useAction<A extends unknown[], T>(fn: (signal: AbortSignal, ...a
   const reset = useCallback(() => { ctl.current?.abort(); set({ busy: false }) }, []);
   return { ...s, run, reset };
 }
-
-/** Value that only updates after `ms` without change (live sliders call the API at most this often). */
-export function useDebounced<T>(value: T, ms = 300): T {
-  const [v, setV] = useState(value);
-  useEffect(() => { const t = setTimeout(() => setV(value), ms); return () => clearTimeout(t) }, [value, ms]);
-  return v;
-}

@@ -336,7 +336,7 @@
   <div class="inner">
     <div class="head-row">
       <div><div class="eyebrow">New in 3.0 · simulation, not measurement</div><h2>Run the impact in CFD</h2></div>
-      <p class="lede">An axisymmetric Basilisk VOF simulation of the drop hitting a smooth wall, with a static or Cox-Voinov dynamic contact angle. Jobs run in the background on a local install. The result is plotted as D/D<sub>0</sub> over time against the wettability GP and its 90% interval. Simulated values are labelled as such and never mixed with the measured data.</p>
+      <p class="lede">An axisymmetric Basilisk VOF simulation of the drop hitting a smooth wall, with a static or Cox-Voinov dynamic contact angle. Live jobs run in the background on a local install. On the public site you can explore the saved runs of our earlier simulation sweep instead: the nearest saved run is shown as it is, never interpolated. The result is plotted as D/D<sub>0</sub> over time against the wettability GP and its 90% interval. Simulated values are labelled as such and never mixed with the measured data.</p>
     </div>
     <form class="lab" id="c-form" novalidate>
       <div class="controls">
@@ -368,6 +368,9 @@
         <div class="chart" id="c-chart" role="img" aria-label="Simulated spreading diameter over time against the GP interval"></div>
         <div class="panel-title">Jobs</div>
         <div class="tbl" id="c-jobs"><p class="note">No jobs yet.</p></div>
+        <div class="panel-title">Saved simulations · precomputed, not live, not measured</div>
+        <p class="note" id="c-savednote"></p>
+        <div class="tbl" id="c-saved"></div>
       </div>
     </form>
   </div>
@@ -910,12 +913,40 @@ $('c-form').onsubmit = async e => {
   e.preventDefault(); $('c-err').hidden = true;
   try {
     const r = await fetch('/api/cfd', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cBody()) }), j = await r.json();
-    if (r.status === 503) throw new Error('The CFD solver is not available on this server (the public site cannot run it). On your own computer: python -m di3.cli cfd-build, then python -m di3.cli worker and python -m di3.cli serve.');
+    if (r.status === 503) { cSel = null; cSavedShow(); throw new Error('Live CFD cannot run on the public site, so the nearest saved run is shown instead. To run your own case, install Droplet Intelligence locally (Linux, macOS, or Windows through WSL) as described in the README, section Run CFD locally.'); }
     if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : (j.detail?.[0]?.msg || j.error));
     cSel = j.id; cJobs();
   } catch (err) { $('c-err').hidden = false; $('c-err').textContent = err.message; }
 };
+// Saved sweep (experiments/p4_cfd): shown as is, nearest grid point, never interpolated
+let cRuns = null, cMeta = null, cPick = null;
+async function cSaved() {
+  if (!cRuns) { try { const r = await fetch('/api/data/cfd'); if (!r.ok) throw Error(); const j = await r.json(); cRuns = j.rows; cMeta = j; } catch (e) { $('c-savednote').textContent = 'Saved simulations could not be loaded.'; return; } }
+  const st = cMeta.settings, f = release.fluids[$('c-fluid').value], g = Number($('c-fluid').value);
+  const we = f.rho * Number($('c-v').value) ** 2 * Number($('c-d').value) / 1e3 / f.sigma, th = Number($('c-th').value);
+  const mine = cRuns.filter(r => r.gly === g), Ws = [...new Set(mine.map(r => r.We))].sort((a, b) => a - b), Ts = [...new Set(mine.map(r => r.theta))].sort((a, b) => a - b);
+  const nW = Ws.reduce((a, b) => Math.abs(Math.log(b / we)) < Math.abs(Math.log(a / we)) ? b : a), nT = Ts.reduce((a, b) => Math.abs(b - th) < Math.abs(a - th) ? b : a);
+  cPick = mine.find(r => r.We === nW && r.theta === nT);
+  cPick.yours = { We: we, theta: th };
+  $('c-savednote').textContent = `${cRuns.length} runs from ${cMeta.source}: ${cMeta.note}. D₀ ${st.D_mm} mm, smooth wall, gravity on, end time ${st.t_end} D₀/V. Each fluid was run at fixed We and angle; V follows from We. The highlighted cell is the run nearest your inputs. Level 8 is not mesh converged at high We (V1 mesh check), so values that break the trend should be read with care.`;
+  $('c-saved').innerHTML = table(['We', ...Ts.map(t => `θ ${fmt(t, 1)}°, β_max`)], Ws.map(w => [fmt(w, 0), ...Ts.map(t => { const r = mine.find(x => x.We === w && x.theta === t); return { cls: r === cPick ? 'sel' : '', v: r && r.beta_cfd != null ? fmt(r.beta_cfd, 3) : 'failed' }; })]));
+  if (!cSel) cSavedShow();
+}
+async function cSavedShow() {
+  const r = cPick; if (!r) return;
+  const st = $('c-status'); st.hidden = false; st.className = 'chip warn';
+  st.textContent = Math.abs(Math.log(r.We / r.yours.We)) > Math.log(1.5) || Math.abs(r.theta - r.yours.theta) > 15 ? 'Precomputed run, far from your inputs' : 'Precomputed run, not live';
+  $('c-beta').textContent = r.beta_cfd != null ? fmt(r.beta_cfd, 3) : '—';
+  $('c-stats').innerHTML = `<div><b>Saved run We</b><span>${fmt(r.We, 0)} (yours ${fmt(r.yours.We, 1)})</span></div><div><b>Saved run θ, °</b><span>${fmt(r.theta, 1)} (yours ${fmt(r.yours.theta, 0)})</span></div><div><b>Re</b><span>${fmt(r.Re, 0)}</span></div><div><b>V, m/s</b><span>${fmt(r.V, 2)}</span></div><div><b>D₀, mm</b><span>${cMeta.settings.D_mm}</span></div><div><b>t at β_max, D₀/V</b><span>${r.t_max != null ? fmt(r.t_max, 2) : '—'}</span></div><div><b>Grid level</b><span>${cMeta.settings.level}</span></div>`;
+  const f = release.fluids[r.gly];
+  let gp = null; try { gp = await wPost({ D_mm: cMeta.settings.D_mm, V: r.V, rho: f.rho, mu: f.mu, sigma: f.sigma, theta_adv: r.theta }); } catch (e) {}
+  if (cSel) return;  // a live job was picked meanwhile
+  $('c-gp').textContent = gp ? `${fmt(gp.beta_max, 3)} · ${fmt(gp.interval90.lower, 2)} to ${fmt(gp.interval90.upper, 2)}` : 'not available';
+  $('c-chart').innerHTML = '<p class="note">The saved sweep stored β<sub>max</sub> and its time only, so there is no D/D<sub>0</sub> curve. Live jobs on a local install plot the full curve.</p>';
+}
+['c-fluid', 'c-v', 'c-d', 'c-th'].forEach(i => $(i).addEventListener('input', () => { cSel = null; cSaved(); }));
 async function cJobs() {
+  cSaved();
   let jobs; try { const r = await fetch('/api/cfd/jobs'); if (!r.ok) return; jobs = await r.json(); } catch (e) { return; }
   if (!jobs.length) return;
   $('c-jobs').innerHTML = table(['Job', 'Status', 'V, m/s', 'θ, °', 'β_max', 'Submitted'], jobs.map(j => [`<button type="button" class="btn sm" data-job="${j.id}">${j.id.slice(0, 6)}</button>`,

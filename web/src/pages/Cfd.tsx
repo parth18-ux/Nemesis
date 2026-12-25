@@ -113,7 +113,7 @@ function Saved({ s, theta, fluids }: { s: ImpactState; theta: number; fluids?: R
           <p className="xs faint" style={{ margin: 0 }}>Peak at t = {fmt(cur.t_max as number, 2)} D₀/V. The sweep stored β<sub>max</sub> and its time only, so there is no spreading curve; live jobs return the full curve.</p>
         </div>
       </Panel>}
-      <Panel title={`All saved runs for ${gly ? `${gly} wt% glycerol` : 'water'}`} sub="β_max by We and contact angle · choose a cell" flush>
+      <Panel title={`All saved runs for ${gly ? `${gly} wt% glycerol` : 'water'}`} sub="βmax by We and contact angle · choose a cell" flush>
         <div className="table-wrap"><table className="tbl"><thead><tr><th className="num">We</th>{Ts.map(t => <th key={t} className="num">θ {fmt(t, 1)}°</th>)}</tr></thead>
           <tbody>{Ws.map(w => <tr key={w}><td className="num">{fmt(w, 0)}</td>{Ts.map(t => { const r = mine.find(q => q.We === w && q.theta === t);
             return <td key={t} className="num">{r ? <button className="btn ghost sm" aria-pressed={r === cur} style={r === cur ? { background: 'var(--sim-soft)', color: 'var(--sim)' } : undefined} onClick={() => setPicked(r)}>{r.beta_cfd == null ? 'failed' : fmt(r.beta_cfd as number, 3)}</button> : '–'}</td> })}</tr>)}</tbody></table></div>
@@ -163,12 +163,12 @@ export function JobView({ job }: { job: Run }) {
           <div className="stat"><div className="k">Simulated β<sub>max</sub></div><div className="hero-number">{fmt(r.beta_max, 3)}</div></div>
           {r.series?.t.length > 0 && <><XYChart ariaLabel="Simulated spreading diameter over time" xLabel="Time (D₀/V)" yLabel="D/D₀"
             bands={g ? [{ id: 'g', points: [[0, g.interval90.lower, g.interval90.upper], [Math.max(...r.series.t), g.interval90.lower, g.interval90.upper]] }] : []}
-            lines={[{ id: 's', color: 'var(--sim)', points: r.series.t.map((t, i) => [t, r.series.D_D0[i]]) }]} hline={g ? { y: g.beta_max, label: 'wettability model β_max' } : undefined} />
+            lines={[{ id: 's', color: 'var(--sim)', points: r.series.t.map((t, i) => [t, r.series.D_D0[i]]) }]} hline={g ? { y: g.beta_max, label: 'wettability model βmax' } : undefined} />
             <Legend items={[{ label: 'Simulated D/D₀', color: 'var(--sim)' }, ...(g ? [{ label: 'Wettability model 90% interval', color: 'var(--band)' }] : [])]} /></>}
           {!g && <div><button className="btn sm" disabled={gp.busy} onClick={() => gp.run({ D_mm: p.D_mm, V: p.V, rho: p.rho, mu: p.mu, sigma: p.sigma, theta_adv: p.theta })}>Compare with the wettability model</button></div>}
           {gp.error && <ErrorBox error={gp.error} what="Model comparison" />}
         </>}
-        <KV rows={[...(r ? [['Solver', r.solver], ['Re', sig(r.Re)], ['We', sig(r.We)], ['Time of β_max', `${fmt(r.t_max, 2)} D₀/V`]] as [string, string][] : []),
+        <KV rows={[...(r ? [['Solver', r.solver], ['Re', sig(r.Re)], ['We', sig(r.We)], ['Time of βmax', `${fmt(r.t_max, 2)} D₀/V`]] as [string, string][] : []),
           ['Contact angle', `${p.theta}°`], ['Receding angle', p.theta_rec ? `${p.theta_rec}°` : 'same'], ['Cox-Voinov ln(L/l)', String(p.ln_ratio)], ['Grid level', String(p.level)], ['End time', `${p.t_end} D₀/V`]]} />
       </div>
     </Panel>

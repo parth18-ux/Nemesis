@@ -1,7 +1,7 @@
 import type { ModelKey, Prediction } from '../api/types';
 import { intervalOf, isV21, withinDomain } from '../api/types';
 import { Alert, Badge, EvidenceBadge, KV, RunLink } from '../components/ui';
-import { fmt, sig } from '../utils/format';
+import { fmt, sci, sig } from '../utils/format';
 import { MODEL_EVIDENCE, MODEL_LABEL } from './fluids';
 
 const STATUS_TEXT: Record<string, string> = {
@@ -46,7 +46,7 @@ export function PredictionView({ p, modelKey, runId, compact }: { p: Prediction;
       <div className="row"><ReliabilityBadge p={p} />{ev && <EvidenceBadge level={ev.level} />}<Badge tone="muted" plain>{name}</Badge></div>
       {p.reliability.reasons.length > 0 && (
         <Alert tone={withinDomain(p) ? 'info' : 'warn'} title="Why the reliability check flags this">
-          <ul>{p.reliability.reasons.map(r => <li key={r}>{r}</li>)}</ul>
+          <ul>{p.reliability.reasons.map(r => <li key={r}>{sci(r)}</li>)}</ul>
         </Alert>
       )}
       {!compact && (
@@ -61,6 +61,7 @@ export function PredictionView({ p, modelKey, runId, compact }: { p: Prediction;
             <h4 className="small muted" style={{ marginBottom: 6 }}>Surface descriptors</h4>
             {isV21(p)
               ? <KV rows={[['Plateau fraction φ', sig(ph.phi, 3)], ['Texture volume', `${sig(ph.texvol, 3)} µm`], ['Provenance', 'v2.1 geometry (track width × spacing)']]} />
+              : p.descriptors.phi === undefined ? <KV rows={[['Advancing angle θadv', `${sig(p.descriptors.theta_adv as number, 3)}°`], ['Texture', 'none: smooth substrate']]} />
               : <KV rows={[['Plateau fraction φ', sig(p.descriptors.phi as number, 3)], ['Depth', `${sig(p.descriptors.depth_um as number, 3)} µm`], ['Provenance', String(p.descriptors.source ?? '–')]]} />}
             {isV21(p) && <div className="xs faint" style={{ marginTop: 6 }}>Feature-space distance percentile {fmt(p.reliability.ood_percentile, 1)}</div>}
             {!isV21(p) && p.reliability.sd_percentile !== undefined && <div className="xs faint" style={{ marginTop: 6 }}>Reliability model SD percentile {fmt(p.reliability.sd_percentile, 1)} (of held-out textured surfaces)</div>}

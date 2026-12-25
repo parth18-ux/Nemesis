@@ -7,7 +7,7 @@ import { MODEL_EVIDENCE, MODEL_LABEL } from '../features/fluids';
 import { FluidFields, ImpactFields, impactErrors, SurfaceFields, toImpact, useImpact, useReference } from '../features/impact';
 import { ReliabilityBadge } from '../features/PredictionView';
 import { useAction, useQuery } from '../hooks/useApi';
-import { fmt } from '../utils/format';
+import { fmt, sci, signed } from '../utils/format';
 
 const TONE: Record<string, string> = { validated: 'var(--ok)', preliminary: 'var(--info)', experimental: 'var(--warn)' };
 
@@ -31,7 +31,7 @@ export default function Compare() {
   return (
     <>
       <PageHead eyebrow="Predict" title="Model comparison">
-        The same impact through every model with POST /api/compare. A single prediction cannot show that one model is better: that needs held-out
+        The same impact through every model. A single prediction cannot show that one model is better: that needs held-out
         evaluation, which is in the Research centre. Differences here are shown against the selected baseline.
       </PageHead>
       <div className="split">
@@ -57,7 +57,7 @@ export default function Compare() {
             {!cmp.data && !cmp.busy && !cmp.error && <Empty>Choose models and press Compare.</Empty>}
             {cmp.busy && !cmp.data && <Loading label="Running every model" lines={5} />}
             {rows.length > 0 && <div style={{ opacity: cmp.busy ? .55 : 1 }}>
-              <IntervalRows ariaLabel="Predicted beta max per model with 90% intervals" xLabel="β_max"
+              <IntervalRows ariaLabel="Predicted beta max per model with 90% intervals" xLabel="βmax"
                 rows={rows.map(r => { const iv = intervalOf(r); return { label: MODEL_LABEL[r.model], value: r.beta_max, lo: iv.lower, hi: iv.upper, tone: TONE[MODEL_EVIDENCE[r.model].level] } })}
                 refLine={base ? { x: base.beta_max, label: 'baseline' } : undefined} />
               <RunLink id={cmp.runId} />
@@ -67,14 +67,14 @@ export default function Compare() {
             <Panel title="Details" flush>
               <div className="table-wrap">
                 <table className="tbl">
-                  <thead><tr><th>Model</th><th>Evidence</th><th className="num">β_max</th><th className="num">90% interval</th><th className="num">Width</th><th className="num">Δ vs baseline</th><th>Reliability</th><th>Version</th></tr></thead>
+                  <thead><tr><th>Model</th><th>Evidence</th><th className="num">βmax</th><th className="num">90% interval</th><th className="num">Width</th><th className="num">Δ vs baseline</th><th>Reliability</th><th>Version</th></tr></thead>
                   <tbody>{rows.map(r => {
                     const iv = intervalOf(r);
                     return (
                       <tr key={r.model}>
                         <td>{MODEL_LABEL[r.model]}</td><td><EvidenceBadge level={MODEL_EVIDENCE[r.model].level} /></td>
                         <td className="num">{fmt(r.beta_max, 3)}</td><td className="num">{fmt(iv.lower, 3)} to {fmt(iv.upper, 3)}</td><td className="num">{fmt(iv.upper - iv.lower, 3)}</td>
-                        <td className="num">{base ? (r.model === 'baseline' ? '·' : `${r.beta_max >= base.beta_max ? '+' : ''}${fmt(r.beta_max - base.beta_max, 3)}`) : '–'}</td>
+                        <td className="num">{base ? (r.model === 'baseline' ? '·' : signed(r.beta_max - base.beta_max, 3)) : '–'}</td>
                         <td><ReliabilityBadge p={r} /></td>
                         <td className="mono xs">{isV21(r) ? `v${r.model_version}` : `DI3 unified ${health.data?.models.unified ?? ''}`}</td>
                       </tr>
@@ -84,7 +84,7 @@ export default function Compare() {
               </div>
               <div className="panel-b">
                 {rows.some(r => r.reliability.reasons.length) && <details className="disclosure"><summary>Reliability reasons per model</summary>
-                  <ul className="reason-list">{rows.filter(r => r.reliability.reasons.length).map(r => <li key={r.model}><strong>{MODEL_LABEL[r.model]}</strong>: {r.reliability.reasons.join('; ')}</li>)}</ul></details>}
+                  <ul className="reason-list">{rows.filter(r => r.reliability.reasons.length).map(r => <li key={r.model}><strong>{MODEL_LABEL[r.model]}</strong>: {sci(r.reliability.reasons.join('; '))}</li>)}</ul></details>}
                 <p className="xs faint" style={{ margin: 0 }}>Interval methods differ: v2.1 models use empirical cross-validation calibration; the DI3 model uses a per fluid calibrated quantile. Asked: {asked.map(m => MODEL_LABEL[m]).join(', ')}.</p>
               </div>
             </Panel>

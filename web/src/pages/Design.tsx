@@ -8,7 +8,7 @@ import { toSI } from '../features/fluids';
 import { FluidFields, impactErrors, useImpact, useReference } from '../features/impact';
 import { ReliabilityBadge } from '../features/PredictionView';
 import { useAction } from '../hooks/useApi';
-import { fmt, pct, sig } from '../utils/format';
+import { fmt, pct, sci, sig } from '../utils/format';
 
 type Obj = 'max' | 'min' | 'target';
 type Tab = 'rank' | 'inverse' | 'design' | 'recommend' | 'catalogue';
@@ -35,7 +35,7 @@ function Objective({ obj, setObj, target, setTarget }: { obj: Obj; setObj: (o: O
   return (
     <fieldset className="fields"><legend>Objective</legend>
       <Segmented label="Objective" value={obj} onChange={setObj} options={[['max', 'Maximise β'], ['min', 'Minimise β'], ['target', 'Hit a target']]} />
-      {obj === 'target' && <NumberField label="Target β_max" unit="0 to 10" value={target} step={0.05} onChange={setTarget} />}
+      {obj === 'target' && <NumberField label="Target βmax" unit="0 to 10" value={target} step={0.05} onChange={setTarget} />}
     </fieldset>
   );
 }
@@ -65,7 +65,7 @@ function Rank() {
         {!r.data && !r.busy && !r.error && <Empty>Pick an objective and a fluid, then rank.</Empty>}
         {r.busy && !r.data && <Loading lines={6} />}
         {rows.length > 0 && <div className="stack" style={{ opacity: r.busy ? .55 : 1 }}>
-          <IntervalRows ariaLabel="Surfaces ranked by predicted beta max" xLabel="β_max (90% interval)"
+          <IntervalRows ariaLabel="Surfaces ranked by predicted beta max" xLabel="βmax (90% interval)"
             rows={rows.map((x, i) => ({ label: `${i + 1}. ${x.surface}`, value: x.beta_max, lo: x.interval90.lower, hi: x.interval90.upper, tone: x.reliability === 'within_validated_domain' ? 'var(--accent)' : 'var(--warn)' }))}
             refLine={obj === 'target' ? { x: target, label: 'target' } : undefined} />
           <Legend items={[{ label: 'Within validated domain', color: 'var(--accent)' }, { label: 'Outside validated domain', color: 'var(--warn)' }]} />
@@ -82,13 +82,13 @@ function Inverse() {
   const [s, set] = useImpact();
   const [target, setTarget] = useState(2.4); const [refh, setRefh] = useState(false);
   const r = useAction((signal, b: Parameters<typeof api.inverse>[0]) => api.inverse(b, { signal }));
-  const errors = [...impactErrors({ ...s, surface: 'D200', V: 1 }, 'baseline'), ...(target > 1 && target <= 10 ? [] : ['target β_max must be above 1 and at most 10'])];
+  const errors = [...impactErrors({ ...s, surface: 'D200', V: 1 }, 'baseline'), ...(target > 1 && target <= 10 ? [] : ['target βmax must be above 1 and at most 10'])];
   const rows = r.data ?? [], best = rows[0], hit = rows.filter(x => x.reached);
   return (
     <div className="split">
       <form className="panel" onSubmit={e => { e.preventDefault(); if (!errors.length && !r.busy) r.run({ D_mm: s.D_mm, ...toSI(s), target, include_refh: refh }) }}><div className="panel-b stack">
         <p className="small muted" style={{ margin: 0 }}>Set the spreading you want. The API scans every measured surface over the measured speed range and returns the speed at which each one reaches it.</p>
-        <NumberField label="Target β_max" unit="above 1" value={target} step={0.05} onChange={setTarget} />
+        <NumberField label="Target βmax" unit="above 1" value={target} step={0.05} onChange={setTarget} />
         <FluidFields s={s} set={set} fluids={fluids} />
         <NumberField label="D₀" unit="mm" value={s.D_mm} onChange={D_mm => set({ D_mm })} />
         <label className="check"><input type="checkbox" checked={refh} onChange={e => setRefh(e.target.checked)} /><span>Include the smooth plate REF-H (its interval under-covers)</span></label>
@@ -101,9 +101,9 @@ function Inverse() {
         {r.busy && !r.data && <div className="panel-b"><Loading lines={6} /></div>}
         {best && <div style={{ opacity: r.busy ? .55 : 1 }}>
           <div className="panel-b">{hit.length
-            ? <Alert tone="ok" title={`${best.surface} at ${fmt(best.V, 2)} m/s`}><p>Predicted β_max {fmt(best.beta_max, 3)}, 90% interval {fmt(best.interval.lower, 3)} to {fmt(best.interval.upper, 3)}. {hit.length} of {rows.length} surfaces reach the target.</p></Alert>
+            ? <Alert tone="ok" title={`${best.surface} at ${fmt(best.V, 2)} m/s`}><p>Predicted βmax {fmt(best.beta_max, 3)}, 90% interval {fmt(best.interval.lower, 3)} to {fmt(best.interval.upper, 3)}. {hit.length} of {rows.length} surfaces reach the target.</p></Alert>
             : <Alert tone="warn" title="No measured surface reaches this target">Inside the measured speed range{release ? ` (${sig(release.support.V[0])} to ${sig(release.support.V[1])} m/s)` : ''}. The rows below are the closest each surface gets.</Alert>}</div>
-          <div className="table-wrap"><table className="tbl"><thead><tr><th>Surface</th><th className="num">V m/s</th><th className="num">β_max</th><th className="num">90% interval</th><th>Target</th><th>Reliability</th></tr></thead>
+          <div className="table-wrap"><table className="tbl"><thead><tr><th>Surface</th><th className="num">V m/s</th><th className="num">βmax</th><th className="num">90% interval</th><th>Target</th><th>Reliability</th></tr></thead>
             <tbody>{rows.map(x => <tr key={x.surface}><td>{x.surface}</td><td className="num">{fmt(x.V, 3)}</td><td className="num">{fmt(x.beta_max, 3)}</td><td className="num">{fmt(x.interval.lower, 3)} to {fmt(x.interval.upper, 3)}</td>
               <td>{x.reached ? <Badge tone="ok">Reached</Badge> : <Badge tone="muted">Closest</Badge>}</td><td title={x.reliability.reasons.join('; ')}><ReliabilityBadge p={x} /></td></tr>)}</tbody></table></div>
           <div className="panel-b"><RunLink id={r.runId} /></div>
@@ -159,7 +159,7 @@ function DesignSearch() {
               <p>{best.note === 'fabricated spacing' ? 'This spacing was fabricated and measured.' : 'Unmade design: its plateau fraction is interpolated, not measured. Predictions for it are not experimentally validated.'}
                 {best.outside_validated_domain ? ' At least one fluid is outside the validated domain.' : ''}</p>
             </Alert>
-            <XYChart ariaLabel="Design score against spacing for each depth family" xLabel="Spacing (µm, log scale)" yLabel={robust ? 'Worst-fluid β_max' : 'Mean β_max'} logX height={260}
+            <XYChart ariaLabel="Design score against spacing for each depth family" xLabel="Spacing (µm, log scale)" yLabel={robust ? 'Worst-fluid βmax' : 'Mean βmax'} logX height={260}
               lines={['D', 'S'].map((g, i) => ({ id: g, color: i ? 'var(--series-2)' : 'var(--accent)', points: (d.data ?? []).filter(x => x.depth_family === g).sort((a, b) => a.spacing_um - b.spacing_um).map(x => [x.spacing_um, scoreToBeta(x, obj, target)] as [number, number]) }))}
               points={(d.data ?? []).filter(x => x.note === 'fabricated spacing').map(x => ({ x: x.spacing_um, y: scoreToBeta(x, obj, target), r: 4, color: x.depth_family === 'D' ? 'var(--accent)' : 'var(--series-2)', label: 'fabricated' }))} />
             <Legend items={[{ label: 'D family, 25 µm', color: 'var(--accent)' }, { label: 'S family, 6 µm', color: 'var(--series-2)' }, { label: 'dots = fabricated spacings', color: 'var(--fg-muted)' }]} />
@@ -225,7 +225,7 @@ function Recommend() {
         {!r.data && !r.busy && !r.error && <Empty>Set relative costs and ask for recommendations.</Empty>}
         {r.busy && !r.data && <Loading lines={5} />}
         {rows.length > 0 && <div className="stack">
-          <ol className="list">{rows.map(x => <li key={x.design}><div className="row between"><strong>{x.design}</strong><Badge tone="warn">Unmade: φ {fmt(x.phi_interpolated, 3)} interpolated</Badge></div>
+          <ol className="list">{rows.map(x => <li key={x.design}><div className="row between"><strong>{sci(x.design)}</strong><Badge tone="warn">Unmade: φ {fmt(x.phi_interpolated, 3)} interpolated</Badge></div>
             <div className="small muted mono">variance reduction {fmt(x.variance_reduction_pct, 1)}% · per unit cost {fmt(x.per_cost, 1)}</div></li>)}</ol>
           <p className="xs faint" style={{ margin: 0 }}>Variance reduction says where the model is least certain, not where spreading is best. Hyperparameters are fixed at the exported values.</p>
           <RunLink id={r.runId} />

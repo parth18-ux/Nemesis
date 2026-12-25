@@ -8,6 +8,7 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 code, kbd, .mono { font-family: var(--font-mono); font-size: .92em; }
 code { background: var(--bg-sunken); border: 1px solid var(--line); padding: 0 4px; border-radius: 4px; }
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
+#main:focus-visible { box-shadow: none; } /* focused by script after navigation, not a control */
 ::selection { background: var(--accent); color: var(--accent-ink); }
 img { max-width: 100%; display: block; }
 sub, sup { line-height: 0; }

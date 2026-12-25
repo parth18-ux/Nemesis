@@ -19,7 +19,7 @@ const num = (x: unknown) => typeof x === 'number' ? sig(x, 4) : String(x ?? '–
 export function summary(r: Run): string {
   if (r.status !== 'done' || r.result == null) return r.status === 'failed' ? (r.error ?? 'failed').split('\n')[0] : '';
   switch (r.kind) {
-    case 'predict': case 'wettability': case 'cfd': return `β_max ${fmt((r.result as Prediction).beta_max, 3)}`;
+    case 'predict': case 'wettability': case 'cfd': return `βmax ${fmt((r.result as Prediction).beta_max, 3)}`;
     case 'curve': return `${(r.result as CurvePoint[]).length} speeds`;
     case 'compare': return `${(r.result as unknown[]).length} models`;
     case 'rank': return `best ${(r.result as RankRow[])[0]?.surface}`;
@@ -75,7 +75,7 @@ function CompareRuns({ runs, onClear }: { runs: Run[]; onClear: () => void }) {
   return (
     <Panel title={`Comparing ${runs.length} runs`} sub="Rows that differ are highlighted" actions={<button className="btn sm" onClick={onClear}>Clear</button>} flush>
       <div className="table-wrap"><table className="tbl"><thead><tr><th />{runs.map(r => <th key={r.id} className="num">{r.id}</th>)}</tr></thead><tbody>
-        {row('β_max', p.map(x => fmt(x.beta_max, 3)))}
+        {row('βmax', p.map(x => fmt(x.beta_max, 3)))}
         {row('90% interval', p.map(x => `${fmt(intervalOf(x).lower, 3)} to ${fmt(intervalOf(x).upper, 3)}`))}
         {row('Model', runs.map(modelOf))}
         {row('In domain', p.map(x => withinDomain(x) ? 'yes' : 'no'))}
@@ -102,7 +102,7 @@ function Opened({ id, onClose }: { id: string; onClose: () => void }) {
       <button className="btn sm ghost" onClick={onClose}>Close</button></>}>
       <div className="stack">
         <Segmented label="View" value={view} onChange={setView} options={[['result', 'Result'], ['raw', 'Raw record']]} />
-        {view === 'raw' ? <pre className="code">{JSON.stringify(d, null, 2)}</pre> : <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
+        {view === 'raw' ? <pre className="code">{JSON.stringify(d, null, 2)}</pre> : <div className="grid fit wide">
           <div><h3 className="small muted">Inputs</h3><KV rows={Object.entries(d.params).map(([k, v]) => [k, typeof v === 'object' ? JSON.stringify(v) : num(v)])} /></div>
           <div style={{ minWidth: 0 }}><Body run={d} /></div>
         </div>}
@@ -119,10 +119,10 @@ function Body({ run: r }: { run: Run }) {
   switch (r.kind) {
     case 'predict': return <PredictionView p={r.result as Prediction} modelKey={(r.params.model as ModelKey) ?? 'baseline'} />;
     case 'wettability': return <PredictionView p={r.result as DI3Prediction} modelKey="wettability" />;
-    case 'curve': { const c = r.result as CurvePoint[]; return <XYChart ariaLabel="Stored velocity curve" xLabel="V (m/s)" yLabel="β_max" bands={[{ id: 'b', points: c.map(x => [x.V, x.lower, x.upper]) }]} lines={[{ id: 'l', points: c.map(x => [x.V, x.beta_max]) }]} /> }
-    case 'compare': return table(['Model', 'β_max', '90% interval'], (r.result as (V21Prediction & { model: string })[]).map(x => [MODEL_LABEL[x.model] ?? x.model, fmt(x.beta_max, 3), iv(intervalOf(x))]));
-    case 'rank': return table(['Surface', 'β_max', '90% interval'], (r.result as RankRow[]).map(x => [x.surface, fmt(x.beta_max, 3), iv(x.interval90)]));
-    case 'inverse': return table(['Surface', 'V m/s', 'β_max', 'Target'], (r.result as InverseRow[]).map(x => [x.surface, fmt(x.V, 3), fmt(x.beta_max, 3), x.reached ? 'reached' : 'closest']));
+    case 'curve': { const c = r.result as CurvePoint[]; return <XYChart ariaLabel="Stored velocity curve" xLabel="V (m/s)" yLabel="βmax" bands={[{ id: 'b', points: c.map(x => [x.V, x.lower, x.upper]) }]} lines={[{ id: 'l', points: c.map(x => [x.V, x.beta_max]) }]} /> }
+    case 'compare': return table(['Model', 'βmax', '90% interval'], (r.result as (V21Prediction & { model: string })[]).map(x => [MODEL_LABEL[x.model] ?? x.model, fmt(x.beta_max, 3), iv(intervalOf(x))]));
+    case 'rank': return table(['Surface', 'βmax', '90% interval'], (r.result as RankRow[]).map(x => [x.surface, fmt(x.beta_max, 3), iv(x.interval90)]));
+    case 'inverse': return table(['Surface', 'V m/s', 'βmax', 'Target'], (r.result as InverseRow[]).map(x => [x.surface, fmt(x.V, 3), fmt(x.beta_max, 3), x.reached ? 'reached' : 'closest']));
     case 'design': return table(['Family', 'Spacing µm', 'β per fluid', 'Status'], (r.result as DesignRow[]).map(x => [x.depth_family, fmt(x.spacing_um, 0), x.beta_per_fluid.map(b => fmt(b, 2)).join(' / '), x.note]));
     case 'recommend': return table(['Design', 'Variance reduction', 'Per cost'], (r.result as RecommendRow[]).map(x => [x.design, `${fmt(x.variance_reduction_pct, 1)}%`, fmt(x.per_cost, 1)]));
     case 'sem': { const x = r.result as SemResult; return <div className="stack"><KV rows={[['φ', `${fmt(x.phi, 3)} ± ${fmt(x.phi_sd, 3)}`], ['Pixel size', `${fmt(x.um_per_px, 4)} µm/px`], ['Pitch', x.pitch_um === null ? 'not measured' : `${fmt(x.pitch_um, 1)} µm`], ['Track width', x.width_um === null ? 'not measured' : `${fmt(x.width_um, 1)} µm`]]} /><Alert tone="warn">{x.warning}</Alert></div> }

@@ -78,7 +78,7 @@ function Moze() {
   return (
     <Panel title="Može et al. (2025) impacts" sub="GET /api/data · filtered, sorted and paged on the API"
       actions={<button className="btn sm" onClick={exportAll} disabled={!total || exporting === 'Exporting…'}><Icon name="download" size={14} />{exporting ?? `CSV (${total})`}</button>} flush>
-      <div className="panel-b fields" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
+      <div className="panel-b fields fit">
         <SelectField label="Surface" value={f.surface} onChange={surface => set({ surface })}><option value="">All surfaces</option>{Object.keys(surf.data ?? {}).map(n => <option key={n}>{n}</option>)}</SelectField>
         <SelectField label="Fluid" value={f.glycerol} onChange={glycerol => set({ glycerol })}><option value="">All fluids</option>{GLY.map(g => <option key={g} value={g}>{glyLabel(g)}</option>)}</SelectField>
         <SelectField label="Split" value={f.split} onChange={split => set({ split })}><option value="">Both</option><option value="textured">Textured (training)</option><option value="REF-H">Smooth plate REF-H (never trained)</option></SelectField>
@@ -92,7 +92,7 @@ function Moze() {
       {d.data && <div style={{ opacity: d.loading ? .55 : 1 }}>
         <div className="table-wrap"><table className="tbl"><caption className="sr-only">Može et al. impacts</caption>
           <thead><tr>{COLS.moze.map(c => <th key={c.key} className={c.num ? 'num' : undefined}>{c.label}</th>)}</tr></thead>
-          <tbody>{d.data.rows.map(r => <tr key={r.row_id as number}>{COLS.moze.map(c => <td key={c.key} className={c.num ? 'num' : undefined}>{cell(r[c.key], c, r)}</td>)}</tr>)}</tbody>
+          <tbody>{d.data.rows.map(r => <tr key={`${r.split}${r.row_id}`}>{COLS.moze.map(c => <td key={c.key} className={c.num ? 'num' : undefined}>{cell(r[c.key], c, r)}</td>)}</tr>)}</tbody>
         </table></div>
         {!d.data.rows.length && <Empty>No impacts match these filters.</Empty>}
         <Pager page={f.page} pages={Math.max(1, Math.ceil(total / per))} total={total} pageSize={per} onPage={page => setF(x => ({ ...x, page }))} />
@@ -115,7 +115,7 @@ function Whole({ name }: { name: Exclude<DatasetName, 'moze'> }) {
     <div className="stack">
       <Panel title={d.data ? `${d.data.source}` : 'Loading'} sub={`GET /api/data/${name}`} flush
         actions={<button className="btn sm" disabled={!rows.length} onClick={() => download(`${name}_filtered.csv`, toCsv(rows))}><Icon name="download" size={14} />CSV ({rows.length})</button>}>
-        <div className="panel-b fields" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
+        <div className="panel-b fields fit">
           {surfaces.length > 0 && <SelectField label="Surface" value={surface} onChange={setSurface}><option value="">All</option>{surfaces.map(s => <option key={s}>{s}</option>)}</SelectField>}
           {glys.length > 0 && <SelectField label="Glycerol family" value={gly} onChange={setGly}><option value="">All</option>{glys.map(g => <option key={g} value={g}>{glyLabel(g)}</option>)}</SelectField>}
           <div className="field"><label htmlFor="q">Search</label><input id="q" className="input" value={text} onChange={e => setText(e.target.value)} placeholder="any value, e.g. ethanol" /></div>
@@ -132,7 +132,7 @@ function Whole({ name }: { name: Exclude<DatasetName, 'moze'> }) {
         </Panel>
       )}
       {d.data && name === 'cfd' && rows.length > 0 && (
-        <Panel title="Simulated β_max against We" sub="Simulation only · never mixed with measurements">
+        <Panel title="Simulated βmax against We" sub="Simulation only · never mixed with measurements">
           <XYChart ariaLabel="Simulated beta max against Weber number" xLabel="We" yLabel="β simulated" logX
             points={rows.map(r => ({ x: r.We as number, y: r.beta_cfd as number, r: 3.5, color: 'var(--sim)', label: `θ ${r.theta}°` }))} />
         </Panel>

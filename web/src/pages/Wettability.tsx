@@ -39,7 +39,7 @@ export default function Wettability() {
             <div className="row"><EvidenceBadge level="experimental" /><Badge tone="muted" plain>POST /api/wettability/predict</Badge></div>
             <FluidFields s={s} set={set} fluids={fluids} />
             <fieldset className="fields"><legend>Substrate</legend>
-              <NumberField label="Advancing contact angle θ_adv" unit="°" value={theta} onChange={setTheta} step={1} max={180}
+              <NumberField label="Advancing contact angle θadv" unit="°" value={theta} onChange={setTheta} step={1} max={180}
                 hint="Of water on the substrate. For other liquids the training data used the surface's water angle." />
               <input type="range" min={10} max={175} value={Number.isFinite(theta) ? theta : 110} onChange={e => setTheta(Number(e.target.value))} aria-label="Advancing contact angle slider" />
             </fieldset>
@@ -49,7 +49,7 @@ export default function Wettability() {
           </div>
         </form>
         <div className="stack">
-          <Panel title="Result" sub="β_max on a smooth substrate">
+          <Panel title="Result" sub="βmax on a smooth substrate">
             {w.error && <ErrorBox error={w.error} what="Wettability prediction" />}
             {!p && !w.busy && !w.error && <Empty>Set the contact angle and impact, then press Predict.</Empty>}
             {w.busy && !p && <Loading lines={4} />}
@@ -60,7 +60,7 @@ export default function Wettability() {
                   <div className="stat"><div className="k">Physics part: Pasandideh-Fard energy balance</div><div className="v">{fmt(p.physics.beta_pasandideh_fard, 3)}</div>
                     <div className="s">The GP learns the log ratio between the measurement and this value.</div></div></div></div>
                 <div className="panel" style={{ boxShadow: 'none' }}><div className="panel-b">
-                  <div className="stat"><div className="k">Learned correction (β / β_PF)</div><div className="v">{fmt(p.beta_max / (p.physics.beta_pasandideh_fard ?? NaN), 3)}</div>
+                  <div className="stat"><div className="k">Learned correction (β / βPF)</div><div className="v">{fmt(p.beta_max / (p.physics.beta_pasandideh_fard ?? NaN), 3)}</div>
                     <div className="s">1 would mean the energy balance alone is right.</div></div></div></div>
               </div>
             </div>}

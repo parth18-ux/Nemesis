@@ -1,6 +1,13 @@
 export const fmt = (x: number | null | undefined, d = 3) =>
   x === null || x === undefined || !Number.isFinite(x) ? '–' : x.toFixed(d);
 
+/** Signed difference; a value that rounds to zero carries no sign. */
+export const signed = (x: number, d = 3) => { const t = Math.abs(x).toFixed(d); return +t === 0 ? t : `${x > 0 ? '+' : '−'}${t}` };
+
+/** API prose uses code-style names (beta_max, theta_adv, um); show the symbols. */
+const SYMBOLS: [RegExp, string][] = [[/\bbeta_max\b/g, 'βmax'], [/\btheta_(adv|e|rec|s)\b/g, 'θ$1'], [/\bcos theta\b/g, 'cos θ'], [/\bln beta\b/g, 'ln β'], [/\bV_tex\b/g, 'Vtex'], [/(\d) ?um\b/g, '$1 µm'], [/\blambda\b/g, 'λ']];
+export const sci = (s: string) => SYMBOLS.reduce((t, [a, b]) => t.replace(a, b), s);
+
 /** Significant-figure formatting for dimensionless groups (Re 3055, We 47.5, Oh 0.00226). */
 export function sig(x: number | null | undefined, n = 3) {
   if (x === null || x === undefined || !Number.isFinite(x)) return '–';

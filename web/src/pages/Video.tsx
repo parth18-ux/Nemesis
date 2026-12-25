@@ -71,11 +71,11 @@ export default function Video() {
             {!m && !busy && !err && <Empty>Choose a video, or try the test video.</Empty>}
             {m && <div className="stack">
               <div className="grid g3">
-                {([['β_max', m.beta_max, 3, '', truth?.beta_max], ['D₀', m.D0_mm, 3, 'mm', truth?.D0_mm], ['V', m.V, 3, 'm/s', truth?.V]] as const).map(([k, v, d, u, t]) =>
+                {([['βmax', m.beta_max, 3, '', truth?.beta_max], ['D₀', m.D0_mm, 3, 'mm', truth?.D0_mm], ['V', m.V, 3, 'm/s', truth?.V]] as const).map(([k, v, d, u, t]) =>
                   <div className="stat" key={k}><div className="k">{k}</div><div className="v" data-testid={`video-${k}`}>{fmt(v, d)}{u && <small>{u}</small>}</div>{t !== undefined && <div className="s">known answer {t}</div>}</div>)}
               </div>
               <XYChart ariaLabel="Measured spreading diameter over time" xLabel="Time after contact (ms)" yLabel="D (mm)" height={240} lines={[{ id: 'd', points: m.series.map((q: { t_ms: number; D_mm: number }) => [q.t_ms, q.D_mm] as [number, number]) }]} />
-              <KV rows={[['Frames', String(m.frames)], ['Contact frame', String(m.contact)], ['Substrate row', `${Math.round((m.baseline ?? 0) / (clip?.scale ?? 1))} px`], ['Time of β_max', `${fmt(m.t_max_ms, 2)} ms`]]} />
+              <KV rows={[['Frames', String(m.frames)], ['Contact frame', String(m.contact)], ['Substrate row', `${Math.round((m.baseline ?? 0) / (clip?.scale ?? 1))} px`], ['Time of βmax', `${fmt(m.t_max_ms, 2)} ms`]]} />
               {truth && <p className="xs faint" style={{ margin: 0 }}>This clip is synthetic, made to test the measurement. {truth.note}.</p>}
               <button className="btn primary" disabled={pred.busy} onClick={() => pred.run({ D_mm: m.D0_mm, V: m.V, ...toSI(s), surface, model: 'baseline' })}>{pred.busy ? 'Predicting' : 'Compare with the baseline prediction'}</button>
             </div>}

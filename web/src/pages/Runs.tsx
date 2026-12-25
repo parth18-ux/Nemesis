@@ -9,7 +9,7 @@ import { MODEL_LABEL } from '../features/fluids';
 import { saveImpact } from '../features/impact';
 import { PredictionView } from '../features/PredictionView';
 import { useQuery } from '../hooks/useApi';
-import { download, fmt, sig, when } from '../utils/format';
+import { download, fmt, sci, sig, when } from '../utils/format';
 import { JobBadge, JobView } from './Cfd';
 
 const KIND: Record<RunKind, string> = { predict: 'Prediction', curve: 'Velocity curve', wettability: 'Wettability', compare: 'Model comparison', rank: 'Surface ranking', design: 'Design search', inverse: 'Spread to surface', recommend: 'Next experiment', sem: 'SEM measurement', cfd: 'Simulation' };
@@ -25,7 +25,7 @@ export function summary(r: Run): string {
     case 'rank': return `best ${(r.result as RankRow[])[0]?.surface}`;
     case 'inverse': { const b = (r.result as InverseRow[])[0]; return b?.reached ? `${b.surface} at ${fmt(b.V, 2)} m/s` : 'target not reached' }
     case 'design': { const b = (r.result as DesignRow[])[0]; return b ? `best ${b.depth_family}, ${fmt(b.spacing_um, 0)} µm` : '' }
-    case 'recommend': return (r.result as RecommendRow[])[0]?.design ?? '';
+    case 'recommend': return sci((r.result as RecommendRow[])[0]?.design ?? '');
     case 'sem': return `φ ${fmt((r.result as SemResult).phi, 3)}`;
   }
 }
@@ -124,7 +124,7 @@ function Body({ run: r }: { run: Run }) {
     case 'rank': return table(['Surface', 'βmax', '90% interval'], (r.result as RankRow[]).map(x => [x.surface, fmt(x.beta_max, 3), iv(x.interval90)]));
     case 'inverse': return table(['Surface', 'V m/s', 'βmax', 'Target'], (r.result as InverseRow[]).map(x => [x.surface, fmt(x.V, 3), fmt(x.beta_max, 3), x.reached ? 'reached' : 'closest']));
     case 'design': return table(['Family', 'Spacing µm', 'β per fluid', 'Status'], (r.result as DesignRow[]).map(x => [x.depth_family, fmt(x.spacing_um, 0), x.beta_per_fluid.map(b => fmt(b, 2)).join(' / '), x.note]));
-    case 'recommend': return table(['Design', 'Variance reduction', 'Per cost'], (r.result as RecommendRow[]).map(x => [x.design, `${fmt(x.variance_reduction_pct, 1)}%`, fmt(x.per_cost, 1)]));
+    case 'recommend': return table(['Design', 'Variance reduction', 'Per cost'], (r.result as RecommendRow[]).map(x => [sci(x.design), `${fmt(x.variance_reduction_pct, 1)}%`, fmt(x.per_cost, 1)]));
     case 'sem': { const x = r.result as SemResult; return <div className="stack"><KV rows={[['φ', `${fmt(x.phi, 3)} ± ${fmt(x.phi_sd, 3)}`], ['Pixel size', `${fmt(x.um_per_px, 4)} µm/px`], ['Pitch', x.pitch_um === null ? 'not measured' : `${fmt(x.pitch_um, 1)} µm`], ['Track width', x.width_um === null ? 'not measured' : `${fmt(x.width_um, 1)} µm`]]} /><Alert tone="warn">{x.warning}</Alert></div> }
   }
 }

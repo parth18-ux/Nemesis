@@ -1,0 +1,1 @@
+{"status":"ok","version":"3.0.0","models":{"unified":"3.0.0","reliability":"3.0.0","wettability":"3.0.0"},"services":{"cfd":{"available":false,"reason":"CFD solver not built in this deployment (python -m di3.cli cfd-build on a local install)"},"runs":{"storage":"local","note":"run history is kept in a local SQLite file"},"uploads":{"max_bytes":31457280,"note":"local API limit"}}}

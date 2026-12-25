@@ -35,26 +35,27 @@ export function toApiError(e: unknown): ApiError {
 
 export interface Action<A extends unknown[], T> {
   run: (...args: A) => Promise<Result<T> | undefined>;
-  data?: T; runId?: string; error?: ApiError; busy: boolean; reset: () => void;
+  /** `args` are the inputs that produced `data`: label results with these, never with the live form state. */
+  data?: T; args?: A; runId?: string; error?: ApiError; busy: boolean; reset: () => void;
 }
 
 /** A user-triggered request (prediction, measurement, job). A new call cancels the one in flight, so the answer on
  *  screen always matches the latest inputs; callers disable their submit button while busy to avoid duplicate runs. */
 export function useAction<A extends unknown[], T>(fn: (signal: AbortSignal, ...args: A) => Promise<Result<T>>): Action<A, T> {
-  const [s, set] = useState<{ data?: T; runId?: string; error?: ApiError; busy: boolean }>({ busy: false });
+  const [s, set] = useState<{ data?: T; args?: A; runId?: string; error?: ApiError; busy: boolean }>({ busy: false });
   const ctl = useRef<AbortController | null>(null);
   const fnRef = useRef(fn); fnRef.current = fn;
   useEffect(() => () => ctl.current?.abort(), []);
   const run = useCallback(async (...args: A) => {
     ctl.current?.abort(); const c = new AbortController(); ctl.current = c;
-    set(p => ({ data: p.data, runId: p.runId, busy: true }));
+    set(p => ({ data: p.data, args: p.args, runId: p.runId, busy: true }));
     try {
       const r = await fnRef.current(c.signal, ...args);
-      if (ctl.current === c) set({ data: r.data, runId: r.runId, busy: false });
+      if (ctl.current === c) set({ data: r.data, args, runId: r.runId, busy: false });
       return r;
     } catch (e) {
       if (isAbort(e)) return undefined;
-      if (ctl.current === c) set(p => ({ data: p.data, error: toApiError(e), busy: false }));
+      if (ctl.current === c) set({ error: toApiError(e), busy: false });
       return undefined;
     }
   }, []);

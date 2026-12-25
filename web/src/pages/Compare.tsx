@@ -21,10 +21,10 @@ export default function Compare() {
   const errors = [...impactErrors(s, 'baseline'), ...(custom ? ['custom surfaces differ between the v2.1 and DI3 models; compare on a named surface'] : []),
     ...(models.length ? [] : ['choose at least one model'])];
   const cmp = useAction((signal, b: ImpactIn & { models: ModelKey[] }) => api.compare(b, { signal }));
-  const [asked, setAsked] = useState<ModelKey[]>([]);
+  const asked = cmp.args?.[0].models ?? [];
   const submit = (e: React.FormEvent) => {
     e.preventDefault(); if (errors.length || cmp.busy) return;
-    const b = toImpact(s, 'baseline'); delete b.model; setAsked(models); cmp.run({ ...b, models });
+    const b = toImpact(s, 'baseline'); delete b.model; cmp.run({ ...b, models });
   };
   const rows = cmp.data ?? [];
   const base = rows.find(r => r.model === 'baseline');

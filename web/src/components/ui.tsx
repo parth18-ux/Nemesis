@@ -88,7 +88,7 @@ export function NumberField({ id, label, unit, value, onChange, limit, hint, ste
   const err = blankOk ? null : limit ? check(value, limit) : !Number.isFinite(value) ? 'enter a number' : null;
   return (
     <div className="field">
-      <label htmlFor={fid}><span>{label}</span>{(unit ?? limit?.unit) && <span className="unit">{unit ?? limit?.unit}</span>}</label>
+      <label htmlFor={fid}><span>{label}</span>{' '}{(unit ?? limit?.unit) && <span className="unit">{unit ?? limit?.unit}</span>}</label>
       <input id={fid} className="input" type="number" inputMode="decimal" value={shown} step={step ?? limit?.step ?? 'any'} min={min} max={max ?? limit?.max}
         disabled={disabled} aria-invalid={!!err} aria-describedby={err || hint ? `${fid}-d` : undefined}
         onChange={e => { setText(e.target.value); onChange(e.target.value === '' ? NaN : Number(e.target.value)) }}

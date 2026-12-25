@@ -42,20 +42,21 @@ export function parseError(status: number, body: unknown, requestId?: string): A
 }
 
 export async function request<T>(path: string, o: Opts = {}): Promise<Result<T>> {
-  const timeout = AbortSignal.timeout(o.timeoutMs ?? DEFAULT_TIMEOUT);
-  const signal = o.signal ? AbortSignal.any([o.signal, timeout]) : timeout;
-  const init: RequestInit = { method: o.method ?? (o.json !== undefined || o.form ? 'POST' : 'GET'), signal, headers: { accept: 'application/json' } };
+  // one controller for both reasons to stop (AbortSignal.any is missing in Safari before 17.4)
+  const ctl = new AbortController(), cancel = () => ctl.abort(), ms = o.timeoutMs ?? DEFAULT_TIMEOUT;
+  let late = false; const timer = setTimeout(() => { late = true; ctl.abort() }, ms);
+  if (o.signal?.aborted) cancel(); else o.signal?.addEventListener('abort', cancel, { once: true });
+  const init: RequestInit = { method: o.method ?? (o.json !== undefined || o.form ? 'POST' : 'GET'), signal: ctl.signal, headers: { accept: 'application/json' } };
   if (o.json !== undefined) { init.body = JSON.stringify(o.json); (init.headers as Record<string, string>)['content-type'] = 'application/json' }
   if (o.form) init.body = o.form;
-  let res: Response;
-  try { res = await fetch(url(path, o.query), init) }
+  let res: Response, text: string;
+  try { res = await fetch(url(path, o.query), init); text = await res.text() }
   catch (e) {
     if (o.signal?.aborted) throw e; // superseded by a newer request: callers ignore AbortError
-    if (timeout.aborted) throw new ApiError(0, `no answer within ${Math.round((o.timeoutMs ?? DEFAULT_TIMEOUT) / 1000)} s (the server may be starting up; try again)`);
+    if (late) throw new ApiError(0, `no answer within ${Math.round(ms / 1000)} s (the server may be starting up; try again)`);
     throw new ApiError(0, 'could not reach the API (network error or server offline)');
-  }
+  } finally { clearTimeout(timer); o.signal?.removeEventListener('abort', cancel) }
   const requestId = res.headers.get('x-request-id') ?? undefined, runId = res.headers.get('x-run-id') ?? undefined;
-  const text = await res.text();
   let body: unknown = null;
   try { body = text ? JSON.parse(text) : null } catch { if (res.ok) throw new ApiError(res.status, 'the API answered with something that is not JSON', [], requestId) }
   if (!res.ok) throw parseError(res.status, body, requestId);

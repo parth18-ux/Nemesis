@@ -5,6 +5,7 @@ h1, h2, h3, h4 { font-family: var(--font-cond); font-weight: 600; letter-spacing
 h1 { font-size: var(--fs-2xl); } h2 { font-size: var(--fs-xl); } h3 { font-size: var(--fs-lg); } h4 { font-size: var(--fs-md); }
 p { margin: 0 0 var(--sp-3); }
 a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+.prose a, .alert a, p a:not(.btn), .empty a { text-decoration: underline; text-underline-offset: 2px; }
 code, kbd, .mono { font-family: var(--font-mono); font-size: .92em; }
 code { background: var(--bg-sunken); border: 1px solid var(--line); padding: 0 4px; border-radius: 4px; }
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }

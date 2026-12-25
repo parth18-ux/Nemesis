@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { api } from '../api/client';
 import type { DesignRow, RankRow, RecommendRow } from '../api/types';
 import { IntervalRows, Legend, XYChart } from '../charts/charts';
-import { Alert, Badge, Empty, ErrorBox, Loading, NumberField, PageHead, Panel, Provenance, RunLink, Segmented, SelectField, Tabs } from '../components/ui';
+import { Alert, Badge, Empty, ErrorBox, Loading, NumberField, PageHead, Panel, Provenance, RunLink, Segmented, Tabs } from '../components/ui';
 import { toSI } from '../features/fluids';
 import { FluidFields, impactErrors, useImpact, useReference } from '../features/impact';
 import { ReliabilityBadge } from '../features/PredictionView';
@@ -14,7 +14,8 @@ type Obj = 'max' | 'min' | 'target';
 type Tab = 'rank' | 'inverse' | 'design' | 'recommend' | 'catalogue';
 
 export default function Design() {
-  const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(location.search).get('tab') as Tab) || 'rank');
+  const [q, setQ] = useSearchParams(); const t = q.get('tab') as Tab;
+  const tab: Tab = ['rank', 'inverse', 'design', 'recommend', 'catalogue'].includes(t) ? t : 'rank', setTab = (tab: Tab) => setQ({ tab }, { replace: true });
   return (
     <>
       <PageHead eyebrow="Surfaces" title="Surface engineering and design">
@@ -40,12 +41,14 @@ function Objective({ obj, setObj, target, setTarget }: { obj: Obj; setObj: (o: O
   );
 }
 
+const targetError = (obj: Obj, t: number) => obj === 'target' && !(t > 0 && t <= 10) ? ['target βmax must be above 0 and at most 10'] : [];
+
 function Rank() {
   const { fluids } = useReference();
   const [s, set] = useImpact();
   const [obj, setObj] = useState<Obj>('max'); const [target, setTarget] = useState(2.4);
   const r = useAction((signal, b: Parameters<typeof api.rank>[0]) => api.rank(b, { signal }));
-  const errors = impactErrors({ ...s, surface: 'D200' }, 'unified_laan');
+  const errors = [...impactErrors({ ...s, surface: 'D200' }, 'unified_laan'), ...targetError(obj, target)];
   const submit = (e: React.FormEvent) => { e.preventDefault(); if (!errors.length && !r.busy) r.run({ D_mm: s.D_mm, V: s.V, ...toSI(s), objective: obj, target: obj === 'target' ? target : 0 }) };
   const rows: RankRow[] = r.data ?? [];
   return (
@@ -67,7 +70,7 @@ function Rank() {
         {rows.length > 0 && <div className="stack" style={{ opacity: r.busy ? .55 : 1 }}>
           <IntervalRows ariaLabel="Surfaces ranked by predicted beta max" xLabel="βmax (90% interval)"
             rows={rows.map((x, i) => ({ label: `${i + 1}. ${x.surface}`, value: x.beta_max, lo: x.interval90.lower, hi: x.interval90.upper, tone: x.reliability === 'within_validated_domain' ? 'var(--accent)' : 'var(--warn)' }))}
-            refLine={obj === 'target' ? { x: target, label: 'target' } : undefined} />
+            refLine={r.args?.[0].objective === 'target' ? { x: r.args[0].target, label: 'target' } : undefined} />
           <Legend items={[{ label: 'Within validated domain', color: 'var(--accent)' }, { label: 'Outside validated domain', color: 'var(--warn)' }]} />
           <p className="xs faint" style={{ margin: 0 }}>Neighbouring surfaces often overlap within their intervals: the order between them is not a measured difference.</p>
           <RunLink id={r.runId} />
@@ -123,11 +126,11 @@ function DesignSearch() {
   const [show, setShow] = useState<'all' | 'fabricated'>('all');
   const d = useAction((signal, b: Parameters<typeof api.design>[0]) => api.design(b, { signal }));
   const chosen = list.length ? list : fluids.slice(0, 1).map((f, i) => ({ ...f, key: i }));
-  const errors = [...(chosen.length ? [] : ['add at least one fluid']), ...(chosen.length > 10 ? ['at most 10 fluids'] : []),
+  const errors = [...targetError(obj, target), ...(chosen.length ? [] : ['add at least one fluid']), ...(chosen.length > 10 ? ['at most 10 fluids'] : []),
     ...(V > 0 && V <= 20 ? [] : ['V must be above 0 and at most 20 m/s']), ...(D > 0 && D <= 20 ? [] : ['D₀ must be above 0 and at most 20 mm'])];
   const submit = (e: React.FormEvent) => { e.preventDefault(); if (!errors.length && !d.busy) d.run({ fluids: chosen.map(f => toSI(f)), V, D_mm: D, objective: obj, target: obj === 'target' ? target : 0, robust }) };
   const rows: DesignRow[] = (d.data ?? []).filter(x => show === 'all' || x.note === 'fabricated spacing');
-  const best = rows[0];
+  const best = rows[0], q = d.args?.[0];
   return (
     <div className="split">
       <form className="panel" onSubmit={submit}><div className="panel-b stack">
@@ -159,9 +162,10 @@ function DesignSearch() {
               <p>{best.note === 'fabricated spacing' ? 'This spacing was fabricated and measured.' : 'Unmade design: its plateau fraction is interpolated, not measured. Predictions for it are not experimentally validated.'}
                 {best.outside_validated_domain ? ' At least one fluid is outside the validated domain.' : ''}</p>
             </Alert>
-            <XYChart ariaLabel="Design score against spacing for each depth family" xLabel="Spacing (µm, log scale)" yLabel={robust ? 'Worst-fluid βmax' : 'Mean βmax'} logX height={260}
-              lines={['D', 'S'].map((g, i) => ({ id: g, color: i ? 'var(--series-2)' : 'var(--accent)', points: (d.data ?? []).filter(x => x.depth_family === g).sort((a, b) => a.spacing_um - b.spacing_um).map(x => [x.spacing_um, scoreToBeta(x, obj, target)] as [number, number]) }))}
-              points={(d.data ?? []).filter(x => x.note === 'fabricated spacing').map(x => ({ x: x.spacing_um, y: scoreToBeta(x, obj, target), r: 4, color: x.depth_family === 'D' ? 'var(--accent)' : 'var(--series-2)', label: 'fabricated' }))} />
+            {/* the API scores β (min), −β (max) or |β − target| */}
+            <XYChart ariaLabel="Design score against spacing for each depth family" xLabel="Spacing (µm, log scale)" yLabel={q?.objective === 'target' ? 'Largest distance to target βmax' : q?.robust ? 'Worst-fluid βmax' : 'Mean βmax'} logX height={260}
+              lines={['D', 'S'].map((g, i) => ({ id: g, color: i ? 'var(--series-2)' : 'var(--accent)', points: (d.data ?? []).filter(x => x.depth_family === g).sort((a, b) => a.spacing_um - b.spacing_um).map(x => [x.spacing_um, x.score * (q?.objective === 'max' ? -1 : 1)] as [number, number]) }))}
+              points={(d.data ?? []).filter(x => x.note === 'fabricated spacing').map(x => ({ x: x.spacing_um, y: x.score * (q?.objective === 'max' ? -1 : 1), r: 4, color: x.depth_family === 'D' ? 'var(--accent)' : 'var(--series-2)', label: 'fabricated' }))} />
             <Legend items={[{ label: 'D family, 25 µm', color: 'var(--accent)' }, { label: 'S family, 6 µm', color: 'var(--series-2)' }, { label: 'dots = fabricated spacings', color: 'var(--fg-muted)' }]} />
             <RunLink id={d.runId} />
           </div>}
@@ -181,13 +185,6 @@ function DesignSearch() {
       </div>
     </div>
   );
-}
-
-/** The API's score is β (min), −β (max) or |β − target|; plot β-like values so the axis reads naturally. */
-function scoreToBeta(x: DesignRow, obj: Obj, target: number) {
-  if (obj === 'max') return -x.score;
-  if (obj === 'min') return x.score;
-  return target + x.score;
 }
 
 function CustomFluid({ onAdd }: { onAdd: (f: F) => void }) {
@@ -254,7 +251,7 @@ function Catalogue() {
             <Legend items={[{ label: 'D: 25 µm deep', color: 'var(--accent)' }, { label: 'S: 6 µm deep', color: 'var(--series-2)' }]} />
           </>}
         </Panel>
-        <Panel title={`Surface ${sel}`} actions={<SelectField label="" value={sel} onChange={setSel}>{names.map(n => <option key={n}>{n}</option>)}</SelectField>}>
+        <Panel title={`Surface ${sel}`} actions={<select className="input" aria-label="Surface" style={{ width: 'auto' }} value={sel} onChange={e => setSel(e.target.value)}>{names.map(n => <option key={n}>{n}</option>)}</select>}>
           <img src={`/sem/${sel}_43.jpg`} alt={`SEM image of ${sel} at 43 times magnification`} style={{ borderRadius: 6, border: '1px solid var(--line)', marginBottom: 12 }} loading="lazy" />
           {x && <div className="stack" style={{ gap: 6 }}>
             <div className="mono small">φ = {fmt(x.phi, 3)} ± {fmt(x.phi_sd, 3)} · depth {x.depth_um} µm</div>

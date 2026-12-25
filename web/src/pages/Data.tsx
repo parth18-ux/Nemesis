@@ -53,7 +53,7 @@ export default function Data() {
         <p>Source: {info.source}. {info.note}.</p>
         {info.settings && <p className="mono xs">Settings: {Object.entries(info.settings).map(([k, v]) => `${k} ${v}`).join(' · ')}</p>}
       </Alert>}
-      <div style={{ marginTop: 16 }}>{tab === 'moze' ? <Moze /> : <Whole name={tab} />}</div>
+      <div style={{ marginTop: 16 }}>{tab === 'moze' ? <Moze /> : <Whole key={tab} name={tab} />}</div>
     </>
   );
 }

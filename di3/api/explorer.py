@@ -11,7 +11,9 @@ DATASETS = {
     'panjan': {'kind': 'measured', 'source': 'Panjan et al. 2026, Mendeley 10.17632/z3kdfnkjx2.1 (CC BY)', 'note': '13 substrates with water contact angles (external)'},
     'loso': {'kind': 'predicted (held out)', 'source': f'experiments/{DEPLOYED}',
              'note': 'leave one surface out predictions of the unified model; REF-H is a stress test never seen in training'},
-    'cfd': {'kind': 'simulated', 'source': 'experiments/p4_cfd/cfd_runs.csv', 'note': 'Basilisk axisymmetric VOF, level 8, static contact angle'},
+    'cfd': {'kind': 'simulated', 'source': 'experiments/p4_cfd/cfd_runs.csv', 'note': 'Basilisk axisymmetric VOF, level 8, static contact angle',
+            # settings fixed in cfd/sweep.py (keep in step if the sweep is rerun)
+            'settings': {'D_mm': 2.384, 'level': 8, 't_end': 4, 'contact_angle': 'static', 'gravity': True, 'wall': 'smooth'}},
 }
 COLS = {'moze': ['row_id', 'surface', 'gly', 'D', 'V', 'rho', 'mu', 'sigma', 'Re', 'We', 'phi', 'texvol', 'beta'],
         'panjan': ['surface', 'fluid', 'gly', 'D', 'V', 'rho', 'mu', 'sigma', 'Re', 'We', 'theta', 'theta_static', 'beta']}

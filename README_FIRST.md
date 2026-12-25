@@ -1,8 +1,6 @@
 # Droplet Intelligence: latest code (v2.1)
 
 - package_v2.1/  the full Python package: models, tests, results, web predictor, SEM CNN
-- paper_build/   scripts that build the paper figures and document
-- poster_build/  scripts that built the A0 posters
 - web_extras/    standalone web page and the older Streamlit dashboard
 
 The five trained Cholesky factor files (package_v2.1/models/*.L.bin, 9 MB each) are in the

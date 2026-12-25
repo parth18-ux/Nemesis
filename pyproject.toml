@@ -21,7 +21,7 @@ include = ["di3*"]
 
 [tool.ruff]
 line-length = 180
-extend-exclude = ["package_v2.1", "third_party", "talk", "paper", "poster_build", "paper_build", "web_extras"]
+extend-exclude = ["package_v2.1", "third_party", "talk", "web_extras"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B", "I"]

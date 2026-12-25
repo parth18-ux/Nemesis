@@ -1,5 +1,5 @@
 # Release tags: verification (21 Dec 2026)
-The Nemesis remote has no tags. Tags cannot be pushed from the Claude environment, so Parth creates them on GitHub.
+The Nemesis remote has no tags. Parth creates them on GitHub.
 
 ## v2.1-frozen
 * The original frozen commit is 2855a7a "Import Droplet Intelligence v2.1 as received (code + weights), unmodified", tag

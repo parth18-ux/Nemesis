@@ -14,7 +14,7 @@ from pydantic import ValidationError
 from .. import EXP, V21, __version__, jobs, registry
 from . import design as dz
 from . import explorer
-from .schemas import CFDIn, CompareIn, CurveIn, DesignIn, ImpactIn, ModelsIn, PredictIn, RecommendIn, WettabilityIn
+from .schemas import CFDIn, CompareIn, CurveIn, DesignIn, ImpactIn, InverseIn, ModelsIn, PredictIn, RecommendIn, WettabilityIn
 from .service import Service
 
 structlog.configure(processors=[structlog.contextvars.merge_contextvars, structlog.processors.add_log_level,
@@ -168,6 +168,11 @@ def rank(p: CompareIn, response: Response):
 def design(p: DesignIn, response: Response):
     return stored('design', p.model_dump(), dz.design(svc(), p), response)
 
+@app.post('/api/inverse')
+def inverse(p: InverseIn, response: Response):
+    """Target spread in, measured surface and speed out (frozen v2.1 baseline)."""
+    return stored('inverse', p.model_dump(), dz.inverse(v21(), p), response)
+
 @app.post('/api/recommend')
 def recommend(p: RecommendIn, response: Response):
     return stored('recommend', p.model_dump(), dz.recommend(svc(), p), response)
@@ -258,7 +263,7 @@ def cfd_list():
     return jobs.recent('cfd')
 
 @app.get('/api/runs')
-def runs(kind: Literal['predict', 'curve', 'wettability', 'compare', 'rank', 'design', 'recommend', 'sem', 'cfd'] | None = None,
+def runs(kind: Literal['predict', 'curve', 'wettability', 'compare', 'rank', 'design', 'inverse', 'recommend', 'sem', 'cfd'] | None = None,
          limit: Annotated[int, Query(ge=1, le=500)] = 50):
     return jobs.recent(kind, limit)
 

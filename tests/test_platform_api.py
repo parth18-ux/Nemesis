@@ -40,3 +40,17 @@ def test_sem_mask_returned_but_not_stored(c):
     r = c.post('/api/sem/measure', files={'file': ('x.png', png.getvalue())}, data={'um_per_px': '1.16', 'mask': 'true'})
     j = r.json(); assert r.status_code == 200 and j['mask_png'].startswith('data:image/png;base64,') and j['image_px'] == [256, 256]
     assert 'mask_png' not in c.get(f"/api/runs/{r.headers['x-run-id']}").json()['result']
+
+def test_inverse_reaches_target_with_real_predictions(c):
+    f = {k: W[k] for k in ('rho', 'mu', 'sigma', 'D_mm')}
+    r = c.post('/api/inverse', json=f | {'target': 2.4}); rows = r.json()
+    assert r.status_code == 200 and len(rows) == 12 and 'REF-H' not in [x['surface'] for x in rows]
+    best = rows[0]; assert best['reached'] and best['beta_max'] == pytest.approx(2.4, abs=.02)
+    one = c.post('/api/predict', json=W | {'V': best['V'], 'surface': best['surface']}).json()
+    assert one['beta_max'] == best['beta_max'] and one['interval'] == best['interval']
+    assert len(c.post('/api/inverse', json=f | {'target': 2.4, 'include_refh': True}).json()) == 13
+
+def test_inverse_unreachable_target_is_said(c):
+    f = {k: W[k] for k in ('rho', 'mu', 'sigma', 'D_mm')}
+    assert not any(x['reached'] for x in c.post('/api/inverse', json=f | {'target': 9}).json())
+    assert c.post('/api/inverse', json=f | {'target': .5}).status_code == 422

@@ -2,7 +2,7 @@
 // failure cases. Needs `npm run build`, the repo venv and Playwright (global install is fine):
 //   npm run e2e            all journeys
 //   npm run e2e -- sem     only journeys whose name contains "sem"
-//   E2E_URL=https://…      run against a deployment instead of starting a server
+//   E2E_URL=https://…      run against a deployment instead of starting a server (a Vercel share link works too)
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 const here = dirname(fileURLToPath(import.meta.url)), repo = join(here, '../..');
 const axe = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const only = process.argv.slice(2).filter(a => !a.startsWith('--')), port = 8031;
-const base = process.env.E2E_URL ?? `http://127.0.0.1:${port}`;
+const target = new URL(process.env.E2E_URL ?? `http://127.0.0.1:${port}`), base = target.origin;
 
 let server, tmp;
 if (!process.env.E2E_URL) {
@@ -24,7 +24,11 @@ if (!process.env.E2E_URL) {
   server = spawn(join(repo, 'venv/bin/python'), ['-m', 'uvicorn', 'di3.api.app:app', '--port', String(port), '--log-level', 'warning'], { cwd: repo, env: { ...process.env, DI3_VAR: tmp }, stdio: ['ignore', 'ignore', 'inherit'] });
   for (let i = 0; ; i++) { try { if ((await fetch(`${base}/api/health`)).ok) break } catch { /* starting */ } if (i > 120) throw Error('API did not start'); await new Promise(r => setTimeout(r, 500)) }
 }
-const post = (path, body) => fetch(base + '/api' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+const browser = await chromium.launch(process.env.E2E_URL && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
+// one visit first: a share link of a protected preview sets the cookie that every later request needs
+const door = await browser.newContext(); await (await door.newPage()).goto(target.href); const storageState = await door.storageState();
+const get = async path => (await door.request.get(base + '/api' + path)).json();
+const post = (path, body) => door.request.post(base + '/api' + path, { data: body });
 const water = { D_mm: 2.4, V: 1.2, rho: 997.2375, mu: 0.000943923, sigma: 0.07246 };
 const PAGES = ['/', '/predict', '/compare', '/wettability', '/design', '/design?tab=inverse', '/design?tab=design', '/design?tab=recommend', '/design?tab=catalogue', '/sem', '/data', '/research', '/research?tab=studies', '/research?tab=methods', '/phenomena', '/cfd', '/video', '/runs'];
 const button = (p, name) => p.getByRole('button', { name }).first();
@@ -87,7 +91,7 @@ const T = {
   },
   async 'data: filter, page and export'(p) {
     await p.goto(base + '/data'); await p.getByLabel('Surface').selectOption('D200'); await p.getByLabel('Fluid').selectOption('0');
-    const n = (await (await fetch(base + '/api/data?surface=D200&glycerol=0&per_page=1')).json()).total; await p.getByRole('button', { name: `CSV (${n})` }).waitFor();
+    const n = (await get('/data?surface=D200&glycerol=0&per_page=1')).total; await p.getByRole('button', { name: `CSV (${n})` }).waitFor();
     const [d] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: `CSV (${n})` }).click()]);
     assert.equal(readFileSync(await d.path(), 'utf8').trim().split('\n').length, n + 1);
     await p.getByRole('button', { name: /CFD sweep/ }).click(); await p.getByText('Simulated data').waitFor(); await p.getByRole('img', { name: /Simulated beta max/ }).waitFor();
@@ -101,10 +105,10 @@ const T = {
     await p.getByLabel('Fluid behaviour').selectOption('newtonian'); await button(p, 'Check').click(); await p.getByText(/^Accepted/).waitFor();
   },
   async 'cfd: says when no solver is installed and shows the saved sweep'(p) {
-    const { services } = await (await fetch(base + '/api/health')).json(); await p.goto(base + '/cfd'); await p.getByTestId('cfd-beta').waitFor(); await p.getByText('Precomputed simulation').waitFor();
+    const { services } = await get('/health'); await p.goto(base + '/cfd'); await p.getByTestId('cfd-beta').waitFor(); await p.getByText('Precomputed simulation').waitFor();
     if (services.cfd.available) return console.log('    (a solver is installed here: the unavailable state was not exercised)');
     await p.getByText('Live simulation is not available on this server').waitFor(); assert.ok(await button(p, 'Solver not installed here').isDisabled());
-    assert.equal((await post('/cfd/jobs', { ...water, theta: 160 })).status, 503);
+    assert.equal((await post('/cfd/jobs', { ...water, theta: 160 })).status(), 503);
   },
   async 'runs: compare two predictions, open a missing one'(p) {
     for (const V of ['0.8', '1.4']) { await p.goto(base + '/predict'); await p.getByLabel(/^V /).fill(V); await predict(p) }
@@ -138,11 +142,10 @@ const T = {
   }])),
 };
 
-const browser = await chromium.launch();
 const todo = Object.entries(T).filter(([n]) => !only.length || only.some(o => n.includes(o))); let failed = 0;
 async function worker() {
   for (let t; (t = todo.shift());) {
-    const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 }, acceptDownloads: true }), p = await ctx.newPage(), start = Date.now(), errs = [];
+    const ctx = await browser.newContext({ storageState, viewport: { width: 1360, height: 900 }, acceptDownloads: true }), p = await ctx.newPage(), start = Date.now(), errs = [];
     p.setDefaultTimeout(20000); p.on('pageerror', e => errs.push(e.message));
     try { await t[1](p); assert.deepEqual(errs, [], 'uncaught page errors'); console.log(`ok   ${t[0]} (${Date.now() - start} ms)`) }
     catch (e) { failed++; console.log(`FAIL ${t[0]}\n     ${String(e.message).split('\n').slice(0, 60).join('\n     ')}`) }

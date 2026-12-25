@@ -29,3 +29,13 @@ def test_loso_reproduces_summary(c):
     for key, sel in (('loso', lambda r: r['surface'] != 'REF-H'), ('refh_nominal', lambda r: r['surface'] == 'REF-H')):
         e = np.array([r['beta_pred'] - r['beta'] for r in rows if sel(r)])
         assert np.sqrt((e ** 2).mean()) == pytest.approx(s[key]['rmse'], rel=1e-9)
+
+def test_cfd_saved_runs_carry_sweep_settings():
+    import re
+
+    from di3 import ROOT
+    from di3.api.explorer import DATASETS
+    src = (ROOT / 'cfd' / 'sweep.py').read_text()
+    D, LEVEL = float(re.search(r'D, G = ([\d.e-]+)', src).group(1)), int(re.search(r'\], (\d+)\n', src).group(1))
+    st = DATASETS['cfd']['settings']
+    assert st['D_mm'] == round(D * 1e3, 3) and st['level'] == LEVEL

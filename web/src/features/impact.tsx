@@ -90,7 +90,7 @@ export function ImpactFields({ s, set, support }: { s: ImpactState; set: (p: Par
     <fieldset className="fields">
       <legend>Impact</legend>
       <div className="field">
-        <label htmlFor="v-slider"><span>{LIMITS.V.label}</span><span className="unit">{sig(s.V, 3)} m/s</span></label>
+        <label htmlFor="v-slider"><span>{LIMITS.V.label}</span>{' '}<span className="unit">{sig(s.V, 3)} m/s</span></label>
         <input id="v-slider" type="range" min={0.3} max={2.5} step={0.01} value={Number.isFinite(s.V) ? s.V : 1} onChange={e => set({ V: Number(e.target.value) })} />
       </div>
       <div className="fields two">

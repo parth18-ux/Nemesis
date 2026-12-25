@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
+from di3 import ROOT
 from di3.api.app import app
 
 W = {'D_mm': 2.4, 'V': 1.2, 'rho': 997., 'mu': 0.00094, 'sigma': 0.0725}
@@ -54,3 +55,19 @@ def test_inverse_unreachable_target_is_said(c):
     f = {k: W[k] for k in ('rho', 'mu', 'sigma', 'D_mm')}
     assert not any(x['reached'] for x in c.post('/api/inverse', json=f | {'target': 9}).json())
     assert c.post('/api/inverse', json=f | {'target': .5}).status_code == 422
+
+@pytest.mark.parametrize('scale', [{'um_per_px': '0.0001'}, {'um_per_px': '1000'}, {'magnification': '1000000'}, {'um_per_px': '1.16', 'spacing_um': '10000'}])
+def test_sem_extreme_scales_answer_without_a_crash(c, scale):
+    I = (np.random.default_rng(0).random((128, 128)) * 255).astype(np.uint8); png = io.BytesIO(); Image.fromarray(I).save(png, 'PNG')
+    r = c.post('/api/sem/measure', files={'file': ('x.png', png.getvalue())}, data=scale | {'mask': 'true'})
+    assert r.status_code in (200, 422), r.text
+
+def test_sem_refuses_a_small_file_with_too_many_pixels(c):
+    png = io.BytesIO(); Image.new('1', (9000, 9000)).save(png, 'PNG'); assert len(png.getvalue()) < 100_000
+    r = c.post('/api/sem/measure', files={'file': ('bomb.png', png.getvalue())}, data={'um_per_px': '1'})
+    assert r.status_code == 422 and 'million pixels' in r.json()['detail']
+
+def test_client_routes_and_missing_files(c):
+    if not (ROOT / 'web/dist/index.html').exists(): pytest.skip('web app not built')
+    assert '<div id="root">' in c.get('/predict').text and c.get('/data').status_code == 200
+    assert c.get('/assets/nope.js').status_code == 404 and c.get('/api/nope').status_code == 404

@@ -83,7 +83,10 @@ function ServerMeasure() {
     if (f.size > maxBytes) { setFileErr(`This file is ${(f.size / 1048576).toFixed(1)} MB; this server accepts up to ${(maxBytes / 1048576).toFixed(1)} MB. ${health.data?.services?.uploads.note ?? ''}`); return }
     setFile(f); if (preset) { setCrop(preset.crop); setMode('mag'); setMag(preset.mag) }
   };
-  const sample = async (n: string) => { const b = await fetch(`/samples/${n}.png`).then(r => r.blob()); pick(new File([b], `${n}.png`, { type: 'image/png' }), { crop: 2048 - 1880, mag: 43 }) };
+  const sample = async (n: string) => { 
+    try { const r = await fetch(`/samples/${n}.png`); if (!r.ok) throw Error(); pick(new File([await r.blob()], `${n}.png`, { type: 'image/png' }), { crop: 2048 - 1880, mag: 43 }) }
+    catch { setFileErr('The sample image could not be loaded.') }
+  };
 
   const h = img.d?.height ?? 0;
   const errors = [

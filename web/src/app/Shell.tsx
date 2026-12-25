@@ -1,8 +1,8 @@
-import { Suspense, useEffect, useState, type ReactNode } from 'react';
+import { Component, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { api } from '../api/client';
 import { Icon, Logo } from '../components/Icon';
-import { Badge, Loading } from '../components/ui';
+import { Alert, Badge, Loading } from '../components/ui';
 import { useQuery } from '../hooks/useApi';
 import { NAV } from './nav';
 
@@ -17,6 +17,17 @@ export function ApiStatus() {
   if (h.loading) return <Badge tone="muted">API: checking</Badge>;
   if (h.error) return <Badge tone="bad" title={h.error.message}>API offline</Badge>;
   return <Badge tone="ok" title={`Models ${Object.entries(h.data?.models ?? {}).map(([k, v]) => `${k} ${v}`).join(', ')}`}>API {h.data?.version}</Badge>;
+}
+
+/** One broken page (or a page file replaced by a new deployment) must not blank the whole app. */
+class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    return this.state.failed
+      ? <Alert tone="bad" title="This page could not be shown"><p>A new version may have been published. <button className="btn sm" onClick={() => location.reload()}>Reload</button></p></Alert>
+      : this.props.children;
+  }
 }
 
 export function Shell() {
@@ -57,7 +68,7 @@ export function Shell() {
           <button className="btn ghost sm" onClick={toggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}><Icon name={theme === 'dark' ? 'sun' : 'moon'} /></button>
         </header>
         <main id="main" tabIndex={-1} className="content">
-          <Suspense fallback={<Loading label="Loading page" />}><Outlet /></Suspense>
+          <PageBoundary key={loc.pathname}><Suspense fallback={<Loading label="Loading page" />}><Outlet /></Suspense></PageBoundary>
         </main>
         <footer className="foot">
           <span>Nemesis · Droplet Intelligence. Every number on these pages comes from the API, a result file or a model card.</span>

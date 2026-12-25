@@ -202,6 +202,7 @@ def dataset(name: Literal['moze', 'panjan', 'loso', 'cfd'], surface: str | None 
     return {'dataset': name, **explorer.DATASETS[name], 'rows': explorer.rows(name, svc().q, surface, gly)}
 
 MAX_UPLOAD = 30 * 1024 * 1024
+MAX_PIXELS = 40_000_000  # a small file can hold a huge image; the dataset SEM images have 5 million
 HOSTED_BODY = int(4.5 * 1024 * 1024)  # Vercel function request body limit
 
 def mask_png(I, um_per_px):
@@ -217,9 +218,9 @@ def mask_png(I, um_per_px):
     b = io.BytesIO(); im.save(b, 'PNG'); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
 
 @app.post('/api/sem/measure')
-async def sem_measure(file: Annotated[UploadFile, File()], response: Response, magnification: Annotated[float | None, Form(gt=0, le=1e6)] = None,
-                      um_per_px: Annotated[float | None, Form(gt=0, le=1e3)] = None, spacing_um: Annotated[float | None, Form(gt=0, le=1e4)] = None,
-                      crop_bottom_px: Annotated[int, Form(ge=0, le=5000)] = 0, mask: Annotated[bool, Form()] = False):
+def sem_measure(file: Annotated[UploadFile, File()], response: Response, magnification: Annotated[float | None, Form(gt=0, le=1e6)] = None,
+                um_per_px: Annotated[float | None, Form(gt=0, le=1e3)] = None, spacing_um: Annotated[float | None, Form(gt=0, le=1e4)] = None,
+                crop_bottom_px: Annotated[int, Form(ge=0, le=5000)] = 0, mask: Annotated[bool, Form()] = False):
     import io
 
     import numpy as np
@@ -228,10 +229,11 @@ async def sem_measure(file: Annotated[UploadFile, File()], response: Response, m
     from ..sem_measure import measure_image, um_per_px_from_mag
     if (magnification is None) == (um_per_px is None):
         raise HTTPException(422, 'give exactly one of magnification or um_per_px')
-    data = await file.read(MAX_UPLOAD + 1)
+    data = file.file.read(MAX_UPLOAD + 1)
     if len(data) > MAX_UPLOAD: raise HTTPException(413, 'file larger than 30 MB')
     try:
-        with Image.open(io.BytesIO(data)) as im:  # PIL raises DecompressionBombError past ~179 Mpx
+        with Image.open(io.BytesIO(data)) as im:  # reads only the header; pixels are decoded by convert
+            if im.width * im.height > MAX_PIXELS: raise HTTPException(422, f'image has more than {MAX_PIXELS // 10**6} million pixels')
             I = np.asarray(im.convert('L'), dtype=float)
     except (UnidentifiedImageError, Image.DecompressionBombError, OSError):
         raise HTTPException(422, 'not a readable image (tif, png or jpg)') from None

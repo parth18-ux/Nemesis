@@ -18,17 +18,17 @@ export default function Predict() {
   const errors = impactErrors(s, model);
   const pred = useAction((signal, b: ImpactIn) => api.predict(b, { signal }));
   const curve = useAction((signal, b: ImpactIn & { V_min: number; V_max: number; n: number }) => api.curve(b, { signal }));
-  const [asked, setAsked] = useState<{ body: ImpactIn; model: ModelKey } | null>(null);
+  const asked = pred.args && { body: pred.args[0], model: pred.args[0].model! };
   const support = release?.support;
   const stale = asked && JSON.stringify(asked.body) !== JSON.stringify(toImpact(s, model));
 
   const submit = async (e?: React.FormEvent) => {
     e?.preventDefault(); if (errors.length || pred.busy) return;
-    const body = toImpact(s, model); setAsked({ body, model });
+    const body = toImpact(s, model); curve.reset();
     const r = await pred.run(body);
     if (!r) return;
     const [lo, hi] = support?.V ?? [0.484, 1.711];
-    if (s.surface === 'custom' && model !== 'unified_laan') { curve.reset(); return } // the curve endpoint takes named surfaces for v2.1 models
+    if (s.surface === 'custom' && model !== 'unified_laan') return // the curve endpoint takes named surfaces for v2.1 models
     curve.run({ ...body, V_min: Math.min(lo, s.V * 0.9), V_max: Math.max(hi, s.V * 1.1), n: 40 });
   };
 
@@ -75,7 +75,7 @@ export default function Predict() {
   );
 }
 
-function CurvePanel({ pts, busy, error, runId, asked, p, skipped }: { pts?: CurvePoint[]; busy: boolean; error?: import('../api/client').ApiError; runId?: string; asked: { body: ImpactIn; model: ModelKey } | null; p?: Prediction; skipped: boolean }) {
+function CurvePanel({ pts, busy, error, runId, asked, p, skipped }: { pts?: CurvePoint[]; busy: boolean; error?: import('../api/client').ApiError; runId?: string; asked?: { body: ImpactIn; model: ModelKey }; p?: Prediction; skipped: boolean }) {
   const outside = pts?.filter(x => !x.within) ?? [];
   return (
     <Panel title="βmax against impact velocity" sub="POST /api/predict/curve · same fluid, surface and model; only V varies">

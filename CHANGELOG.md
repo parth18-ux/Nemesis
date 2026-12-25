@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 (December 2026)
+Web platform, rebuilt. The frozen v2.1 package, the model bundles and every prediction are unchanged.
+- `web/` was a single page of plain JavaScript, although the README called it React and TypeScript. It is now React 19 with strict TypeScript: twelve pages with their own addresses, one typed API client, dark and light themes, phone layout.
+- The browser no longer carries the v2.1 model weights or copies of the result files. The API serves both.
+- API additions: `POST /api/inverse` (target spread to measured surface and speed, frozen baseline), `model` on `/api/predict/curve`, `services` in `/api/health` (solver, run storage, upload limit), optional `mask` on `/api/sem/measure`, a 40 million pixel limit on SEM images, and page addresses that work when opened directly.
+- The fluid identification card shows the deployed model (experiments/b5_inverse, `beta`) next to the Laan formula alone.
+- Tests: component tests, browser journeys on the real API, WCAG A and AA checks, and API tests in tests/test_platform_api.py.
+- Known limits: run history on Vercel is temporary, live CFD needs a local install, SEM uploads on Vercel are limited to 4.4 MB.
+
 ## 3.0.0 (December 2026)
 App (PRs #1 to #5): v2.1 dark site as the 3.0 front end; FastAPI backend; Wettability, Design, CFD jobs and Uncertainty sections; deployed on Vercel.
 

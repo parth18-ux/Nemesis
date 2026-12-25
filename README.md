@@ -13,9 +13,8 @@ Central workspace for Parth Sharma's Droplet Intelligence project (Thapar Instit
 | `package_v2.1/` | Frozen v2.1 release (code and data; weights are not in git) |
 | `data_external/` | Processed public datasets with SOURCE.md files (raw videos and SEM TIFFs are not in git) |
 | `cfd/`, `third_party/` | Basilisk impact case and vendored Basilisk source (simulated data, labelled as such) |
-| `paper/`, `talk/`, `reports/` | Paper sources, talk deck sources, reports |
+| `talk/`, `reports/` | Talk deck sources, reports |
 | `tests/`, `tests_v3/`, `web/src/test`, `web/e2e` | pytest, Vitest and browser tests |
-| `graphify-out/` | Code knowledge graph |
 
 ## Run locally
 ```bash

@@ -21,11 +21,8 @@ const P: Record<string, string> = {
   sun: 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6L4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z',
   moon: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
   download: 'M12 3v12M7 10l5 5 5-5M4 21h16',
-  arrow: 'M5 12h14M13 6l6 6-6 6',
   refresh: 'M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6',
   upload: 'M12 21V9M7 14l5-5 5 5M4 3h16',
-  close: 'M6 6l12 12M18 6L6 18',
-  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
 };
 
 export function Icon({ name, size = 16, title }: { name: keyof typeof P | string; size?: number; title?: string }) {

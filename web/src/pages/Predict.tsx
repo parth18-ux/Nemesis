@@ -78,14 +78,14 @@ export default function Predict() {
 function CurvePanel({ pts, busy, error, runId, asked, p, skipped }: { pts?: CurvePoint[]; busy: boolean; error?: import('../api/client').ApiError; runId?: string; asked: { body: ImpactIn; model: ModelKey } | null; p?: Prediction; skipped: boolean }) {
   const outside = pts?.filter(x => !x.within) ?? [];
   return (
-    <Panel title="β_max against impact velocity" sub="POST /api/predict/curve · same fluid, surface and model; only V varies">
+    <Panel title="βmax against impact velocity" sub="POST /api/predict/curve · same fluid, surface and model; only V varies">
       {skipped && <Alert tone="info">The curve endpoint takes named surfaces for the v2.1 models. Choose the Unified + Laan model for a custom surface curve.</Alert>}
       {error && <ErrorBox error={error} what="Velocity curve" />}
       {!pts && !busy && !error && !skipped && <Empty>The curve appears after a prediction.</Empty>}
       {busy && !pts && <Loading label="Computing the curve" lines={3} />}
       {pts && pts.length > 0 && asked && (
         <div className="stack" style={{ opacity: busy ? .55 : 1 }}>
-          <XYChart ariaLabel="Predicted maximum spreading ratio against impact velocity with 90% interval" xLabel="Impact velocity V (m/s)" yLabel="β_max"
+          <XYChart ariaLabel="Predicted maximum spreading ratio against impact velocity with 90% interval" xLabel="Impact velocity V (m/s)" yLabel="βmax"
             bands={[{ id: 'b', points: pts.map(x => [x.V, x.lower, x.upper]) }]}
             lines={[{ id: 'm', points: pts.map(x => [x.V, x.beta_max]) }]}
             points={[

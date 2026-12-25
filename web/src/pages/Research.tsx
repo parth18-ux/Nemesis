@@ -5,7 +5,7 @@ import { Bars, IntervalRows } from '../charts/charts';
 import { Tex } from '../components/Tex';
 import { Alert, Badge, ErrorBox, EvidenceBadge, levelFromStatus, Loading, PageHead, Panel, Provenance, Stat, Tabs } from '../components/ui';
 import { useQuery } from '../hooks/useApi';
-import { fmt, pct, sig } from '../utils/format';
+import { fmt, pct, sci, sig } from '../utils/format';
 
 type Tab = 'methods' | 'evidence' | 'studies';
 /* eslint-disable @typescript-eslint/no-explicit-any -- result files have one shape each, read only through R below */
@@ -68,8 +68,8 @@ function Evidence() {
         </Panel>
         <Panel title="DI3 unified model" sub="Laan mean plus Gaussian process">
           {models.error && <ErrorBox error={models.error} what="Model cards" />}{!u && models.loading && <Loading lines={4} />}
-          {u && <div className="stack"><div className="grid g3"><Stat k="RMSE, unseen surface" v={fmt(u.loso.rmse, 4)} /><Stat k="Worst surface" v={fmt(u.loso.worst_rmse, 4)} s={u.loso.worst_surface} /><Stat k="90% coverage" v={pct(u.loso.coverage90, 1)} s="before per-fluid calibration" /></div>
-            <Alert tone="warn" title="Limitations from the model card"><ul>{models.data!.unified.limitations.map(l => <li key={l}>{l}</li>)}</ul></Alert>
+          {u && <div className="stack"><div className="grid g3"><Stat k="RMSE, unseen surface" v={fmt(u.loso.rmse, 4)} /><Stat k="Worst surface" v={fmt(u.loso.worst_rmse, 4)} s={u.loso.worst_surface} /><Stat k="90% coverage" v={pct(u.loso.coverage90, 1)} s="on held-out surfaces" /></div>
+            <Alert tone="warn" title="Limitations from the model card"><ul>{models.data!.unified.limitations.map(l => <li key={l}>{sci(l)}</li>)}</ul></Alert>
             {rel?.ood && <p className="small muted" style={{ margin: 0 }}>The reliability model separates the smooth plate from textured surfaces with AUROC {fmt(rel.ood.refh_vs_textured_auroc.gp_sd, 2)}. It cannot tell which single impacts will miss (AUROC {fmt(rel.ood.miss_detection_auroc.gp_sd, 2)}, where 0.5 is chance).</p>}
             <Provenance><code>/api/models</code></Provenance></div>}
         </Panel>
@@ -95,8 +95,8 @@ function Studies() {
         <p className="xs faint">RMSE in β units on {d.splits.LOFFO.laanA_th_only.n} impacts (Panjan et al.).</p></>}</R></Study>
       <Study title="Which fluid was it?" k="inverse"><R name="b5_inverse">{d => <>
         <p className="small muted">Given the measured spread on a surface the model never saw, name the fluid out of five.</p>
-        <div className="grid g3"><Stat k="Named correctly" v={pct(d.beta_laan.accuracy, 0)} s={ci(d.beta_laan.acc_ci95_surface_bootstrap)} /><Stat k="Off by one at most" v={pct(d.beta_laan.within_one_class, 0)} /><Stat k="Chance" v={pct(d.chance, 0)} /></div>
-        <p className="xs faint" style={{ marginTop: 8 }}>Uses the Laan mean, with the spread as the only observation.</p></>}</R></Study>
+        <div className="grid g3"><Stat k="Named correctly" v={pct(d.beta.accuracy, 0)} s={ci(d.beta.acc_ci95_surface_bootstrap)} /><Stat k="Laan formula alone" v={pct(d.beta_laan.accuracy, 0)} s="same drops" /><Stat k="Chance" v={pct(d.chance, 0)} /></div>
+        <p className="xs faint" style={{ marginTop: 8 }}>Uses the DI3 unified model, with the spread as the only observation. {pct(d.beta.within_one_class, 1)} are the right fluid or its neighbour.</p></>}</R></Study>
       <Study title="Splash speed" k="splash"><R name="b6_splash">{d => <>
         <p className="small muted">Error in the splash threshold speed for liquids left out of the fit, {d.n} thresholds.</p>
         <Bars ariaLabel="Splash speed error by model" rows={[['gp', 'Gaussian process'], ['mundo_fit', 'Mundo, refitted'], ['ridge', 'Ridge'], ['mundo_pub', 'Mundo, published']].map(([m, l], i) => ({ label: l, value: d.leave_one_fluid_out[m].rmse_m_s, highlight: !i }))} format={v => `${fmt(v, 2)} m/s`} />
@@ -127,7 +127,7 @@ function Studies() {
 
 function Methods() {
   const reg = useQuery('phenomena', s => api.phenomena({ signal: s }));
-  const lim = (k: string) => reg.data?.phenomena.find(p => p.key === k)?.limits;
+  const lim = (k: string) => { const t = reg.data?.phenomena.find(p => p.key === k)?.limits; return t && sci(t) };
   const S: [string, string, ReactNode][] = [
     ['physics', 'Physics of droplet impact', <><p>A falling drop carries kinetic energy. On impact it spreads into a thin sheet until viscosity has dissipated that energy or surface tension has stored it, and then it recoils. The widest point, divided by the initial diameter, is the maximum spreading ratio.</p><Tex label="beta max equals D max over D zero">{'\\beta_{max} = \\frac{D_{max}}{D_0}'}</Tex></>],
     ['groups', 'Dimensionless quantities', <><p>Re compares inertia with viscosity, We compares inertia with surface tension, and Oh combines the two without the speed.</p><Tex label="Reynolds, Weber and Ohnesorge numbers">{'Re = \\frac{\\rho V D_0}{\\mu}, \\qquad We = \\frac{\\rho V^2 D_0}{\\sigma}, \\qquad Oh = \\frac{\\sqrt{We}}{Re}'}</Tex><p>Laan et al. (2014) join the viscous and capillary limits with one impact number P and one constant A.</p><Tex label="Laan spreading formula">{'\\beta_{max} = Re^{1/5}\\,\\frac{P^{1/2}}{A + P^{1/2}}, \\qquad P = We\\,Re^{-2/5}'}</Tex></>],

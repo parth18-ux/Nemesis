@@ -24,12 +24,17 @@ export function Shell() {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   useEffect(() => { setOpen(false); document.getElementById('main')?.focus({ preventScroll: true }); window.scrollTo(0, 0) }, [loc.pathname]);
-  const current = NAV.flatMap(g => g.items).find(i => i.to === loc.pathname) ?? NAV[0].items[0];
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    addEventListener('keydown', esc); return () => removeEventListener('keydown', esc);
+  }, [open]);
+  const current = NAV.flatMap(g => g.items).find(i => i.to === loc.pathname) ?? { label: 'Page not found', group: 'Nemesis' };
   useEffect(() => { document.title = `${current.label} · Nemesis` }, [current.label]);
   return (
     <div className="shell">
       <a className="skip" href="#main">Skip to content</a>
-      <nav className={`nav${open ? ' open' : ''}`} aria-label="Main">
+      <nav className={`nav${open ? ' open' : ''}`} aria-label="Main" onClick={() => setOpen(false)}>
         <NavLink to="/" className="brand" end><Logo /><div><b>Nemesis</b><span>Droplet Intelligence 3.0</span></div></NavLink>
         {NAV.map(g => (
           <div className="nav-group" key={g.title}>
@@ -47,7 +52,7 @@ export function Shell() {
       <div className="main">
         <header className="topbar">
           <button className="btn ghost menu-btn" aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}><Icon name="menu" size={18} /></button>
-          <span className="crumb">{current.group} / <strong style={{ color: 'var(--fg)' }}>{current.label}</strong></span>
+          <span className="crumb"><span className="crumb-group">{current.group} / </span><strong style={{ color: 'var(--fg)' }}>{current.label}</strong></span>
           <span className="spacer" />
           <button className="btn ghost sm" onClick={toggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}><Icon name={theme === 'dark' ? 'sun' : 'moon'} /></button>
         </header>

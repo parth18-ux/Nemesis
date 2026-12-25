@@ -131,9 +131,9 @@ function ServerMeasure() {
           {!file && <Empty>No image yet.</Empty>}
           {img.url && img.d && (
             <div className="grid g2">
-              <figure style={{ margin: 0, position: 'relative' }}>
+              <figure style={{ margin: 0 }}><div style={{ position: 'relative' }}>
                 <img src={img.url} alt="Uploaded SEM image" style={{ borderRadius: 6, width: '100%' }} />
-                {crop > 0 && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: `${Math.min(100, crop / img.d.height * 100)}%`, background: 'repeating-linear-gradient(45deg, rgba(240,127,127,.45) 0 6px, rgba(240,127,127,.15) 6px 12px)', borderTop: '2px solid var(--bad)', borderRadius: '0 0 6px 6px' }} />}
+                {crop > 0 && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: `${Math.min(100, crop / img.d.height * 100)}%`, background: 'repeating-linear-gradient(45deg, rgba(240,127,127,.45) 0 6px, rgba(240,127,127,.15) 6px 12px)', borderTop: '2px solid var(--bad)', borderRadius: '0 0 6px 6px' }} />}</div>
                 <figcaption className="xs faint">Input</figcaption>
               </figure>
               <figure style={{ margin: 0 }}>
@@ -222,7 +222,7 @@ function BrowserReader() {
           {!p && !out.error && <Empty>Choose an image and read it.</Empty>}
           {p && out.phi !== undefined && <div className="stack">
             <div className="row" style={{ gap: 28, alignItems: 'flex-end' }}>
-              <div><div className="stat"><div className="k">Predicted β_max</div></div><div className="hero-number">{fmt(p.beta, 3)}</div></div>
+              <div><div className="stat"><div className="k">Predicted βmax</div></div><div className="hero-number">{fmt(p.beta, 3)}</div></div>
               <div className="stat"><div className="k">90% interval</div><div className="v" style={{ fontSize: 'var(--fs-lg)' }}>{fmt(p.lo, 3)} to {fmt(p.hi, 3)}</div></div>
               <div className="stat"><div className="k">φ from image</div><div className="v" style={{ fontSize: 'var(--fs-lg)' }}>{fmt(out.phi, 3)}</div></div>
             </div>

@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { ApiError } from '../api/client';
 import { check, type Limit } from '../features/fluids';
@@ -114,11 +114,13 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 }
 
 export function Tabs<T extends string>({ value, options, onChange, label }: { value: T; options: [T, string][]; onChange: (v: T) => void; label: string }) {
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => { bar.current?.querySelector('[aria-selected=true]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }) }, [value]);
   return (
-    <div className="tabs" role="tablist" aria-label={label}
+    <div ref={bar} className="tabs" role="tablist" aria-label={label}
       onKeyDown={e => {
         const i = options.findIndex(o => o[0] === value), n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (n) { e.preventDefault(); onChange(options[(i + n + options.length) % options.length][0]) }
+        if (n) { e.preventDefault(); const next = (i + n + options.length) % options.length; onChange(options[next][0]); (e.currentTarget.children[next] as HTMLElement).focus() }
       }}>
       {options.map(([v, t]) => <button key={v} role="tab" type="button" aria-selected={v === value} tabIndex={v === value ? 0 : -1} onClick={() => onChange(v)}>{t}</button>)}
     </div>

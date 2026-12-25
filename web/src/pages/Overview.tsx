@@ -6,7 +6,7 @@ import { Icon } from '../components/Icon';
 import { Alert, Badge, Empty, ErrorBox, EvidenceBadge, levelFromStatus, Loading, PageHead, Panel, Provenance, Stat } from '../components/ui';
 import { MODEL_EVIDENCE, MODEL_LABEL } from '../features/fluids';
 import { useQuery } from '../hooks/useApi';
-import { ago, fmt, pct } from '../utils/format';
+import { ago, fmt, pct, sci } from '../utils/format';
 import { summary } from './Runs';
 
 const TOOLS = ['/predict', '/compare', '/design', '/sem', '/data', '/research'];
@@ -46,6 +46,7 @@ export default function Overview() {
       <div className="grid g3">{TOOLS.map(t => { const i = items.find(x => x.to === t)!; return <Link key={t} to={t} className="tile"><h3><Icon name={i.icon} />{i.label}</h3><p>{i.blurb}</p></Link> })}</div>
 
       <div className="grid g2" style={{ marginTop: 24, alignItems: 'start' }}>
+        <div className="stack">
         <Panel title="Service status" sub="GET /api/health" flush>
           {health.loading && <div className="panel-b"><Loading label="Waking the server" lines={4} /></div>}
           {health.data && <ul className="list">
@@ -55,22 +56,23 @@ export default function Overview() {
             <li className="row between"><span>Largest SEM upload</span><span className="mono small">{sv ? `${(sv.uploads.max_bytes / 1048576).toFixed(1)} MB` : '–'}</span></li>
           </ul>}
         </Panel>
-        <Panel title="Recent runs" actions={<Link className="btn sm" to="/runs">All runs</Link>} flush>
-          {runs.loading && !runs.data && <div className="panel-b"><Loading lines={4} /></div>}
-          {runs.error && <div className="panel-b"><ErrorBox error={runs.error} what="Run history" /></div>}
-          {runs.data && !runs.data.length && <Empty>No runs yet on this server.</Empty>}
-          {!!runs.data?.length && <ul className="list">{runs.data.map(r => <li key={r.id} className="row between"><span><Link className="mono" to={`/runs?open=${r.id}`}>{r.id}</Link> <span className="muted small">{r.kind}</span></span><span className="mono small">{summary(r)}</span><span className="faint xs">{ago(r.created)}</span></li>)}</ul>}
-        </Panel>
         <Panel title="Models" sub="Evidence differs between models" flush>
           <ul className="list">
             {Object.entries(MODEL_EVIDENCE).map(([k, e]) => <li key={k}><div className="row between"><strong className="small">{MODEL_LABEL[k]}{meta.data?.default_model === k ? ' · default' : ''}</strong><EvidenceBadge level={e.level} /></div><div className="xs muted">{e.note}{k === 'unified_laan' && u?.loso ? ` Held-out RMSE ${fmt(u.loso.rmse, 3)}.` : ''}</div></li>)}
             <li><div className="row between"><strong className="small">Wettability GP · separate</strong><EvidenceBadge level="experimental" /></div><div className="xs muted">{models.data?.wettability.training_data}</div></li>
           </ul>
         </Panel>
+        </div>
         <div className="stack">
+        <Panel title="Recent runs" actions={<Link className="btn sm" to="/runs">All runs</Link>} flush>
+          {runs.loading && !runs.data && <div className="panel-b"><Loading lines={4} /></div>}
+          {runs.error && <div className="panel-b"><ErrorBox error={runs.error} what="Run history" /></div>}
+          {runs.data && !runs.data.length && <Empty>No runs yet on this server.</Empty>}
+          {!!runs.data?.length && <ul className="list">{runs.data.map(r => <li key={r.id} className="row between"><span><Link className="mono" to={`/runs?open=${r.id}`}>{r.id}</Link> <span className="muted small">{r.kind}</span></span><span className="mono small">{summary(r)}</span><span className="faint xs">{ago(r.created)}</span></li>)}</ul>}
+        </Panel>
           <Panel title="Supported phenomena" actions={<Link className="btn sm" to="/phenomena">Explore</Link>} flush>
             {reg.loading && <div className="panel-b"><Loading lines={5} /></div>}{reg.error && <div className="panel-b"><ErrorBox error={reg.error} what="Registry" /></div>}
-            <ul className="list">{reg.data?.phenomena.map(p => <li key={p.key} className="row between" style={{ padding: '8px 16px' }}><span className="small">{p.label}</span><EvidenceBadge level={levelFromStatus(p.status, p.key === 'cfd')} /></li>)}</ul>
+            <ul className="list">{reg.data?.phenomena.map(p => <li key={p.key} className="row between" style={{ padding: '8px 16px' }}><span className="small">{sci(p.label)}</span><EvidenceBadge level={levelFromStatus(p.status, p.key === 'cfd')} /></li>)}</ul>
           </Panel>
           <Panel title="Datasets" actions={<Link className="btn sm" to="/data">Explore</Link>} flush>
             {sets.loading && <div className="panel-b"><Loading lines={3} /></div>}{sets.error && <div className="panel-b"><ErrorBox error={sets.error} what="Datasets" /></div>}
@@ -80,7 +82,7 @@ export default function Overview() {
       </div>
       <div style={{ marginTop: 24 }}>
         <Alert tone="warn" title="Limits to keep in mind"><ul>
-          {models.data?.unified.limitations.map(l => <li key={l}>{l}</li>)}
+          {models.data?.unified.limitations.map(l => <li key={l}>{sci(l)}</li>)}
           <li>The model does not take wettability as an input, so smooth hydrophobic plates are under-covered.</li>
           <li>Non-Newtonian fluids are refused for impact spreading unless the registry lists a model for them.</li>
         </ul></Alert>

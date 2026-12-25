@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 records/
-graphify-out/.graphify_*
+graphify-out/
 di3/graphify-out/
 third_party/basilisk/
 var/
@@ -25,3 +25,9 @@ venv/
 .vercel/
 third_party/basilisk.tar.gz
 *.tsbuildinfo
+# paper sources and build output live outside this repo
+paper/
+paper_build/
+poster_build/
+build/
+dist/

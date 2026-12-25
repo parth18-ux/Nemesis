@@ -1,0 +1,53 @@
+/* Design tokens. Dark (default) and light surfaces share one scale; components use only these variables. */
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-xs: 0.75rem; --fs-sm: 0.8125rem; --fs-md: 0.9375rem; --fs-lg: 1.125rem; --fs-xl: 1.5rem; --fs-2xl: 2rem; --fs-3xl: 2.75rem;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --radius: 6px; --radius-lg: 10px;
+  --nav-w: 248px; --top-h: 56px; --content-max: 1280px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  color-scheme: dark;
+  --bg: #0b1017;          /* page */
+  --bg-raised: #111823;   /* panels */
+  --bg-sunken: #080c12;   /* inputs, code */
+  --bg-hover: #172131;
+  --line: #222e3f;
+  --line-strong: #33445b;
+  --fg: #e6edf5;
+  --fg-muted: #9aabbf;
+  --fg-faint: #6a7c92;
+  --accent: #57c7e3;      /* scientific cyan */
+  --accent-strong: #8fdcef;
+  --accent-ink: #04212b;
+  --accent-soft: rgba(87, 199, 227, .12);
+  --band: rgba(87, 199, 227, .16);
+  --series-2: #e3a857; --series-3: #a78bfa; --series-4: #6fd39a; --series-5: #f07f8a; --series-6: #c9d4e0;
+  --ok: #5fcf95; --ok-soft: rgba(95, 207, 149, .12);
+  --warn: #e8b85a; --warn-soft: rgba(232, 184, 90, .12);
+  --bad: #f07f7f; --bad-soft: rgba(240, 127, 127, .12);
+  --info: #7fa8f0; --info-soft: rgba(127, 168, 240, .12);
+  --sim: #b49cf2; --sim-soft: rgba(180, 156, 242, .12);
+  --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 8px 24px rgba(0, 0, 0, .25);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f6f9; --bg-raised: #ffffff; --bg-sunken: #eef1f5; --bg-hover: #e8eef5;
+  --line: #d9e0e8; --line-strong: #b9c5d3;
+  --fg: #0f1a27; --fg-muted: #4a5b70; --fg-faint: #6f8096;
+  --accent: #0b7fa0; --accent-strong: #075f78; --accent-ink: #ffffff; --accent-soft: rgba(11, 127, 160, .09); --band: rgba(11, 127, 160, .14);
+  --series-2: #b8741a; --series-3: #6d4fd1; --series-4: #23935a; --series-5: #c4414f; --series-6: #51627a;
+  --ok: #1d8a55; --ok-soft: rgba(29, 138, 85, .1); --warn: #a66a00; --warn-soft: rgba(166, 106, 0, .1);
+  --bad: #c0373a; --bad-soft: rgba(192, 55, 58, .08); --info: #3060c0; --info-soft: rgba(48, 96, 192, .08);
+  --sim: #6a4cc4; --sim-soft: rgba(106, 76, 196, .08);
+  --shadow: 0 1px 2px rgba(15, 26, 39, .06), 0 6px 18px rgba(15, 26, 39, .05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

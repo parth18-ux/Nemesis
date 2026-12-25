@@ -69,6 +69,11 @@ class DesignIn(BaseModel):
     V: float = Field(gt=0, le=20); D_mm: float = Field(gt=0, le=20)
     objective: Objective = 'min'; target: float = Field(0, ge=0, le=10); robust: bool = True
 
+class InverseIn(FluidProps):
+    D_mm: float = Field(gt=0, le=20)
+    target: float = Field(gt=1, le=10, description='Wanted beta_max')
+    include_refh: bool = Field(False, description='Also search the smooth plate, whose interval undercovers')
+
 class RecommendIn(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
     n: int = Field(5, ge=1, le=10)

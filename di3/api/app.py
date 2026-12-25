@@ -60,9 +60,21 @@ async def invalid(request: Request, exc: RequestValidationError):
 def stored(kind, params, result, response: Response):
     response.headers['x-run-id'] = jobs.record(kind, params, result); return result
 
+def services():
+    """What this deployment can actually do, so the web app can say so instead of failing later."""
+    import os
+    cfd = os.access(jobs.CFD_BIN, os.X_OK)
+    return {'cfd': {'available': cfd, 'reason': None if cfd else 'CFD solver not built in this deployment (python -m di3.cli cfd-build on a local install)'},
+            'runs': {'storage': 'ephemeral' if os.environ.get('VERCEL') else 'local',
+                     'note': ('run history is kept in /tmp on a serverless instance and is lost when the instance restarts'
+                              if os.environ.get('VERCEL') else 'run history is kept in a local SQLite file')},
+            'uploads': {'max_bytes': MAX_UPLOAD if not os.environ.get('VERCEL') else HOSTED_BODY,
+                        'note': 'hosted serverless functions accept request bodies up to 4.5 MB' if os.environ.get('VERCEL') else 'local API limit'}}
+
 @app.get('/api/health')
 def health():
-    s = svc(); return {'status': 'ok', 'version': __version__, 'models': {k: c['version'] for k, c in (('unified', s.cu), ('reliability', s.cr), ('wettability', s.cw))}}
+    s = svc(); return {'status': 'ok', 'version': __version__, 'models': {k: c['version'] for k, c in (('unified', s.cu), ('reliability', s.cr), ('wettability', s.cw))},
+                       'services': services()}
 
 @app.get('/api/models')
 def models():
@@ -129,12 +141,16 @@ def results(name: str):
 @app.post('/api/predict/curve')
 def predict_curve(p: CurveIn, response: Response):
     """beta_max against impact speed for one fluid and surface (the October paper's Fig. 9b). Stored as one run."""
-    base = p.model_dump(exclude={'V_min', 'V_max', 'n'}); out = []
+    base = p.model_dump(exclude={'V_min', 'V_max', 'n', 'model'}); out = []
     for v in np.linspace(p.V_min, p.V_max, p.n):
-        try: r = svc().predict(PredictIn(**base | {'V': float(v)}))
-        except KeyError as e: raise HTTPException(422, str(e.args[0])) from None
-        out.append({'V': float(v), 'beta_max': r['beta_max'], 'lower': r['interval90']['lower'], 'upper': r['interval90']['upper'],
-                    'within': r['reliability']['status'] == 'within_validated_domain'})
+        if p.model == 'unified_laan':
+            try: r = svc().predict(PredictIn(**base | {'V': float(v)}))
+            except KeyError as e: raise HTTPException(422, str(e.args[0])) from None
+            iv, within = r['interval90'], r['reliability']['status'] == 'within_validated_domain'
+        else:  # frozen v2.1 predictor, point by point (named surfaces only, see CurveIn)
+            r = _predict({k: base[k] for k in ('D_mm', 'rho', 'mu', 'sigma', 'surface')} | {'V': float(v)}, p.model)
+            iv, within = r['interval'], r['reliability']['status'] == 'within_measured_support'
+        out.append({'V': float(v), 'beta_max': r['beta_max'], 'lower': iv['lower'], 'upper': iv['upper'], 'within': within})
     return stored('curve', p.model_dump(), out, response)
 
 @app.post('/api/wettability')
@@ -181,11 +197,24 @@ def dataset(name: Literal['moze', 'panjan', 'loso', 'cfd'], surface: str | None 
     return {'dataset': name, **explorer.DATASETS[name], 'rows': explorer.rows(name, svc().q, surface, gly)}
 
 MAX_UPLOAD = 30 * 1024 * 1024
+HOSTED_BODY = int(4.5 * 1024 * 1024)  # Vercel function request body limit
+
+def mask_png(I, um_per_px):
+    """The middle setting's texture mask (tracks dark, plateaus light), at most 640 px wide, as a PNG data URL for inspection."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    from ..sem_measure import THR, WIN_UM, texmask
+    m = texmask(I, um_per_px, WIN_UM[1], THR[1]); im = Image.fromarray(np.where(m, 40, 225).astype(np.uint8))
+    if im.width > 640: im = im.resize((640, round(im.height * 640 / im.width)), Image.NEAREST)
+    b = io.BytesIO(); im.save(b, 'PNG'); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
 
 @app.post('/api/sem/measure')
 async def sem_measure(file: Annotated[UploadFile, File()], response: Response, magnification: Annotated[float | None, Form(gt=0, le=1e6)] = None,
                       um_per_px: Annotated[float | None, Form(gt=0, le=1e3)] = None, spacing_um: Annotated[float | None, Form(gt=0, le=1e4)] = None,
-                      crop_bottom_px: Annotated[int, Form(ge=0, le=5000)] = 0):
+                      crop_bottom_px: Annotated[int, Form(ge=0, le=5000)] = 0, mask: Annotated[bool, Form()] = False):
     import io
 
     import numpy as np
@@ -205,11 +234,13 @@ async def sem_measure(file: Annotated[UploadFile, File()], response: Response, m
     if min(I.shape) < 64: raise HTTPException(422, 'image too small after crop (min 64 px)')
     sc = um_per_px if um_per_px else um_per_px_from_mag(magnification, I.shape[1])
     out = measure_image(I, sc, spacing_um)
+    out['image_px'] = [int(I.shape[1]), int(I.shape[0])]
+    if mask: out['mask_png'] = mask_png(I, sc)  # not stored with the run (size)
     out['warning'] = ('Texture threshold was fixed on the Može et al. SEM images (720 and 2560 px wide). '
                       'Other microscopes or contrast settings are not validated.')
     params = {'filename': file.filename, 'bytes': len(data), 'magnification': magnification, 'um_per_px': um_per_px,
               'spacing_um': spacing_um, 'crop_bottom_px': crop_bottom_px}
-    return stored('sem', params, out, response)
+    stored('sem', params, {k: v for k, v in out.items() if k != 'mask_png'}, response); return out
 
 @app.post('/api/cfd', status_code=202)
 @app.post('/api/cfd/jobs', status_code=202)
@@ -243,4 +274,13 @@ def run_get(rid: str):
 _WEB = __import__('pathlib').Path(__file__).resolve().parents[2] / 'web' / 'dist'
 if _WEB.exists():
     from fastapi.staticfiles import StaticFiles
-    app.mount('/', StaticFiles(directory=_WEB, html=True), name='web')
+    from starlette.exceptions import HTTPException as StarletteHTTPException
+
+    class SPA(StaticFiles):
+        """Client side routes (/predict, /data ...) get index.html; missing assets and /api paths stay 404."""
+        async def get_response(self, path, scope):
+            try: return await super().get_response(path, scope)
+            except StarletteHTTPException as e:
+                if e.status_code != 404 or path.startswith('api') or '.' in path.rsplit('/', 1)[-1]: raise
+                return await super().get_response('index.html', scope)
+    app.mount('/', SPA(directory=_WEB, html=True), name='web')

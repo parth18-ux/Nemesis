@@ -39,12 +39,17 @@ class CFDIn(Fluid):
         if self.theta_rec is not None and self.theta_rec > self.theta: raise ValueError('theta_rec must not exceed theta')
         return self
 
+V21_MODELS = ('baseline', 'matern52', 'structured', 'physics_residual', 'sem_gp')
+ModelName = Literal['baseline', 'matern52', 'structured', 'physics_residual', 'sem_gp', 'unified_laan']
+
 class CurveIn(PredictIn):
     V_min: float = Field(0.484, gt=0, le=20); V_max: float = Field(1.711, gt=0, le=20); n: int = Field(30, ge=2, le=200)
+    model: ModelName = Field('unified_laan', description='v2.1 models take named surfaces only')
 
     @model_validator(mode='after')
     def _range(self):
         if self.V_min >= self.V_max: raise ValueError('V_min must be below V_max')
+        if self.model != 'unified_laan' and self.surface == 'custom': raise ValueError('custom surfaces on the curve need model unified_laan')
         return self
 
 Objective = Literal['max', 'min', 'target']
@@ -73,9 +78,6 @@ class RecommendIn(BaseModel):
     def _pos(self):
         if any(v <= 0 for v in self.cost.values()): raise ValueError('cost must be positive')
         return self
-
-V21_MODELS = ('baseline', 'matern52', 'structured', 'physics_residual', 'sem_gp')
-ModelName = Literal['baseline', 'matern52', 'structured', 'physics_residual', 'sem_gp', 'unified_laan']
 
 class ImpactIn(Fluid):
     """v2.1 request fields; spacing/depth/phi/texvol for surface="custom" (v2.1), phi/depth_um/phi_sd/theta_adv for unified_laan."""

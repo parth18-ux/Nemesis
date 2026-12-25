@@ -32,6 +32,7 @@ def test_loso_reproduces_summary(c):
 
 def test_cfd_saved_runs_carry_sweep_settings():
     import re
+
     from di3 import ROOT
     from di3.api.explorer import DATASETS
     src = (ROOT / 'cfd' / 'sweep.py').read_text()

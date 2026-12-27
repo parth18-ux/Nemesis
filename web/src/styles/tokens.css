@@ -1,53 +1,57 @@
-/* Design tokens. Dark (default) and light surfaces share one scale; components use only these variables. */
+/* Design tokens. Colours start from the original Droplet Intelligence site: true black, charcoal panels, water blue.
+   Components use only these variables. A dark section inside the light theme sets data-theme="dark" on itself. */
 :root {
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-cond: 'IBM Plex Sans Condensed', 'Arial Narrow', 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --fs-xs: 0.75rem; --fs-sm: 0.8125rem; --fs-md: 0.9375rem; --fs-lg: 1.125rem; --fs-xl: 1.5rem; --fs-2xl: 2rem; --fs-3xl: 2.75rem;
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
-  --radius: 6px; --radius-lg: 10px;
-  --nav-w: 248px; --top-h: 56px; --content-max: 1280px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --fs-xs: .75rem; --fs-sm: .8125rem; --fs-md: .9375rem; --fs-lg: 1.125rem; --fs-xl: 1.5rem; --fs-2xl: 2rem;
+  --fs-title: clamp(2.1rem, 1.3rem + 3vw, 3.75rem);      /* page titles */
+  --fs-hero: clamp(2.6rem, 1.2rem + 5.4vw, 5.75rem);     /* homepage headline */
+  --fs-metric: clamp(4rem, 2.6rem + 5vw, 6.75rem);       /* the one number a page is about */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 72px; --sp-9: 112px;
+  --radius: 2px; --radius-lg: 2px;
+  --nav-w: 248px; --nav-rail: 64px; --top-h: 56px; --content-max: 1320px; --gutter: clamp(16px, 3.4vw, 48px);
 
-  color-scheme: dark;
-  --bg: #0b1017;          /* page */
-  --bg-raised: #111823;   /* panels */
-  --bg-sunken: #080c12;   /* inputs, code */
-  --bg-hover: #172131;
-  --line: #222e3f;
-  --line-strong: #33445b;
-  --fg: #e6edf5;
-  --fg-muted: #9aabbf;
-  --fg-faint: #8496ac;
-  --accent: #57c7e3;      /* scientific cyan */
-  --accent-strong: #8fdcef;
-  --accent-ink: #04212b;
-  --accent-soft: rgba(87, 199, 227, .12);
-  --band: rgba(87, 199, 227, .16);
-  --series-2: #e3a857; --series-3: #a78bfa; --series-4: #6fd39a; --series-5: #f07f8a; --series-6: #c9d4e0;
-  --ok: #5fcf95; --ok-soft: rgba(95, 207, 149, .12);
-  --warn: #e8b85a; --warn-soft: rgba(232, 184, 90, .12);
-  --bad: #f07f7f; --bad-soft: rgba(240, 127, 127, .12);
-  --info: #7fa8f0; --info-soft: rgba(127, 168, 240, .12);
-  --sim: #b49cf2; --sim-soft: rgba(180, 156, 242, .12);
-  --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 8px 24px rgba(0, 0, 0, .25);
-  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --ease: cubic-bezier(.2, .7, .2, 1); --t-fast: .16s; --t-med: .32s; --t-slow: .8s;
 }
 
-:root[data-theme='light'] {
+:root, [data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #000; --bg-raised: #0b0d12; --bg-sunken: #040508; --bg-hover: #161a22;
+  --line: #24262e; --line-strong: #4b4e5b;
+  --fg: #f0f0fa; --fg-muted: #aeafba; --fg-faint: #8d8e9b;
+  --accent: #8fd3ff;        /* water blue: predictions and live values */
+  --accent-strong: #c2e7ff;
+  --electric: #2f9dff;      /* electric blue: controls, selection, motion */
+  --accent-ink: #00121f;
+  --accent-soft: rgba(143, 211, 255, .1);
+  --band: rgba(143, 211, 255, .22);
+  --series-2: #f2b45a; --series-3: #b79cf5; --series-4: #7fd7a6; --series-5: #ff8d8d; --series-6: #c9cbd6;
+  --ok: #7fd7a6; --ok-soft: rgba(127, 215, 166, .1);
+  --warn: #f2b45a; --warn-soft: rgba(242, 180, 90, .1);
+  --bad: #ff8d8d; --bad-soft: rgba(255, 141, 141, .1);
+  --info: #86b6ff; --info-soft: rgba(134, 182, 255, .1);
+  --sim: #b79cf5; --sim-soft: rgba(183, 156, 245, .12);
+  --measured: var(--ok); --predicted: var(--accent); --simulated: var(--sim);
+  --shadow: none; --shadow-pop: 0 18px 50px rgba(0, 0, 0, .7);
+  --veil: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .62) 45%, #000);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--electric);
+}
+
+[data-theme='light'] {
   color-scheme: light;
-  --bg: #f4f6f9; --bg-raised: #ffffff; --bg-sunken: #eef1f5; --bg-hover: #e8eef5;
-  --line: #d9e0e8; --line-strong: #b9c5d3;
-  --fg: #0f1a27; --fg-muted: #4a5b70; --fg-faint: #5a6a7f;
-  --accent: #096e8c; --accent-strong: #06576d; --accent-ink: #ffffff; --accent-soft: rgba(11, 127, 160, .09); --band: rgba(11, 127, 160, .14);
-  --series-2: #b8741a; --series-3: #6d4fd1; --series-4: #23935a; --series-5: #c4414f; --series-6: #51627a;
+  --bg: #f4f5f8; --bg-raised: #fff; --bg-sunken: #eceef3; --bg-hover: #e5e9f0;
+  --line: #d8dce5; --line-strong: #aab2c0;
+  --fg: #0b0d12; --fg-muted: #474c5a; --fg-faint: #5a6070;
+  --accent: #00639c; --accent-strong: #004a76; --electric: #0a6fd1; --accent-ink: #fff; --accent-soft: rgba(0, 99, 156, .09); --band: rgba(0, 99, 156, .16);
+  --series-2: #a8650f; --series-3: #6d4fd1; --series-4: #1d7f4c; --series-5: #c0373a; --series-6: #51596b;
   --ok: #14683f; --ok-soft: rgba(29, 138, 85, .1); --warn: #855300; --warn-soft: rgba(166, 106, 0, .1);
-  --bad: #c0373a; --bad-soft: rgba(192, 55, 58, .08); --info: #3060c0; --info-soft: rgba(48, 96, 192, .08);
-  --sim: #6a4cc4; --sim-soft: rgba(106, 76, 196, .08);
-  --shadow: 0 1px 2px rgba(15, 26, 39, .06), 0 6px 18px rgba(15, 26, 39, .05);
+  --bad: #b83235; --bad-soft: rgba(192, 55, 58, .08); --info: #2a58b5; --info-soft: rgba(48, 96, 192, .08);
+  --sim: #6343c0; --sim-soft: rgba(106, 76, 196, .08);
+  --shadow: 0 1px 2px rgba(11, 13, 18, .06); --shadow-pop: 0 18px 50px rgba(11, 13, 18, .2);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

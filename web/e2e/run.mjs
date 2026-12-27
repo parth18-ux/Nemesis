@@ -132,7 +132,7 @@ const T = {
     assert.equal(await p.evaluate(() => document.activeElement.textContent), 'Spread to surface');
   },
   ...Object.fromEntries(['dark', 'light'].map(theme => [`accessibility: axe WCAG A and AA on every page, ${theme}`, async p => {
-    await p.addInitScript(t => localStorage.setItem('theme', t), theme); const bad = new Set();
+    await p.addInitScript(t => localStorage.setItem('di-theme', t), theme); const bad = new Set();
     for (const u of PAGES) {
       await p.goto(base + u); await p.waitForLoadState('networkidle'); await p.evaluate(axe);
       const r = await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }));

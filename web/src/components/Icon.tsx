@@ -17,6 +17,9 @@ const P: Record<string, string> = {
   bad: 'M12 8v5M12 16h.01M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z',
   ok: 'M5 12l5 5L20 7',
   sim: 'M4 17l4-4 3 3 6-7 3 3M4 21h16',
+  rail: 'M3 4h18v16H3zM9 4v16',
+  replay: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5',
+  arrow: 'M4 12h16M14 6l6 6-6 6',
   menu: 'M4 6h16M4 12h16M4 18h16',
   sun: 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6L4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z',
   moon: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
@@ -34,12 +37,11 @@ export function Icon({ name, size = 16, title }: { name: keyof typeof P | string
   );
 }
 
-export function Logo({ size = 28 }: { size?: number }) {
+export function Logo({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" strokeOpacity=".5" />
-      <path d="M16 6c0 0-7 8.2-7 12.6a7 7 0 0 0 14 0C23 14.2 16 6 16 6z" fill="var(--accent)" />
-      <path d="M5 25.5h22" stroke="var(--fg-muted)" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M16 2.5s-7.4 8.6-7.4 13.4a7.4 7.4 0 0 0 14.8 0C23.4 11.1 16 2.5 16 2.5z" fill="var(--accent)" />
+      <path d="M2 28.5h28" stroke="var(--electric)" strokeWidth="2.4" />
     </svg>
   );
 }

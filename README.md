@@ -1,6 +1,6 @@
 # Nemesis: Droplet Intelligence 3.0
 
-Central workspace for Parth Sharma's Droplet Intelligence project (Thapar Institute): GP prediction of droplet spreading on laser textured surfaces, plus the research programme modules (coalescence, video neck measurement, viscoelastic coalescence).
+Central workspace for Parth Sharma's Droplet Intelligence project: GP prediction of droplet spreading on laser textured surfaces, plus the research programme modules (coalescence, video neck measurement, viscoelastic coalescence).
 
 ## Layout
 | Path | What |

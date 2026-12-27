@@ -27,7 +27,7 @@ export default function Overview() {
         <div className="media"><img src="/sem/D200_43.jpg" alt="" fetchPriority="high" /><span className="scan" /></div>
         <div className="inner">
           <div className="hero-copy">
-            <div className="eyebrow">Droplet Intelligence 3.2 · Thapar Institute</div>
+            <div className="eyebrow">Droplet Intelligence 3.2</div>
             <h1>How far will a drop spread on a surface nobody has tested?</h1>
             <p>A physics informed Gaussian process predicts the maximum spreading ratio β<sub>max</sub> on laser textured aluminium it has never seen, and says how far to trust each number.</p>
             <div className="row"><Link className="btn primary lg" to="/predict">Open the prediction lab</Link><Link className="btn lg" to="/research">See the evidence</Link></div>

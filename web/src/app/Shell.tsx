@@ -75,7 +75,7 @@ export function Shell() {
         </div>
         <div className="nav-foot">
           <span>Data: Može et al., Data in Brief 61 (2025) 111697; Panjan et al. (2026).</span>
-          <span>Parth Sharma · Thapar Institute</span>
+          <span>Parth Sharma</span>
         </div>
       </nav>
       {open && <div className="scrim" onClick={() => setOpen(false)} />}

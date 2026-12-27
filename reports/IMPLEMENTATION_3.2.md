@@ -23,8 +23,8 @@
 - Commit ids and test results are saved by `python -m di3.status` at release time, because a deployment has no git and no test runner.
 
 ## Tests (counts are in `di3/api/status/tests.json`, shown on the dashboard)
-- Python: 85 pass, 15 skip. The skips need files that are not in git, and each one gives its reason.
-- Web components and helpers: 51 pass.
+- Python: 109 pass, 14 skip. The skips need files that are not in git, and each one gives its reason.
+- Web components and helpers: 54 pass.
 - Browser journeys on the production build with the real API: 24 pass. They cover every page, failed requests, bad uploads, 390 px and 820 px without sideways scroll, keyboard use, and WCAG A and AA in both themes.
 - Synthetic contact angles (invented values, labelled synthetic) exercise every path that takes an angle: the APIs, the card models, the CFD form and
   solver, and the web forms (`tests/test_synthetic_angles.py`, `web/src/features/angles.test.tsx`). They check the code. They are in no training

@@ -36,6 +36,10 @@ DATASETS = {
     'biroun2023': {'kind': 'digitised', 'ref': 'Biroun et al. Langmuir 39, 5793 (2023), 10.1021/acs.langmuir.3c00043 (raster figures)',
                         'fluids': 'xanthan 400-2500 ppm in water (power law), plus water', 'surfaces': 'superhydrophobic Glaco coating, theta_adv 160-167 deg',
                         'path': 'data_external/biroun2023_xanthan'},
+    'mobaseri2025': {'kind': 'digitised', 'ref': 'Mobaseri, Kumar, Cheng, PNAS 122, e2500163122 (2025), 10.1073/pnas.2500163122 (vector Fig. 5 and S3, Table S1)',
+                     'fluids': 'xanthan 0.01-0.5 wt% (thinning), cornstarch 10-40 wt% (thickening), glycerol-water',
+                     'surfaces': 'superhydrophobic Glaco glass, static angle 150 deg',
+                     'path': 'data_external/mobaseri2025_pnas'},
     'basilisk_sweep': {'kind': 'simulated', 'ref': 'own Basilisk axisymmetric VOF runs (cfd/)', 'fluids': 'Moze fluid properties', 'surfaces': 'imposed contact angle',
                        'path': 'experiments/p4_cfd'},
 }
@@ -87,14 +91,17 @@ PHENOMENA = [
        'Simulated, labelled as such. Against Panjan experiments (v1, nothing fitted) good on non-wetting surfaces, over-predicts on '
        'wetting surfaces and at high We; less accurate than the two-constant G2 model. Does not improve the learned model.'),
     _p('non_newtonian_impact', 'Maximum spreading of shear-thinning or shear-thickening drops', 4, ['newtonian', 'shear_thinning', 'shear_thickening'],
-       'Mobaseri, Kumar and Cheng 2025: characteristic shear rate + Pade approximant (di3.rheo_impact)', ['panjan2026', 'moze2025', 'biroun2023'],
-       ['experiments/r1_rheo_impact/summary.json', 'experiments/u1_dst_impact/summary.json', 'experiments/x1_xanthan_impact/summary.json'],
-       'Published model, constants from the authors\' Carreau simulations. Our test covers only its Newtonian limit: good for '
+       'Mobaseri, Kumar and Cheng 2025: characteristic shear rate + Pade approximant (di3.rheo_impact)', ['panjan2026', 'moze2025', 'biroun2023', 'mobaseri2025'],
+       ['experiments/r1_rheo_impact/summary.json', 'experiments/u1_dst_impact/summary.json', 'experiments/x1_xanthan_impact/summary.json',
+        'experiments/r2_pnas_rheology/summary.json'],
+       'Published model, constants from the authors\' Carreau simulations. Newtonian limit: good for '
        'advancing angles of 130 deg and above, strongly over-predicts on wetting surfaces (below 130 deg the router flags extrapolation). '
        'On shear-thinning xanthan drops from another lab (x1, digitised) it over-predicts beyond the same lab\'s water offset, and the '
        'power-law card falls below the solvent viscosity at the impact shear rate (extrapolated outside the rheometry), so shear-thinning '
        'spreading is not supported. Refuses suspensions whose flow curve shows discontinuous thickening: '
-       'in Mobaseri 2026 those drops lose momentum to dilatancy and stop spreading as liquids (u1).'),
+       'in Mobaseri 2026 those drops lose momentum to dilatancy and stop spreading as liquids (u1). '
+       'Against the authors\' own drops (r2, digitised, criteria set before the run) neither class passes: xanthan is a narrow miss in their lab '
+       'and fails on other labs, and cornstarch drops spread about 17 % further than predicted.'),
     _p('yield_deposition', 'Final shape of deposited yield-stress drops (no impact)', 4, ['yield_stress', 'shear_thinning'],
        'Jalaal 2021 Bingham thin-film scaling, Heitmeier 2025 convention (di3.yield_stress)', ['heitmeier2025'],
        ['experiments/y1_yield_stress/summary.json'],

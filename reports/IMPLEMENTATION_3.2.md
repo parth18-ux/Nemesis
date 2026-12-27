@@ -32,7 +32,7 @@
 | Item | State | What unblocks it |
 |---|---|---|
 | Independent validation on laser textured plates | blocked | impacts measured in another laboratory |
-| Mobaseri, PNAS 2025, SI Table S1 | blocked | the supplement PDF, opened by a person (the site turns scripts away) |
+| Mobaseri, PNAS 2025, shear-dependent spreading | tested, criterion not met (R2) | speed, liquid, drop size and maximum diameter of each drop from the authors: the supplement has the viscosity laws but no table of spreads |
 | Zhao 2026 (doi 10.1002/dro2.70047) and its RODARE data | blocked | the paper PDF: the public page has no drop size, speed or angle |
 | Viscoelastic and shear-thinning drops | refused by the router | open data with per-impact inputs; the Bonn request has no reply |
 | Breakup | no model | labelled outcomes, see BREAKUP_REVIEW_2026-12-27.md |

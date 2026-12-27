@@ -1,6 +1,7 @@
 # Changelog
 
 ## After 3.2.0
+- Research, negative result: the published shear-dependent spreading model was tested on the authors' own drops, digitised from their figure (experiments/r2_pnas_rheology). Shear-thinning drops miss the criterion narrowly in their lab (mean error 0.053, limit 0.050) and clearly in others; cornstarch drops spread about 17 % further than predicted. Both classes stay prototypes. Also found: the xanthan exponent printed in Table S1 is 1 - n.
 - Research, negative result: a 90 % interval calibrated on whole surfaces and liquids holds on unseen coatings only when it is 2.6 to 7 times as wide, so it fails the criterion set before the run and the current interval stays (experiments/u3_coating_interval). New check: the current interval covers 0.81 of 43 drops on ten coatings it had never met.
 - The institute name is gone from the site and the README.
 

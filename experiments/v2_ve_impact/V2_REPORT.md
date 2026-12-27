@@ -40,4 +40,5 @@ limits updated, level 4 unchanged). A correction in relaxation time is not fitte
   (We^2 Oh E^2, beta / sqrt(We E)) without fluid labels or We per point, so our models cannot be run on them. The data
   request to the group still stands.
 - Mobaseri, Kumar, Cheng (arXiv 2503.23555): the source has no SI Table S1 and its experiment plot uses the model's own
-  Re*, so testing on it would be circular.
+  Re*, so testing on it would be circular. (Corrected on 27 December 2026: the ratio of predicted to measured spread does not depend
+  on Re*, see experiments/r2_pnas_rheology.)

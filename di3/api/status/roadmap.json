@@ -10,7 +10,7 @@
  {"title": "Breakup: literature and data review", "state": "done", "note": "No open table of labelled breakup events was found, so no model is written.", "ref": "reports/BREAKUP_REVIEW_2026-12-27.md"},
  {"title": "Independent laboratory test", "state": "blocked", "note": "Needs impacts on laser textured surfaces measured outside the original laboratory."},
  {"title": "Viscoelastic impact data (Bonn group)", "state": "blocked", "note": "Requested on 24 December, no reply expected. The evidence level stays unchanged."},
- {"title": "Published shear-dependent spreading (PNAS 2025)", "state": "blocked", "note": "The table of runs is in the supplement, which the site gives to people only. Needs the PDF from a browser."},
+ {"title": "Published shear-dependent spreading (PNAS 2025)", "state": "done", "note": "Negative result on the authors' own drops, digitised: shear-thinning drops miss the criterion narrowly in their lab and clearly in others, and cornstarch drops spread about 17 % further than predicted. Both stay prototypes.", "ref": "experiments/r2_pnas_rheology"},
  {"title": "Zhao 2026 dataset (RODARE)", "state": "blocked", "note": "The public page gives no drop size, speed or contact angle. Needs the paper PDF."},
  {"title": "Breakup data on textured plates", "state": "blocked", "note": "Needs labelled outcomes at higher speed. Ask the Ljubljana group first.", "ref": "reports/BREAKUP_REVIEW_2026-12-27.md"},
  {"title": "Interval on unseen coatings", "state": "blocked", "note": "Negative result: calibrating on whole surfaces reaches the coverage only with a band more than twice as wide, so it was not adopted. Needs at least 10 surfaces and 10 liquids measured in combination.", "ref": "experiments/u3_coating_interval"},

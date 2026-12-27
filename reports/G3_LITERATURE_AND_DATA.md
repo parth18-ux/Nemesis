@@ -53,6 +53,8 @@ static angle 150 +- 5 deg, hysteresis < 14 deg) appear only in Fig. 5, plotted a
 already uses their own characteristic shear rate. Digitising Fig. 5 would only return points placed by their model, so a
 test of the model on them is circular. Not done. A real test needs, per impact, U0, Dmax and the Table S1 rheology (SI, not
 in the arXiv PDF; PMC/PNAS fetch failed here). Rheology parameters from Table S1 plus their Movies would be enough.
+Corrected on 27 December 2026: the prediction error is not circular, because both axes carry the same Re_c and it cancels in the
+ratio. Digitised and tested in experiments/r2_pnas_rheology.
 
 Note: the 2025 PNAS and 2026 PRL studies come from the same group and both use cornstarch-water drops. They are
 kept as separate entries; they are not treated as independent datasets until it is clear that no impacts are shared

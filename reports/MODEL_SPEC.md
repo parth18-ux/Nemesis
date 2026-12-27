@@ -54,11 +54,12 @@ not per group (worst groups above are under-covered). On ten coatings it had nev
 ## 3. Shear-thinning or shear-thickening drops (`non_newtonian_impact`, level 4)
 
 **Model.** Mobaseri, Kumar and Cheng 2025: viscosity at the impact's own characteristic shear rate, then their Pade approximant
-(di3/rheo_impact.py, constants from the authors). Only the Newtonian limit is tested here (Panjan, by theta_adv band): 0-90 deg RMSE 0.641 (published Laan 0.381), 90-130 deg RMSE 0.417 (published Laan 0.247), 130-180 deg RMSE 0.174 (published Laan 0.244).
+(di3/rheo_impact.py, constants from the authors). Newtonian limit (Panjan, by theta_adv band): 0-90 deg RMSE 0.641 (published Laan 0.381), 90-130 deg RMSE 0.417 (published Laan 0.247), 130-180 deg RMSE 0.174 (published Laan 0.244).
 Below 130 deg the router flags extrapolation. Discontinuous shear thickening is refused: the rheometry rule (fitted slope of
 ln mu against ln shear rate at least 1 above the viscosity minimum) matched the observed dilatant impacts in
-6 of 6 volume fractions and 50 of 50 impacts (u1_dst_impact). Not yet tested on beta_max of
-non-Newtonian drops: no open per-impact data.
+6 of 6 volume fractions and 50 of 50 impacts (u1_dst_impact).
+On the authors' own drops, digitised (r2_pnas_rheology, criteria set before the run), neither class passes. Xanthan: 99 % of 79 drops inside the Newtonian 90 % band, mean ln(pred/meas) -0.053, a narrow miss, and other labs miss clearly.
+Cornstarch: 17 % of 48 drops inside the Newtonian 90 % band, mean ln(pred/meas) -0.154.
 Viscoelastic drops are refused: on dilute PAAm drops digitised from Avni et al. (v2_ve_impact), published Laan with the
 zero-shear viscosity over-predicts by 0.1 (glass) and
 0.11 (paper) in ln beta beyond its error on the same lab's Newtonian drops.

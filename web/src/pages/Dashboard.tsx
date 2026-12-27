@@ -56,7 +56,7 @@ function Board() {
     <Panel id="benchmarks" title="Benchmark leaderboard" sub={q.data ? `${q.data.citation} · 1,498 textured impacts · data ${q.data.dataset_sha256.slice(0, 10)}` : undefined} flush
       actions={<><Segmented label="Quantity" value={t} onChange={setT} options={TARGET} />{splits.length > 1 && <Segmented label="Split" value={now} onChange={setSp} options={splits.map(s => [s, SPLIT[s]])} />}</>}>
       {q.error && <div className="panel-b"><ErrorBox error={q.error} what="Leaderboard" onRetry={q.reload} /></div>}{q.loading && !q.data && <div className="panel-b"><Loading lines={6} /></div>}
-      {rows.length > 0 && <><div className="panel-b"><Bars ariaLabel={`RMSE by model, ${SPLIT[now]}`} rows={rows.slice(0, 8).map((r, i) => ({ label: r.label, value: r.rmse, highlight: i === 0, tone: r.deployed ? 'var(--electric)' : undefined }))} format={v => fmt(v, d)} />
+      {rows.length > 0 && <><div className="panel-b"><Bars ariaLabel={`RMSE by model, ${SPLIT[now]}`} rows={rows.slice(0, 8).map((r, i) => ({ label: r.label.length > 30 ? `${r.label.slice(0, 29).trimEnd()}…` : r.label, value: r.rmse, highlight: i === 0, tone: r.deployed ? 'var(--electric)' : undefined }))} format={v => fmt(v, d)} />
         <p className="small muted">{t === 'tc' ? 'RMSE in seconds. Hardly better than the mean: contact time is mostly scatter between repeats.' : `The first eight of ${rows.length}. Small gaps at the top are not significant: read the confidence interval against the baseline.`} <Link to="/validation">See the predictions behind these numbers</Link></p></div>
         <DataTable key={t + now} rows={rows as unknown as Row[]} cols={cols} pageSize={10} caption="Benchmark leaderboard" /></>}
     </Panel>

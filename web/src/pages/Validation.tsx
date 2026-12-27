@@ -90,7 +90,7 @@ function Result({ d, limits }: { d: V; limits: string[] }) {
         <Panel title="Residuals" sub="Predicted minus measured. A trend means a systematic error.">
           <XYChart ariaLabel="Residuals against predicted maximum spreading ratio" xLabel="Predicted βmax" yLabel="Error" height={380} points={pts(e, p)} hline={{ y: 0 }} />
         </Panel>
-        <Panel title="Error distribution" sub={`${h.reduce((a, b) => a + b.n, 0).toLocaleString('en-GB')} impacts${pick ? ` · ${pick}` : ''}`}><Histogram bins={h} centre={mean(e.filter((_, i) => on(i)))} /></Panel>
+        <Panel title="Error distribution" sub={`${h.reduce((a, b) => a + b.n, 0).toLocaleString('en-GB')} impacts${pick ? ` · ${pick}` : ''} · amber too low, blue too high`}><Histogram bins={h} centre={mean(e.filter((_, i) => on(i)))} /></Panel>
         <Panel title={`${METRIC[metric]} by ${by}`} sub="Worst first" actions={<Segmented label="Metric" value={metric} onChange={setMetric} options={(Object.keys(METRIC) as M[]).filter(k => k !== 'coverage90' || hasCov).map(k => [k, METRIC[k]])} />}>
           <Bars ariaLabel={`${METRIC[metric]} by ${by}`} max={metric === 'coverage90' ? 1 : undefined} target={metric === 'coverage90' ? .9 : undefined}
             rows={groups.map(x => ({ label: `${x.group} (${x.n})`, value: Math.abs(val(x) ?? 0), highlight: x.group === pick || !pick, tone: metric === 'bias' && x.bias < 0 ? 'var(--warn)' : metric === 'coverage90' && (x.coverage90 ?? 1) < .8 ? 'var(--warn)' : undefined, text: metric === 'coverage90' ? pct(x.coverage90, 0) : metric === 'bias' ? signed(x.bias, 3) : fmt(x.rmse, 3) }))} />

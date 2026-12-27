@@ -7,7 +7,12 @@
 - Content: three sheets, one per surface, named only by hysteresis: CAH=5 deg (116 rows, t 0-9.2), CAH=30 deg and
   CAH=90 deg (401 rows, t 0-40). Columns: t, D_b_mm (base diameter), h_cm_mm (centre-of-mass height), h_Apex_mm
   (apex height), Contact_angle (apparent angle in degrees, in coarse pixel-like steps, e.g. 106.7, 135, 146.3).
-- NOT in the file: liquid, drop diameter, impact speed, advancing or receding angles, frame rate, unit of t (likely ms,
-  unconfirmed). One impact per surface. The sheet name gives only the hysteresis, not the two angles.
-- Use: time series of spreading, recoil and oscillation vs hysteresis; usable for validation only once D0, U0, the liquid
-  and theta_adv/theta_rec are known from the paper.
+- One impact per surface. NOT in the file: liquid, drop diameter, impact speed, advancing or receding angles, unit of t.
+- From the paper (read 27 Dec 2026): water; t in ms; drop about 2.5 mm; Weber number about 2.5 with the drop RADIUS; static angles 155, 110
+  and 135 deg for hysteresis 5, 30 and 90 deg; camera 10,000 frames/s (the CAH=5 deg sheet has a step of 0.08 ms, the others 0.1 ms).
+  Water properties and the impact speed are not printed. The speed used here, 0.380 m/s, is INFERRED from the Weber number.
+- Drop diameter from the record at contact (mean of apex height and twice the centre-of-mass height): 2.10, 2.52 and 2.56 mm.
+- Still missing: Table S1 of the Supporting Information (advancing and receding angles).
+- `fig4_digitised.csv`: DIGITISED from the raster Fig. 4 of the paper (CC BY). Fig. 4c: spectral peaks (axis read within 1 Hz, spectrum
+  resolution 6.25 Hz, values are the nearest spectrum bin). Fig. 4d: maxima of the second shape coefficient c2 on the 90 deg surface (times within 0.4 ms, heights in pixels).
+- Used in `di3/hysteresis.py`, `experiments/h1_zhao_hysteresis`.

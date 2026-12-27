@@ -33,7 +33,7 @@
 |---|---|---|
 | Independent validation on laser textured plates | blocked | impacts measured in another laboratory |
 | Mobaseri, PNAS 2025, shear-dependent spreading | tested, criterion not met (R2) | speed, liquid, drop size and maximum diameter of each drop from the authors: the supplement has the viscosity laws but no table of spreads |
-| Zhao 2026 (doi 10.1002/dro2.70047) and its RODARE data | blocked | the paper PDF: the public page has no drop size, speed or angle |
+| Zhao 2026, hysteresis and oscillation | tested, criteria not met (H1) | the Supporting Information (Table S1: advancing and receding angles) and the impact speed of each run |
 | Viscoelastic and shear-thinning drops | refused by the router | open data with per-impact inputs; the Bonn request has no reply |
 | Breakup | no model | labelled outcomes, see BREAKUP_REVIEW_2026-12-27.md |
 | Interval on unseen coatings | tested, criterion not met (U3) | at least 10 surfaces and 10 liquids measured in combination, with the advancing angle of each pair |

@@ -1,6 +1,7 @@
 import type { ModelKey, Prediction } from '../api/types';
 import { intervalOf, isV21, withinDomain } from '../api/types';
-import { Alert, Badge, EvidenceBadge, KV, RunLink } from '../components/ui';
+import { DropScale } from '../charts/charts';
+import { Alert, Badge, EvidenceBadge, KV, Num, RunLink } from '../components/ui';
 import { fmt, sci, sig } from '../utils/format';
 import { MODEL_EVIDENCE, MODEL_LABEL } from './fluids';
 
@@ -25,7 +26,7 @@ export function IntervalBar({ value, lo, hi, min, max }: { value: number; lo: nu
 }
 
 /** Everything the API says about one prediction, nothing more. */
-export function PredictionView({ p, modelKey, runId, compact }: { p: Prediction; modelKey: ModelKey | 'wettability'; runId?: string; compact?: boolean }) {
+export function PredictionView({ p, modelKey, runId, compact, D_mm }: { p: Prediction; modelKey: ModelKey | 'wettability'; runId?: string; compact?: boolean; D_mm?: number }) {
   const iv = intervalOf(p), ev = MODEL_EVIDENCE[modelKey];
   const name = isV21(p) ? `${MODEL_LABEL[modelKey]} · v${p.model_version}` : `${p.model.name} · v${p.model.version}`;
   const ph = p.physics;
@@ -35,14 +36,15 @@ export function PredictionView({ p, modelKey, runId, compact }: { p: Prediction;
       <div className="result-band">
         <div>
           <div className="stat"><div className="k">Predicted β<sub>max</sub> = D<sub>max</sub>/D₀</div></div>
-          <div className="hero-number" data-testid="beta">{fmt(p.beta_max, 3)}</div>
+          <div className="hero-number"><Num v={p.beta_max} testid="beta" /></div>
         </div>
         <div className="stack" style={{ gap: 8 }}>
-          <div className="row between small"><span className="muted">90% prediction interval</span><span className="mono" data-testid="interval">{fmt(iv.lower, 3)} to {fmt(iv.upper, 3)}</span></div>
+          <div className="row between small"><span className="muted">90% prediction interval</span><span className="interval-text" data-testid="interval">{fmt(iv.lower, 3)} to {fmt(iv.upper, 3)}</span></div>
           <IntervalBar value={p.beta_max} lo={iv.lower} hi={iv.upper} min={iv.lower - pad} max={iv.upper + pad} />
           <div className="xs faint">{iv.method}{isV21(p) ? '' : ` · q = ${fmt(p.interval90.q, 2)}`}</div>
         </div>
       </div>
+      {!compact && <DropScale beta={p.beta_max} lo={iv.lower} hi={iv.upper} D_mm={D_mm} />}
       <div className="row"><ReliabilityBadge p={p} />{ev && <EvidenceBadge level={ev.level} />}<Badge tone="muted" plain>{name}</Badge></div>
       {p.reliability.reasons.length > 0 && (
         <Alert tone={withinDomain(p) ? 'info' : 'warn'} title="Why the reliability check flags this">

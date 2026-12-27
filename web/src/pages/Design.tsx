@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { api } from '../api/client';
 import type { DesignRow, RankRow, RecommendRow } from '../api/types';
 import { IntervalRows, Legend, XYChart } from '../charts/charts';
-import { Alert, Badge, Empty, ErrorBox, Loading, NumberField, PageHead, Panel, Provenance, RunLink, Segmented, Tabs } from '../components/ui';
+import { Alert, Badge, Empty, ErrorBox, Loading, NumberField, PageHead, Panel, Provenance, RunLink, Segmented, Tabs, Zoomable } from '../components/ui';
 import { toSI } from '../features/fluids';
 import { FluidFields, impactErrors, useImpact, useReference } from '../features/impact';
 import { ReliabilityBadge } from '../features/PredictionView';
@@ -18,7 +18,7 @@ export default function Design() {
   const tab: Tab = ['rank', 'inverse', 'design', 'recommend', 'catalogue'].includes(t) ? t : 'rank', setTab = (tab: Tab) => setQ({ tab }, { replace: true });
   return (
     <>
-      <PageHead eyebrow="Surfaces" title="Surface engineering and design">
+      <PageHead eyebrow="Models and surfaces" title="Surface engineering and design">
         Rankings, designs and recommendations use the DI3 unified model on the API; the spread to surface search uses the frozen baseline. Measured surfaces use plateau fractions measured from SEM; unmade designs
         interpolate φ between measured surfaces of the same depth family and are labelled as such. Nothing unmade is experimentally validated.
       </PageHead>
@@ -67,7 +67,7 @@ function Rank() {
         {r.error && <ErrorBox error={r.error} what="Ranking" />}
         {!r.data && !r.busy && !r.error && <Empty>Pick an objective and a fluid, then rank.</Empty>}
         {r.busy && !r.data && <Loading lines={6} />}
-        {rows.length > 0 && <div className="stack" style={{ opacity: r.busy ? .55 : 1 }}>
+        {rows.length > 0 && <div className={`stack${r.busy ? ' busy' : ''}`}>
           <IntervalRows ariaLabel="Surfaces ranked by predicted beta max" xLabel="βmax (90% interval)"
             rows={rows.map((x, i) => ({ label: `${i + 1}. ${x.surface}`, value: x.beta_max, lo: x.interval90.lower, hi: x.interval90.upper, tone: x.reliability === 'within_validated_domain' ? 'var(--accent)' : 'var(--warn)' }))}
             refLine={r.args?.[0].objective === 'target' ? { x: r.args[0].target, label: 'target' } : undefined} />
@@ -102,11 +102,11 @@ function Inverse() {
         {r.error && <div className="panel-b"><ErrorBox error={r.error} what="Search" /></div>}
         {!r.data && !r.busy && !r.error && <Empty>Choose a target and a fluid, then search.</Empty>}
         {r.busy && !r.data && <div className="panel-b"><Loading lines={6} /></div>}
-        {best && <div style={{ opacity: r.busy ? .55 : 1 }}>
+        {best && <div className={r.busy ? 'busy' : undefined}>
           <div className="panel-b">{hit.length
             ? <Alert tone="ok" title={`${best.surface} at ${fmt(best.V, 2)} m/s`}><p>Predicted βmax {fmt(best.beta_max, 3)}, 90% interval {fmt(best.interval.lower, 3)} to {fmt(best.interval.upper, 3)}. {hit.length} of {rows.length} surfaces reach the target.</p></Alert>
             : <Alert tone="warn" title="No measured surface reaches this target">Inside the measured speed range{release ? ` (${sig(release.support.V[0])} to ${sig(release.support.V[1])} m/s)` : ''}. The rows below are the closest each surface gets.</Alert>}</div>
-          <div className="table-wrap"><table className="tbl"><thead><tr><th>Surface</th><th className="num">V m/s</th><th className="num">βmax</th><th className="num">90% interval</th><th>Target</th><th>Reliability</th></tr></thead>
+          <div tabIndex={0} className="table-wrap"><table className="tbl"><thead><tr><th>Surface</th><th className="num">V m/s</th><th className="num">βmax</th><th className="num">90% interval</th><th>Target</th><th>Reliability</th></tr></thead>
             <tbody>{rows.map(x => <tr key={x.surface}><td>{x.surface}</td><td className="num">{fmt(x.V, 3)}</td><td className="num">{fmt(x.beta_max, 3)}</td><td className="num">{fmt(x.interval.lower, 3)} to {fmt(x.interval.upper, 3)}</td>
               <td>{x.reached ? <Badge tone="ok">Reached</Badge> : <Badge tone="muted">Closest</Badge>}</td><td title={x.reliability.reasons.join('; ')}><ReliabilityBadge p={x} /></td></tr>)}</tbody></table></div>
           <div className="panel-b"><RunLink id={r.runId} /></div>
@@ -157,7 +157,7 @@ function DesignSearch() {
           {d.error && <ErrorBox error={d.error} what="Design search" />}
           {!d.data && !d.busy && !d.error && <Empty>Choose fluids and an objective, then search.</Empty>}
           {d.busy && !d.data && <Loading lines={6} />}
-          {best && <div className="stack" style={{ opacity: d.busy ? .55 : 1 }}>
+          {best && <div className={`stack${d.busy ? ' busy' : ''}`}>
             <Alert tone={best.note === 'fabricated spacing' ? 'ok' : 'warn'} title={`Best: ${best.depth_family} family (${best.depth_um} µm deep), spacing ${fmt(best.spacing_um, 0)} µm`}>
               <p>{best.note === 'fabricated spacing' ? 'This spacing was fabricated and measured.' : 'Unmade design: its plateau fraction is interpolated, not measured. Predictions for it are not experimentally validated.'}
                 {best.outside_validated_domain ? ' At least one fluid is outside the validated domain.' : ''}</p>
@@ -171,7 +171,7 @@ function DesignSearch() {
           </div>}
         </Panel>
         {rows.length > 0 && <Panel title="All candidates" flush>
-          <div className="table-wrap" style={{ maxHeight: 420 }}>
+          <div tabIndex={0} className="table-wrap" style={{ maxHeight: 420 }}>
             <table className="tbl">
               <thead><tr><th className="num">#</th><th>Family</th><th className="num">Spacing µm</th><th className="num">φ</th><th className="num">β per fluid</th><th className="num">Mean width</th><th>Status</th></tr></thead>
               <tbody>{rows.map((x, i) => <tr key={x.depth_family + x.spacing_um}>
@@ -252,7 +252,7 @@ function Catalogue() {
           </>}
         </Panel>
         <Panel title={`Surface ${sel}`} actions={<select className="input" aria-label="Surface" style={{ width: 'auto' }} value={sel} onChange={e => setSel(e.target.value)}>{names.map(n => <option key={n}>{n}</option>)}</select>}>
-          <img src={`/sem/${sel}_43.jpg`} alt={`SEM image of ${sel} at 43 times magnification`} style={{ borderRadius: 6, border: '1px solid var(--line)', marginBottom: 12 }} loading="lazy" />
+          <div style={{ marginBottom: 12 }}><Zoomable src={`/sem/${sel}_43.jpg`} alt={`SEM image of ${sel} at 43 times magnification`} /></div>
           {x && <div className="stack" style={{ gap: 6 }}>
             <div className="mono small">φ = {fmt(x.phi, 3)} ± {fmt(x.phi_sd, 3)} · depth {x.depth_um} µm</div>
             <div className="xs faint">{x.source}</div>

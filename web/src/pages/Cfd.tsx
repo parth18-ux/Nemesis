@@ -47,7 +47,7 @@ export default function Cfd() {
         Everything on this page is simulated. It is never mixed with measurements.
       </PageHead>
       {noSolver && <div style={{ marginBottom: 16 }}><Alert tone="warn" title="Live simulation is not available on this server">
-        <p>{sub.error?.status === 503 ? sub.error.message : cfd?.reason}. You can browse the saved sweep below. To run your own case, install Nemesis locally and build the solver as described in the README.</p></Alert></div>}
+        <p>{sub.error?.status === 503 ? sub.error.message : cfd?.reason}. You can browse the saved sweep below. To run your own case, install the project locally and build the solver as described in the README.</p></Alert></div>}
       <div className="split">
         <form className="panel" onSubmit={submit} aria-label="Simulation inputs"><div className="panel-b stack">
           <FluidFields s={s} set={set} fluids={fluids} />
@@ -104,17 +104,17 @@ function Saved({ s, theta, fluids }: { s: ImpactState; theta: number; fluids?: R
     <div className="stack">
       {cur && <Panel title={picked ? 'Selected saved run' : 'Saved run nearest your inputs'} actions={<Badge tone="sim">Precomputed simulation</Badge>}>
         <div className="stack">
-          <div className="stat"><div className="k">Simulated β<sub>max</sub></div><div className="hero-number" data-testid="cfd-beta">{fmt(cur.beta_cfd as number, 3)}</div></div>
+          <div className="stat"><div className="k">Simulated β<sub>max</sub></div><div className="hero-number sim" data-testid="cfd-beta">{fmt(cur.beta_cfd as number, 3)}</div></div>
           {far && <Alert tone="warn">This run is far from your inputs. It is shown as it was computed, not interpolated.</Alert>}
           {s.fluid === 'custom' && <Alert tone="info">Your fluid is custom. The sweep fluid with the closest viscosity is shown{gly ? ` (${gly} wt% glycerol)` : ' (water)'}.</Alert>}
-          <div className="table-wrap"><table className="tbl"><thead><tr><th /><th className="num">We</th><th className="num">Re</th><th className="num">θ °</th><th className="num">V m/s</th><th className="num">D₀ mm</th></tr></thead><tbody>
+          <div tabIndex={0} className="table-wrap"><table className="tbl"><thead><tr><th /><th className="num">We</th><th className="num">Re</th><th className="num">θ °</th><th className="num">V m/s</th><th className="num">D₀ mm</th></tr></thead><tbody>
             <tr><td>Saved run</td><td className="num">{sig(cur.We as number)}</td><td className="num">{sig(cur.Re as number)}</td><td className="num">{sig(cur.theta as number)}</td><td className="num">{fmt(cur.V as number, 2)}</td><td className="num">{String(st.D_mm)}</td></tr>
             <tr><td>Your inputs</td><td className="num">{sig(We)}</td><td className="num">{sig(Re)}</td><td className="num">{sig(theta)}</td><td className="num">{fmt(s.V, 2)}</td><td className="num">{fmt(s.D_mm, 2)}</td></tr></tbody></table></div>
           <p className="xs faint" style={{ margin: 0 }}>Peak at t = {fmt(cur.t_max as number, 2)} D₀/V. The sweep stored β<sub>max</sub> and its time only, so there is no spreading curve; live jobs return the full curve.</p>
         </div>
       </Panel>}
       <Panel title={`All saved runs for ${gly ? `${gly} wt% glycerol` : 'water'}`} sub="βmax by We and contact angle · choose a cell" flush>
-        <div className="table-wrap"><table className="tbl"><thead><tr><th className="num">We</th>{Ts.map(t => <th key={t} className="num">θ {fmt(t, 1)}°</th>)}</tr></thead>
+        <div tabIndex={0} className="table-wrap"><table className="tbl"><thead><tr><th className="num">We</th>{Ts.map(t => <th key={t} className="num">θ {fmt(t, 1)}°</th>)}</tr></thead>
           <tbody>{Ws.map(w => <tr key={w}><td className="num">{fmt(w, 0)}</td>{Ts.map(t => { const r = mine.find(q => q.We === w && q.theta === t);
             return <td key={t} className="num">{r ? <button className="btn ghost sm" aria-pressed={r === cur} style={r === cur ? { background: 'var(--sim-soft)', color: 'var(--sim)' } : undefined} onClick={() => setPicked(r)}>{r.beta_cfd == null ? 'failed' : fmt(r.beta_cfd as number, 3)}</button> : '–'}</td> })}</tr>)}</tbody></table></div>
         <div className="panel-b stack" style={{ gap: 8 }}>
@@ -141,7 +141,7 @@ function Jobs({ open, setOpen, nonce }: { open: string | null; setOpen: (id: str
   return (
     <div className="stack">
       {cur && <JobView job={cur} />}
-      <Panel title="Jobs" flush><div className="table-wrap"><table className="tbl"><thead><tr><th>Job</th><th>State</th><th className="num">V m/s</th><th className="num">θ °</th><th className="num">β simulated</th><th>Submitted</th></tr></thead>
+      <Panel title="Jobs" flush><div tabIndex={0} className="table-wrap"><table className="tbl"><thead><tr><th>Job</th><th>State</th><th className="num">V m/s</th><th className="num">θ °</th><th className="num">β simulated</th><th>Submitted</th></tr></thead>
         <tbody>{jobs.map(j => <tr key={j.id} className={j.id === cur?.id ? 'sel' : undefined}><td><button className="btn ghost sm mono" onClick={() => setOpen(j.id)}>{j.id}</button></td><td><JobBadge status={j.status} /></td>
           <td className="num">{fmt(j.params.V as number, 2)}</td><td className="num">{fmt(j.params.theta as number, 0)}</td><td className="num">{fmt((j.result as CFDResult | null)?.beta_max, 3)}</td><td>{when(j.created)}</td></tr>)}</tbody></table></div></Panel>
     </div>
@@ -160,7 +160,7 @@ export function JobView({ job }: { job: Run }) {
         {job.status === 'failed' && <Alert tone="bad" title="The solver failed"><pre className="code">{job.error}</pre></Alert>}
         {(job.status === 'queued' || job.status === 'running') && <Loading label={job.status === 'queued' ? 'Waiting for the worker' : 'Solver running'} />}
         {r && <>
-          <div className="stat"><div className="k">Simulated β<sub>max</sub></div><div className="hero-number">{fmt(r.beta_max, 3)}</div></div>
+          <div className="stat"><div className="k">Simulated β<sub>max</sub></div><div className="hero-number sim">{fmt(r.beta_max, 3)}</div></div>
           {r.series?.t.length > 0 && <><XYChart ariaLabel="Simulated spreading diameter over time" xLabel="Time (D₀/V)" yLabel="D/D₀"
             bands={g ? [{ id: 'g', points: [[0, g.interval90.lower, g.interval90.upper], [Math.max(...r.series.t), g.interval90.lower, g.interval90.upper]] }] : []}
             lines={[{ id: 's', color: 'var(--sim)', points: r.series.t.map((t, i) => [t, r.series.D_D0[i]]) }]} hline={g ? { y: g.beta_max, label: 'wettability model βmax' } : undefined} />

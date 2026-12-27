@@ -2,6 +2,12 @@
 const P: Record<string, string> = {
   home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
   predict: 'M12 3s-6 7.5-6 11.5a6 6 0 0 0 12 0C18 10.5 12 3 12 3z',
+  physics: 'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM2 20h20M5 17c3-3 11-3 14 0M12 12v2',
+  validation: 'M4 4v16h16M7 17L19 6M9 9h.01M12 15h.01M15 12h.01M16 7h.01',
+  dashboard: 'M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z',
+  play: 'M7 4l13 8-13 8z',
+  pause: 'M8 4v16M16 4v16',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   compare: 'M4 20V10M10 20V4M16 20v-8M22 20H2',
   design: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6M17 14v6',
   wet: 'M2 18h20M6 18a6 6 0 0 1 12 0M12 6v3',

@@ -9,6 +9,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
 import './styles/home.css';
+import './styles/labs.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

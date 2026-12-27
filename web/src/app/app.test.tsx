@@ -26,7 +26,7 @@ describe('prediction lab', () => {
     expect(await screen.findByTestId('beta')).toHaveTextContent(fixtures.predict.beta_max.toFixed(3));
     expect(screen.getByTestId('interval')).toHaveTextContent(`${fixtures.predict.interval.lower.toFixed(3)} to ${fixtures.predict.interval.upper.toFixed(3)}`);
     expect(m.posts('/predict')).toHaveLength(1);
-    expect(m.posts('/predict')[0].body).toMatchObject({ D_mm: 2.4, V: 1.2, surface: 'D200', model: 'baseline', sigma: 0.07246 });
+    expect(m.posts('/predict')[0].body).toMatchObject({ D_mm: 2.5, V: 1.2, surface: 'D200', model: 'baseline', sigma: 0.07246 });
     expect(m.posts('/predict')[0].body.mu).toBeCloseTo(0.000943923, 9);
     expect(screen.getByRole('link', { name: 'run1' })).toHaveAttribute('href', '/runs?open=run1');
   });

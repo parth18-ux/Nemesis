@@ -1,8 +1,8 @@
 // The one place the web app talks to the backend. Same origin /api by default, so the Vercel rewrite and the
 // local FastAPI static mount both work; VITE_API_BASE overrides it for a separate API host.
 import type {
-  CFDIn, CurvePoint, ComparedPrediction, DI3Prediction, DatasetInfo, DatasetName, DatasetRows, DesignRow, FluidIn, Health, ImpactIn, InverseRow, Metadata, ModelKey,
-  Models, PagedRows, PhenomenaResponse, Prediction, RankRow, RecommendRow, RouteResponse, Run, RunKind, SemResult, SurfaceDescriptor,
+  CFDIn, CurvePoint, ComparedPrediction, DI3Prediction, DatasetInfo, DatasetName, DatasetRows, DesignRow, FluidIn, Health, ImpactIn, InverseRow, Leaderboard, Metadata, ModelKey,
+  Models, PagedRows, PhenomenaResponse, Prediction, Programme, RankRow, RecommendRow, RouteResponse, Run, RunKind, SemResult, Split, SurfaceDescriptor, Validation, ValidationIndex,
 } from './types';
 
 export const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') ?? '/api';
@@ -92,6 +92,10 @@ export const api = {
   semMeasure: (form: FormData, o: S = {}) => request<SemResult>('/sem/measure', { ...o, form, timeoutMs: 90_000 }),
   cfdSubmit: (body: CFDIn, o: S = {}) => request<{ id: string; status: Run['status']; Re: number; We: number }>('/cfd/jobs', { ...o, json: body }),
   cfdJobs: (o: S = {}) => request<Run[]>('/cfd/jobs', o),
+  validationIndex: (o: S = {}) => request<ValidationIndex>('/validation', { ...o, timeoutMs: 45_000 }),
+  validation: (split: Split, model?: string, o: S = {}) => request<Validation>(`/validation/${split}`, { ...o, query: { model } }),
+  leaderboard: (o: S = {}) => request<Leaderboard>('/leaderboard', { ...o, timeoutMs: 45_000 }),
+  programme: (o: S = {}) => request<Programme>('/programme', { ...o, timeoutMs: 45_000 }),
   runs: (q: { kind?: RunKind; limit?: number } = {}, o: S = {}) => request<Run[]>('/runs', { ...o, query: q }),
   run: (id: string, o: S = {}) => request<Run>(`/runs/${encodeURIComponent(id)}`, o),
 };

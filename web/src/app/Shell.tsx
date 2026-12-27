@@ -38,7 +38,7 @@ class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean 
 }
 
 const ITEMS = NAV.flatMap(g => g.items);
-const TABBAR: [string, string][] = [['/', 'Overview'], ['/predict', 'Predict'], ['/design', 'Design'], ['/sem', 'SEM'], ['/data', 'Data']];
+const TABBAR: [string, string][] = [['/', 'Overview'], ['/physics', 'Physics'], ['/predict', 'Predict'], ['/validation', 'Validate'], ['/dashboard', 'Research']];
 
 export function Shell() {
   const [theme, toggle] = useTheme();
@@ -63,7 +63,7 @@ export function Shell() {
     <div className={`shell${rail ? ' rail' : ''}`}>
       <a className="skip" href="#main">Skip to content</a>
       <nav className={`nav${open ? ' open' : ''}`} aria-label="Main">
-        <NavLink to="/" className="brand" end aria-label="Droplet Intelligence home"><Logo /><div><b>Droplet</b><span>Intelligence 3.2</span></div></NavLink>
+        <NavLink to="/" className="brand" end aria-label="Droplet Intelligence 3.2, home"><Logo /><div><b>Droplet</b>{' '}<span>Intelligence 3.2</span></div></NavLink>
         <div className="nav-links" ref={links} onClick={e => (e.target as HTMLElement).closest('a') && setOpen(false)}>
           <div className="nav-ind" ref={ind} />
           {NAV.map(g => (

@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { Row } from '../api/types';
 import { sig } from '../utils/format';
 
-export interface Col { key: string; label: string; num?: boolean; fmt?: (v: Row[string], r: Row) => string }
+export interface Col { key: string; label: string; num?: boolean; fmt?: (v: Row[string], r: Row) => ReactNode; wrap?: boolean }
 
 export function cell(v: Row[string], c: Col, r: Row) {
   if (c.fmt) return c.fmt(v, r);
@@ -27,7 +27,7 @@ export function DataTable({ rows, cols, pageSize = 25, caption }: { rows: Row[];
   const view = sorted.slice((p - 1) * pageSize, p * pageSize);
   return (
     <>
-      <div className="table-wrap">
+      <div tabIndex={0} className="table-wrap">
         <table className="tbl">
           <caption className="sr-only">{caption}</caption>
           <thead><tr>{cols.map(c => (
@@ -35,7 +35,7 @@ export function DataTable({ rows, cols, pageSize = 25, caption }: { rows: Row[];
               <button onClick={() => { setSort(s => s?.k === c.key ? { k: c.key, desc: !s.desc } : { k: c.key, desc: false }); setPage(1) }}>
                 {c.label}{sort?.k === c.key ? (sort.desc ? ' ↓' : ' ↑') : ''}</button>
             </th>))}</tr></thead>
-          <tbody>{view.map((r, i) => <tr key={i}>{cols.map(c => <td key={c.key} className={c.num ? 'num' : undefined}>{cell(r[c.key], c, r)}</td>)}</tr>)}</tbody>
+          <tbody>{view.map((r, i) => <tr key={i}>{cols.map(c => <td key={c.key} className={c.num ? 'num' : c.wrap ? 'wrap' : undefined}>{cell(r[c.key], c, r)}</td>)}</tr>)}</tbody>
         </table>
       </div>
       <Pager page={p} pages={pages} total={sorted.length} pageSize={pageSize} onPage={setPage} />

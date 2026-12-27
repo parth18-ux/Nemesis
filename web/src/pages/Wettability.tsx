@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '../api/client';
 import type { DI3Prediction, FluidIn, ModelCard } from '../api/types';
-import { Alert, Badge, Empty, ErrorBox, EvidenceBadge, KV, Loading, NumberField, PageHead, Panel, Provenance } from '../components/ui';
+import { Alert, Badge, Empty, ErrorBox, EvidenceBadge, KV, Loading, NumberField, PageHead, Panel, Provenance, Slider } from '../components/ui';
 import { toSI } from '../features/fluids';
 import { FluidFields, ImpactFields, impactErrors, useImpact, useReference } from '../features/impact';
 import { PredictionView } from '../features/PredictionView';
@@ -28,7 +28,7 @@ export default function Wettability() {
   const p = w.data as DI3Prediction | undefined;
   return (
     <>
-      <PageHead eyebrow="Predict · separate model" title="Wettability workspace">
+      <PageHead eyebrow="Models and surfaces" title="Wettability workspace">
         A second Gaussian process, trained on Panjan et al. (2026): smooth and coated substrates from hydrophilic glass to superhydrophobic coatings.
         It corrects the Pasandideh-Fard energy balance, which takes the advancing contact angle as an input. It does not know about laser texture and
         is kept apart from the main predictor: its inputs, data and evidence are different.
@@ -41,7 +41,7 @@ export default function Wettability() {
             <fieldset className="fields"><legend>Substrate</legend>
               <NumberField label="Advancing contact angle θadv" unit="°" value={theta} onChange={setTheta} step={1} max={180}
                 hint="Of water on the substrate. For other liquids the training data used the surface's water angle." />
-              <input type="range" min={10} max={175} value={Number.isFinite(theta) ? theta : 110} onChange={e => setTheta(Number(e.target.value))} aria-label="Advancing contact angle slider" />
+              <Slider min={10} max={175} value={Number.isFinite(theta) ? theta : 110} onChange={setTheta} label="Advancing contact angle slider" />
             </fieldset>
             <ImpactFields s={s} set={set} support={release?.support} />
             {errors.length > 0 && <Alert tone="warn"><ul>{errors.map(e => <li key={e}>{e}</li>)}</ul></Alert>}
@@ -53,7 +53,7 @@ export default function Wettability() {
             {w.error && <ErrorBox error={w.error} what="Wettability prediction" />}
             {!p && !w.busy && !w.error && <Empty>Set the contact angle and impact, then press Predict.</Empty>}
             {w.busy && !p && <Loading lines={4} />}
-            {p && <div className="stack" style={{ opacity: w.busy ? .55 : 1 }}>
+            {p && <div className={`stack${w.busy ? ' busy' : ''}`}>
               <PredictionView p={p} modelKey="wettability" runId={w.runId} />
               <div className="grid g2">
                 <div className="panel" style={{ boxShadow: 'none' }}><div className="panel-b">

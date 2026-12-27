@@ -69,7 +69,9 @@ function useSeen() {
   return [ref, seen] as const;
 }
 
-const V = { min: 0.5, max: 1.7, n: 61 }, step = (V.max - V.min) / (V.n - 1), D_mm = 2.4;
+const V = { min: 0.5, max: 1.7, n: 61 }, step = (V.max - V.min) / (V.n - 1);
+/** Drop size measured with each fluid (Može et al. means, rounded): the model has not seen water drops of glycerol size. */
+const dropFor = (glycerol: string) => Number(glycerol) >= 60 ? 2.3 : 2.5;
 interface Sweep { pts: CurvePoint[]; surface: string; fluid: string }
 
 /** Every slider stop is one of the 61 speeds the API was asked for, so each number shown is a model answer, never an interpolation. */
@@ -79,10 +81,10 @@ function Instrument() {
   const [surface, setSurface] = useState('D200'), [fl, setFl] = useState('0'), [i, setI] = useState(35);
   const f = fluids.find(x => x.key === fl);
   const q = useQuery<Sweep>(seen && f ? `home:${surface}:${fl}` : null, async signal => {
-    const r = await api.curve({ D_mm, V: 1, ...toSI(f!), surface, model: 'baseline', V_min: V.min, V_max: V.max, n: V.n }, { signal });
+    const r = await api.curve({ D_mm: dropFor(fl), V: 1, ...toSI(f!), surface, model: 'baseline', V_min: V.min, V_max: V.max, n: V.n }, { signal });
     return { ...r, data: { pts: r.data, surface, fluid: f!.label } };
   });
-  const d = q.data, p = d?.pts[i];
+  const d = q.data, p = d?.pts[i], D_mm = dropFor(fl);
   const names = Object.keys(surf.data ?? {});
   return (
     <section className="home-sec" ref={ref} aria-label="Live instrument">

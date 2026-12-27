@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
-import { NAV } from '../app/nav';
+import { LABS, NAV } from '../app/nav';
 import type { ApiError } from '../api/client';
 import { check, type Limit } from '../features/fluids';
 import type { EvidenceLevel } from '../features/fluids';
@@ -24,6 +24,7 @@ export function PageHead({ eyebrow, title, children, actions }: { eyebrow?: stri
         <div>{eyebrow && <div className="eyebrow">{eyebrow}</div>}<h1>{title}</h1></div>
         <div>{children && <p>{children}</p>}{actions && <div className="row">{actions}</div>}</div>
       </div>
+      {LABS.some(l => l.to === pathname) && <nav className="labs" aria-label="Laboratories">{LABS.map((l, i) => <Link key={l.to} to={l.to} aria-current={l.to === pathname ? 'page' : undefined}><span className="mono">{i + 1}</span>{l.label}</Link>)}</nav>}
     </header>
   );
 }
@@ -180,4 +181,16 @@ export function RunLink({ id }: { id?: string }) {
 
 export function KV({ rows }: { rows: [ReactNode, ReactNode][] }) {
   return <dl className="kv">{rows.map(([k, v], i) => <div key={i} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
+}
+
+/** A command or hash that can be copied. */
+export function Copy({ text, label }: { text: string; label: string }) {
+  const [done, set] = useState(false);
+  return <button type="button" className="copy" onClick={async () => { try { await navigator.clipboard.writeText(text); set(true); setTimeout(() => set(false), 1600) } catch { /* clipboard blocked: the text stays selectable */ } }}>
+    <code>{text}</code><Icon name={done ? 'ok' : 'copy'} size={14} /><span className="sr-only" role="status">{done ? 'Copied' : label}</span></button>;
+}
+
+const REPO = 'https://github.com/parth18-ux/Nemesis';
+export function Commit({ id }: { id?: string | null }) {
+  return id ? <a className="mono" href={`${REPO}/commit/${id}`} target="_blank" rel="noreferrer">{id}</a> : <span className="faint">not committed yet</span>;
 }

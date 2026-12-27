@@ -1,0 +1,17 @@
+[
+ {"title": "Cross-surface prediction", "state": "done", "note": "Frozen baseline and the DI3 model scored on 12 surfaces, each left out in turn.", "ref": "experiments/v21_baseline_refit"},
+ {"title": "Unseen fluids", "state": "done", "note": "The Laan mean is what carries over to fluids the model never saw.", "ref": "experiments/p5_unified_laan__lofo"},
+ {"title": "Surface and fluid both unseen", "state": "done", "note": "The hardest split on the main dataset. The DI3 model degrades less than the baseline.", "ref": "experiments/p5_unified_laan__losfo"},
+ {"title": "Contact angle in the Laan formula", "state": "done", "note": "Two fitted constants beat the published formula on unseen fluid families.", "ref": "experiments/g2_wet_transfer"},
+ {"title": "Simulation as a prior", "state": "done", "note": "Negative result: CFD features did not improve the learned model.", "ref": "experiments/p4_cfd_mean"},
+ {"title": "Viscoelastic correction", "state": "done", "note": "Negative result: a relaxation time term does not beat a constant offset on held-out liquids.", "ref": "experiments/v3_ve_correction"},
+ {"title": "Shear-thinning drops", "state": "done", "note": "Negative result: the published model over-predicts xanthan drops, so these fluids stay refused.", "ref": "experiments/x1_xanthan_impact"},
+ {"title": "Platform 3.2 and the four laboratories", "state": "active", "note": "Interface, validation records and this dashboard."},
+ {"title": "Breakup: literature and data review", "state": "active", "note": "Find open data before any model is written.", "ref": "reports/BREAKUP_REVIEW_2026-12-27.md"},
+ {"title": "Independent laboratory test", "state": "blocked", "note": "Needs impacts on laser textured surfaces measured outside the original laboratory."},
+ {"title": "Viscoelastic impact data (Bonn group)", "state": "blocked", "note": "Requested on 24 December, no reply expected. The evidence level stays unchanged."},
+ {"title": "Interval on unseen coatings", "state": "planned", "note": "The transfer interval covers too little on polyols and the superhydrophobic coating.", "ref": "experiments/u2_transfer_interval"},
+ {"title": "CFD on wetting surfaces", "state": "planned", "note": "The solver over-predicts spreading below an advancing angle of 130 degrees.", "ref": "experiments/v1_cfd_validation"},
+ {"title": "Rebound against deposition", "state": "planned", "note": "Every main dataset impact rebounds, so data with deposited drops is needed first."},
+ {"title": "Coalescence on a plate", "state": "planned", "note": "The free-drop law fails on sessile drops and needs a geometry term.", "ref": "experiments/c3_coalescence_cross"}
+]

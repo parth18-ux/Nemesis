@@ -1,0 +1,342 @@
+{
+  "name": "v21_baseline_refit__losfo",
+  "spec": [
+    "di3.candidates",
+    "V21",
+    {
+      "kind": "baseline"
+    }
+  ],
+  "note": "Exact v2.1 baseline class, refit from scratch [unseen surface and unseen fluid together]",
+  "target": "beta",
+  "split": "combo",
+  "loso": {
+    "rmse": 0.08150461335944022,
+    "macro_rmse": 0.08109826998981738,
+    "worst_rmse": 0.09350308706402587,
+    "worst_surface": "D50",
+    "mae": 0.06801909973167407,
+    "mape_pct": 3.3636948123847614,
+    "bias": 0.018735280727277433,
+    "coverage90": 0.8237650200267023,
+    "mean_width": 0.2052140712397073,
+    "per_surface_rmse": {
+      "D100": 0.06942368864619632,
+      "D200": 0.08069491391473615,
+      "D400": 0.0842675205817582,
+      "D50": 0.09350308706402587,
+      "D600": 0.0891793050368791,
+      "D800": 0.07407424227840953,
+      "S100": 0.08374159122324663,
+      "S200": 0.08462001271833967,
+      "S400": 0.07857342016101129,
+      "S50": 0.06482128224230559,
+      "S600": 0.07914364554289068,
+      "S800": 0.09113653046800978
+    },
+    "per_surface_coverage": {
+      "D100": 0.944,
+      "D200": 0.704,
+      "D400": 0.712,
+      "D50": 0.92,
+      "D600": 0.728,
+      "D800": 0.896,
+      "S100": 0.792,
+      "S200": 0.8306451612903226,
+      "S400": 0.8,
+      "S50": 0.976,
+      "S600": 0.8,
+      "S800": 0.782258064516129
+    },
+    "per_fluid": {
+      "0": {
+        "rmse": 0.07105163121958404,
+        "coverage": 0.9,
+        "bias": 0.013859453917673376,
+        "n": 300
+      },
+      "20": {
+        "rmse": 0.07184427963872814,
+        "coverage": 0.8422818791946308,
+        "bias": -0.009308517960284687,
+        "n": 298
+      },
+      "60": {
+        "rmse": 0.07294522466615998,
+        "coverage": 0.7533333333333333,
+        "bias": 0.057507846333977354,
+        "n": 300
+      },
+      "78": {
+        "rmse": 0.07803736255150626,
+        "coverage": 0.8,
+        "bias": -0.07067954350545756,
+        "n": 300
+      },
+      "91": {
+        "rmse": 0.10763068063110749,
+        "coverage": 0.8233333333333334,
+        "bias": 0.1021102061925616,
+        "n": 300
+      }
+    },
+    "nlpd_log": -1.832803258263276
+  },
+  "q_loso_calibrated": 1.8827359331911362,
+  "refh_nominal": null,
+  "refh_calibrated": null,
+  "cost": {
+    "wall_seconds": 173.44368314743042,
+    "workers": 3,
+    "mean_fit_seconds": 8.541749413808187,
+    "predict_ms_per_row": 0.17966044611401027
+  },
+  "fold_info": {
+    "D100|0": {
+      "kernel": "2.98**2 * Matern(length_scale=[8.13, 7.78, 11.3, 21.2, 22.2], nu=1.5) + WhiteKernel(noise_level=0.00187)",
+      "warnings": []
+    },
+    "D100|20": {
+      "kernel": "3.33**2 * Matern(length_scale=[10.2, 9.83, 11.3, 54.9, 13.3], nu=1.5) + WhiteKernel(noise_level=0.00243)",
+      "warnings": []
+    },
+    "D100|60": {
+      "kernel": "2.93**2 * Matern(length_scale=[7.6, 9.09, 10.8, 21.1, 21.1], nu=1.5) + WhiteKernel(noise_level=0.00241)",
+      "warnings": []
+    },
+    "D100|91": {
+      "kernel": "2.66**2 * Matern(length_scale=[9.31, 8.17, 10.1, 19.5, 17.2], nu=1.5) + WhiteKernel(noise_level=0.00279)",
+      "warnings": []
+    },
+    "D100|78": {
+      "kernel": "2.19**2 * Matern(length_scale=[5.73, 7.52, 8.91, 20.4, 15.4], nu=1.5) + WhiteKernel(noise_level=0.00242)",
+      "warnings": []
+    },
+    "D200|0": {
+      "kernel": "3.15**2 * Matern(length_scale=[9.07, 7.52, 12.5, 23.5, 20.6], nu=1.5) + WhiteKernel(noise_level=0.00196)",
+      "warnings": []
+    },
+    "D200|60": {
+      "kernel": "3.12**2 * Matern(length_scale=[8.4, 8.86, 11.3, 21.8, 20.5], nu=1.5) + WhiteKernel(noise_level=0.00253)",
+      "warnings": []
+    },
+    "D200|20": {
+      "kernel": "3.56**2 * Matern(length_scale=[11.5, 9.56, 12.7, 55.5, 14.8], nu=1.5) + WhiteKernel(noise_level=0.00256)",
+      "warnings": []
+    },
+    "D200|78": {
+      "kernel": "2.25**2 * Matern(length_scale=[6.23, 7.09, 9.2, 23.6, 13.9], nu=1.5) + WhiteKernel(noise_level=0.00258)",
+      "warnings": []
+    },
+    "D200|91": {
+      "kernel": "2.71**2 * Matern(length_scale=[9.94, 7.75, 10.4, 20.3, 16.5], nu=1.5) + WhiteKernel(noise_level=0.00295)",
+      "warnings": []
+    },
+    "D400|0": {
+      "kernel": "3.97**2 * Matern(length_scale=[11.5, 8.84, 21.2, 20.6, 26.3], nu=1.5) + WhiteKernel(noise_level=0.00188)",
+      "warnings": []
+    },
+    "D400|20": {
+      "kernel": "3.95**2 * Matern(length_scale=[13.3, 9.7, 13.6, 30.3, 21.4], nu=1.5) + WhiteKernel(noise_level=0.00239)",
+      "warnings": []
+    },
+    "D400|60": {
+      "kernel": "3.24**2 * Matern(length_scale=[8.51, 9.38, 13.2, 21.3, 20.4], nu=1.5) + WhiteKernel(noise_level=0.00239)",
+      "warnings": []
+    },
+    "D400|78": {
+      "kernel": "2.43**2 * Matern(length_scale=[6.77, 7.68, 11.2, 19.6, 15.9], nu=1.5) + WhiteKernel(noise_level=0.00241)",
+      "warnings": []
+    },
+    "D400|91": {
+      "kernel": "2.85**2 * Matern(length_scale=[10.5, 8.1, 12.3, 18.7, 17.6], nu=1.5) + WhiteKernel(noise_level=0.00276)",
+      "warnings": []
+    },
+    "D50|20": {
+      "kernel": "2.48**2 * Matern(length_scale=[9.06, 6.83, 9.54, 61.5, 17.1], nu=1.5) + WhiteKernel(noise_level=0.00255)",
+      "warnings": []
+    },
+    "D50|0": {
+      "kernel": "2.94**2 * Matern(length_scale=[8.8, 6.86, 12.1, 25.3, 34.8], nu=1.5) + WhiteKernel(noise_level=0.00188)",
+      "warnings": []
+    },
+    "D50|60": {
+      "kernel": "2.41**2 * Matern(length_scale=[7.43, 6.56, 10.4, 23.8, 28.3], nu=1.5) + WhiteKernel(noise_level=0.00253)",
+      "warnings": []
+    },
+    "D50|91": {
+      "kernel": "2.19**2 * Matern(length_scale=[8.72, 6.02, 9.71, 21.7, 23.1], nu=1.5) + WhiteKernel(noise_level=0.00293)",
+      "warnings": []
+    },
+    "D50|78": {
+      "kernel": "1.87**2 * Matern(length_scale=[5.33, 5.89, 8.56, 23.3, 20.6], nu=1.5) + WhiteKernel(noise_level=0.00256)",
+      "warnings": []
+    },
+    "D600|0": {
+      "kernel": "3.11**2 * Matern(length_scale=[8.59, 6.97, 11.5, 21.8, 28], nu=1.5) + WhiteKernel(noise_level=0.00169)",
+      "warnings": []
+    },
+    "D600|60": {
+      "kernel": "2.19**2 * Matern(length_scale=[6.25, 4.65, 9.55, 18, 31.6], nu=1.5) + WhiteKernel(noise_level=0.00233)",
+      "warnings": []
+    },
+    "D600|78": {
+      "kernel": "1.72**2 * Matern(length_scale=[4.98, 4.36, 7.89, 17.8, 18.1], nu=1.5) + WhiteKernel(noise_level=0.0023)",
+      "warnings": []
+    },
+    "D600|20": {
+      "kernel": "2.08**2 * Matern(length_scale=[6.7, 4.37, 8.41, 123, 14.5], nu=1.5) + WhiteKernel(noise_level=0.00239)",
+      "warnings": []
+    },
+    "D600|91": {
+      "kernel": "1.89**2 * Matern(length_scale=[7.37, 4.2, 8.57, 17.1, 19.5], nu=1.5) + WhiteKernel(noise_level=0.00264)",
+      "warnings": []
+    },
+    "D800|0": {
+      "kernel": "3.31**2 * Matern(length_scale=[9.38, 7.58, 15.2, 20.3, 33.4], nu=1.5) + WhiteKernel(noise_level=0.00179)",
+      "warnings": []
+    },
+    "D800|20": {
+      "kernel": "3.27**2 * Matern(length_scale=[11, 6.1, 13.6, 24.6, 33.4], nu=1.5) + WhiteKernel(noise_level=0.00221)",
+      "warnings": []
+    },
+    "D800|60": {
+      "kernel": "2.06**2 * Matern(length_scale=[5.52, 4.24, 9.88, 15.6, 45.9], nu=1.5) + WhiteKernel(noise_level=0.00227)",
+      "warnings": []
+    },
+    "D800|78": {
+      "kernel": "1.77**2 * Matern(length_scale=[4.8, 4.44, 9.18, 15.6, 24.5], nu=1.5) + WhiteKernel(noise_level=0.0023)",
+      "warnings": []
+    },
+    "D800|91": {
+      "kernel": "2.19**2 * Matern(length_scale=[8.05, 5.03, 10.5, 16.3, 24.6], nu=1.5) + WhiteKernel(noise_level=0.00261)",
+      "warnings": []
+    },
+    "S100|0": {
+      "kernel": "2.85**2 * Matern(length_scale=[8.2, 6.85, 12.2, 32.9, 17.8], nu=1.5) + WhiteKernel(noise_level=0.00198)",
+      "warnings": []
+    },
+    "S100|78": {
+      "kernel": "2.06**2 * Matern(length_scale=[5.52, 6.33, 9.12, 27.5, 13.1], nu=1.5) + WhiteKernel(noise_level=0.00255)",
+      "warnings": []
+    },
+    "S100|20": {
+      "kernel": "3.47**2 * Matern(length_scale=[11.2, 9.16, 12.4, 37.1, 15.7], nu=1.5) + WhiteKernel(noise_level=0.0025)",
+      "warnings": []
+    },
+    "S100|60": {
+      "kernel": "2.82**2 * Matern(length_scale=[7.61, 7.39, 11.7, 36.7, 17.1], nu=1.5) + WhiteKernel(noise_level=0.00256)",
+      "warnings": []
+    },
+    "S100|91": {
+      "kernel": "2.32**2 * Matern(length_scale=[8.35, 6.35, 9.8, 30.6, 13.6], nu=1.5) + WhiteKernel(noise_level=0.00294)",
+      "warnings": []
+    },
+    "S200|0": {
+      "kernel": "3.53**2 * Matern(length_scale=[9.56, 8.71, 14, 22.9, 24.7], nu=1.5) + WhiteKernel(noise_level=0.00179)",
+      "warnings": []
+    },
+    "S200|20": {
+      "kernel": "3.16**2 * Matern(length_scale=[10.1, 7.85, 10.6, 87.5, 14.8], nu=1.5) + WhiteKernel(noise_level=0.00241)",
+      "warnings": []
+    },
+    "S200|60": {
+      "kernel": "2.69**2 * Matern(length_scale=[6.64, 7.49, 9.61, 57.8, 15.9], nu=1.5) + WhiteKernel(noise_level=0.00237)",
+      "warnings": []
+    },
+    "S200|91": {
+      "kernel": "2.73**2 * Matern(length_scale=[9.13, 7.32, 9.71, 56.8, 14.5], nu=1.5) + WhiteKernel(noise_level=0.00272)",
+      "warnings": []
+    },
+    "S200|78": {
+      "kernel": "2.26**2 * Matern(length_scale=[5.62, 7.01, 8.79, 47.8, 13.3], nu=1.5) + WhiteKernel(noise_level=0.00236)",
+      "warnings": []
+    },
+    "S400|0": {
+      "kernel": "3.28**2 * Matern(length_scale=[9.12, 7.72, 12.3, 26.9, 23], nu=1.5) + WhiteKernel(noise_level=0.0018)",
+      "warnings": []
+    },
+    "S400|20": {
+      "kernel": "3.03**2 * Matern(length_scale=[9.93, 6.7, 10.8, 22.1, 25.3], nu=1.5) + WhiteKernel(noise_level=0.00222)",
+      "warnings": []
+    },
+    "S400|60": {
+      "kernel": "2.84**2 * Matern(length_scale=[7.53, 7.94, 10.4, 22.6, 19.5], nu=1.5) + WhiteKernel(noise_level=0.00228)",
+      "warnings": []
+    },
+    "S400|91": {
+      "kernel": "2.53**2 * Matern(length_scale=[9.19, 7.02, 9.58, 20, 16.7], nu=1.5) + WhiteKernel(noise_level=0.00264)",
+      "warnings": []
+    },
+    "S50|0": {
+      "kernel": "2.84**2 * Matern(length_scale=[7.99, 6.53, 10.6, 25.6, 22.6], nu=1.5) + WhiteKernel(noise_level=0.0019)",
+      "warnings": []
+    },
+    "S400|78": {
+      "kernel": "2.15**2 * Matern(length_scale=[5.89, 6.6, 8.72, 19.2, 16.1], nu=1.5) + WhiteKernel(noise_level=0.0023)",
+      "warnings": []
+    },
+    "S50|60": {
+      "kernel": "2.74**2 * Matern(length_scale=[7.44, 7.26, 10.8, 22.7, 20.5], nu=1.5) + WhiteKernel(noise_level=0.00254)",
+      "warnings": []
+    },
+    "S50|20": {
+      "kernel": "2.99**2 * Matern(length_scale=[9.69, 7.29, 10.8, 25.6, 18.5], nu=1.5) + WhiteKernel(noise_level=0.00251)",
+      "warnings": []
+    },
+    "S50|78": {
+      "kernel": "1.99**2 * Matern(length_scale=[5.48, 5.99, 8.56, 20.2, 15.1], nu=1.5) + WhiteKernel(noise_level=0.00255)",
+      "warnings": []
+    },
+    "S50|91": {
+      "kernel": "2.37**2 * Matern(length_scale=[8.65, 6.58, 9.49, 20.1, 16], nu=1.5) + WhiteKernel(noise_level=0.00292)",
+      "warnings": []
+    },
+    "S600|0": {
+      "kernel": "3.02**2 * Matern(length_scale=[8.51, 7.07, 11.5, 24.2, 25.8], nu=1.5) + WhiteKernel(noise_level=0.00179)",
+      "warnings": []
+    },
+    "S600|20": {
+      "kernel": "3.39**2 * Matern(length_scale=[11.2, 9.25, 13.1, 23.8, 13.1], nu=1.5) + WhiteKernel(noise_level=0.00223)",
+      "warnings": []
+    },
+    "S600|60": {
+      "kernel": "2.89**2 * Matern(length_scale=[8.18, 7.97, 10.4, 19.9, 19], nu=1.5) + WhiteKernel(noise_level=0.00227)",
+      "warnings": []
+    },
+    "S600|78": {
+      "kernel": "2.11**2 * Matern(length_scale=[6.11, 6.38, 8.87, 18.3, 13.6], nu=1.5) + WhiteKernel(noise_level=0.00228)",
+      "warnings": []
+    },
+    "S600|91": {
+      "kernel": "2.42**2 * Matern(length_scale=[9.16, 6.68, 9.38, 17.4, 14.7], nu=1.5) + WhiteKernel(noise_level=0.00262)",
+      "warnings": []
+    },
+    "S800|0": {
+      "kernel": "3.3**2 * Matern(length_scale=[9, 7.83, 13.3, 26.2, 23.9], nu=1.5) + WhiteKernel(noise_level=0.00182)",
+      "warnings": []
+    },
+    "S800|20": {
+      "kernel": "3.6**2 * Matern(length_scale=[11, 8.94, 15.6, 89.5, 15.4], nu=1.5) + WhiteKernel(noise_level=0.00256)",
+      "warnings": []
+    },
+    "S800|60": {
+      "kernel": "2.51**2 * Matern(length_scale=[6.71, 6.64, 9.29, 56.5, 16], nu=1.5) + WhiteKernel(noise_level=0.00252)",
+      "warnings": []
+    },
+    "S800|78": {
+      "kernel": "2.36**2 * Matern(length_scale=[6.55, 7.07, 9.95, 42.4, 14.2], nu=1.5) + WhiteKernel(noise_level=0.00254)",
+      "warnings": []
+    },
+    "S800|91": {
+      "kernel": "2.77**2 * Matern(length_scale=[10.1, 7.35, 10.7, 52.7, 15], nu=1.5) + WhiteKernel(noise_level=0.0029)",
+      "warnings": []
+    }
+  },
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+  },
+  "code_sha256": "0f2be39ddb0484cec7eb117811ca0163487538562d953f59c11b4101ed484bc3"
+}

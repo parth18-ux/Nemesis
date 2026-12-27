@@ -198,7 +198,7 @@ export function IntervalRows({ rows, xLabel, ariaLabel, refLine, domain }: {
 
 /** Horizontal bars with an optional target tick (e.g. interval coverage against 90%). */
 export function Bars({ rows, max, target, ariaLabel, format = v => sig(v, 3) }: {
-  rows: { label: string; value: number; highlight?: boolean; tone?: string }[]; max?: number; target?: number; ariaLabel: string; format?: (v: number) => string;
+  rows: { label: string; value: number; highlight?: boolean; tone?: string; text?: string }[]; max?: number; target?: number; ariaLabel: string; format?: (v: number) => string;
 }) {
   const [wrap, W] = useWidth(), narrow = W < 460;
   const rowH = narrow ? 40 : 26, bar = narrow ? 24 : 6, m = { l: narrow ? 0 : labelRoom(rows), r: 80, t: 4, b: 4 }, H = m.t + m.b + rows.length * rowH;
@@ -214,7 +214,7 @@ export function Bars({ rows, max, target, ariaLabel, format = v => sig(v, 3) }: 
             <text x={narrow ? 0 : m.l - 10} y={y + (narrow ? 16 : rowH / 2 + 4)} textAnchor={narrow ? 'start' : 'end'} style={{ fill: r.highlight ? 'var(--fg)' : 'var(--fg-muted)', fontFamily: 'var(--font-sans)', fontSize: 12, fontWeight: r.highlight ? 600 : 400 }}>{r.label}</text>
             <rect x={m.l} y={y + bar} width={W - m.l - m.r} height={12} fill="var(--line)" />
             <rect x={m.l} y={y + bar} width={X(g[i]) - m.l} height={12} fill={r.tone ?? (r.highlight ? 'var(--accent)' : 'var(--fg-faint)')} />
-            <text x={W - m.r + 8} y={y + bar + 11} style={{ fill: 'var(--fg)' }}>{format(r.value)}</text>
+            <text x={W - m.r + 8} y={y + bar + 11} style={{ fill: 'var(--fg)' }}>{r.text ?? format(r.value)}</text>
           </g>
         );
       })}

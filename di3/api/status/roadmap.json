@@ -8,6 +8,7 @@
  {"title": "Shear-thinning drops", "state": "done", "note": "Negative result: the published model over-predicts xanthan drops, so these fluids stay refused.", "ref": "experiments/x1_xanthan_impact"},
  {"title": "Platform 3.2 and the four laboratories", "state": "done", "note": "Interface, validation records and this dashboard."},
  {"title": "Breakup: literature and data review", "state": "done", "note": "No open table of labelled breakup events was found, so no model is written.", "ref": "reports/BREAKUP_REVIEW_2026-12-27.md"},
+ {"title": "Synthetic contact angle cases in the tests", "state": "done", "note": "Invented angles that check the code on every path that takes one. They are not evidence of accuracy and are in no training data or score.", "ref": "tests/test_synthetic_angles.py"},
  {"title": "Independent laboratory test", "state": "blocked", "note": "Needs impacts on laser textured surfaces measured outside the original laboratory."},
  {"title": "Viscoelastic impact data (Bonn group)", "state": "blocked", "note": "Requested on 24 December, no reply expected. The evidence level stays unchanged."},
  {"title": "Published shear-dependent spreading (PNAS 2025)", "state": "done", "note": "Negative result on the authors' own drops, digitised: shear-thinning drops miss the criterion narrowly in their lab and clearly in others, and cornstarch drops spread about 17 % further than predicted. Both stay prototypes.", "ref": "experiments/r2_pnas_rheology"},

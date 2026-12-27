@@ -1,5 +1,5 @@
 {
-"head": "15f913c",
+"head": "93aaa6a",
 "files": {
 "experiments/b1_clanet_fit/loso_predictions.csv": "7933533",
 "experiments/b1_clanet_fit/refh_predictions.csv": "7933533",
@@ -124,6 +124,8 @@
 "experiments/g1_fluid_transfer/summary.json": "0fa4241",
 "experiments/g2_wet_transfer/predictions.csv": "c01573d",
 "experiments/g2_wet_transfer/summary.json": "c01573d",
+"experiments/h1_zhao_hysteresis/runs.csv": "a4bc4a0",
+"experiments/h1_zhao_hysteresis/summary.json": "a4bc4a0",
 "experiments/p1_energy_theta/loso_predictions.csv": "7933533",
 "experiments/p1_energy_theta/refh_predictions.csv": "7933533",
 "experiments/p1_energy_theta/summary.json": "7933533",
@@ -204,6 +206,7 @@
 "experiments/p5_wettability/summary.json": "7933533",
 "experiments/p6_dynamic_angle/dynamic_runs.csv": "7933533",
 "experiments/r1_rheo_impact/summary.json": "6b593a8",
+"experiments/r2_pnas_rheology/summary.json": "c0d0a07",
 "experiments/ref_xgboost/loso_predictions.csv": "7933533",
 "experiments/ref_xgboost/refh_predictions.csv": "7933533",
 "experiments/ref_xgboost/summary.json": "7933533",
@@ -214,6 +217,7 @@
 "experiments/s2_splash_rg/summary.json": "9d31d6e",
 "experiments/u1_dst_impact/summary.json": "5282de3",
 "experiments/u2_transfer_interval/summary.json": "7d56f8b",
+"experiments/u3_coating_interval/summary.json": "d5fd212",
 "experiments/v1_cfd_validation/runs.csv": "6b593a8",
 "experiments/v1_cfd_validation/summary.json": "6b593a8",
 "experiments/v21_baseline_refit/loso_predictions.csv": "7933533",

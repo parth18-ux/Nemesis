@@ -23,10 +23,14 @@
 - Commit ids and test results are saved by `python -m di3.status` at release time, because a deployment has no git and no test runner.
 
 ## Tests (counts are in `di3/api/status/tests.json`, shown on the dashboard)
-- Python: 85 pass, 15 skip. The skips need files that are not in git, and each one gives its reason.
-- Web components and helpers: 51 pass.
+- Python: 109 pass, 14 skip. The skips need files that are not in git, and each one gives its reason.
+- Web components and helpers: 54 pass.
 - Browser journeys on the production build with the real API: 24 pass. They cover every page, failed requests, bad uploads, 390 px and 820 px without sideways scroll, keyboard use, and WCAG A and AA in both themes.
-- Found and fixed on the way: skipped video frames gave a wrong speed without a warning; low contrast and unreachable scroll areas; a drop size the chosen fluid was never measured at.
+- Synthetic contact angles (invented values, labelled synthetic) exercise every path that takes an angle: the APIs, the card models, the CFD form and
+  solver, and the web forms (`tests/test_synthetic_angles.py`, `web/src/features/angles.test.tsx`). They check the code. They are in no training
+  data, score or accuracy claim, and a test guards that.
+- Found and fixed on the way: skipped video frames gave a wrong speed without a warning; low contrast and unreachable scroll areas; a drop size the chosen fluid was never measured at;
+  the card models accepted impossible angles, and the main model gave no warning for angles far above its training range (synthetic angle cases).
 
 ## Still open
 | Item | State | What unblocks it |
@@ -39,7 +43,6 @@
 | Interval on unseen coatings | tested, criterion not met (U3) | at least 10 surfaces and 10 liquids measured in combination, with the advancing angle of each pair |
 | CFD on wetting surfaces | planned | receding angles, and runs on a machine with the solver |
 | Rebound against deposition, coalescence on a plate, one rheology model | planned | data with deposited drops; a geometry term |
-| Synthetic contact angle cases in the tests | on hold | the author's go-ahead |
 | Release tags | open | created by the author on GitHub (RELEASE_TAGS.md) |
 
 ## Limits of the public site

@@ -1,18 +1,13 @@
 {
  "date": "2026-12-27",
- "commit": "15f913c",
+ "commit": "93aaa6a",
  "suites": [
   {
    "name": "Python: API, models, frozen v2.1 parity",
-   "pass": 85,
+   "pass": 109,
    "fail": 0,
-   "skip": 15,
+   "skip": 14,
    "notable": [
-    {
-     "name": "tests.test_fluids::test_card_models_reproduce_their_experiments",
-     "state": "skip",
-     "reason": "could not import 'openpyxl': No module named 'openpyxl'"
-    },
     {
      "name": "tests.test_sem_api::test_reproduces_descriptors[D200]",
      "state": "skip",
@@ -87,7 +82,7 @@
   },
   {
    "name": "Web: components, client, routing",
-   "pass": 51,
+   "pass": 54,
    "fail": 0,
    "skip": 0,
    "notable": []

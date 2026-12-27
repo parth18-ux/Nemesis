@@ -65,6 +65,8 @@ a base of 1.84 mm on III where 2.87 mm was measured, and the rough estimate seen
 
 - The record of surface I ends at 9.2 ms, just before the simulated drop leaves; the paper describes a rebound.
 - At the speed read from the record the maximum base is +3 % (I), +1 % (II) and +19 % (III). The unknown speed explains surface I but not III.
+- Part of the excess on III comes from the hysteresis switch itself: without it the maximum base is 3.37 mm (+18 %) instead of 3.60 mm.
+  The wall angle changes as soon as the contact line slows down, with no friction in between.
 - On II, outside the criteria, the simulated period is 20 ms against 11.75 ms: the oscillation after the first recoil is not reproduced there.
 - Grid: levels 7, 8 and 9 on II give a maximum base of 4.05, 4.06 and 4.11 mm and a base at rest of 3.20, 3.22 and 3.20 mm.
 

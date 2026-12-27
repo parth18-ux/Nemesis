@@ -40,6 +40,8 @@ DATASETS = {
                      'fluids': 'xanthan 0.01-0.5 wt% (thinning), cornstarch 10-40 wt% (thickening), glycerol-water',
                      'surfaces': 'superhydrophobic Glaco glass, static angle 150 deg',
                      'path': 'data_external/mobaseri2025_pnas'},
+    'zhao2026': {'kind': 'experimental', 'ref': 'Zhao et al., Droplet (2026), 10.1002/dro2.70047, RODARE 10.14278/rodare.4379 (spectral peaks digitised from Fig. 4)',
+                 'fluids': 'water', 'surfaces': '3 PFDTES coated, hysteresis 5, 30 and 90 deg, one impact each', 'path': 'data_external/zhao2026_rodare'},
     'basilisk_sweep': {'kind': 'simulated', 'ref': 'own Basilisk axisymmetric VOF runs (cfd/)', 'fluids': 'Moze fluid properties', 'surfaces': 'imposed contact angle',
                        'path': 'experiments/p4_cfd'},
 }
@@ -84,8 +86,11 @@ PHENOMENA = [
     _p('inverse', 'Fluid identification from beta_max', 2, ['newtonian'], 'GP likelihood (di3.inverse)', ['moze2025'], ['experiments/b5_inverse/summary.json'],
        'Only among the five Moze fluids.', needs=()),
     _p('wettability', 'Dynamic wettability, hysteresis and pinning', 4, ['newtonian'], 'Cox-Voinov angle in CFD (cfd/impact.c); wettability GP on static angle',
-       ['panjan2026', 'basilisk_sweep'], ['experiments/p6_dynamic_angle/compare.json', 'experiments/p1_external/summary.json'],
-       'Receding angle assumed; static angle does not explain REF-H; no contact-line friction or pinning model.'),
+       ['panjan2026', 'zhao2026', 'basilisk_sweep'], ['experiments/p6_dynamic_angle/compare.json', 'experiments/p1_external/summary.json',
+        'experiments/h1_zhao_hysteresis/summary.json'],
+       'Receding angle assumed; static angle does not explain REF-H; no contact-line friction or pinning model. On three water impacts '
+       'with stated hysteresis (h1, criteria set before the run) the simulation gives the right outcome and base at rest, and fails without '
+       'hysteresis, but it spreads up to 26 % too far; pinned-wave frequencies are 18 to 32 % too high.'),
     _p('cfd', 'CFD of impact', 4, ['newtonian'], 'Basilisk axisymmetric VOF (cfd/)', ['basilisk_sweep'],
        ['experiments/p4_cfd/cfd_runs.csv', 'experiments/p4_cfd_feature/summary.json', 'experiments/v1_cfd_validation/summary.json'],
        'Simulated, labelled as such. Against Panjan experiments (v1, nothing fitted) good on non-wetting surfaces, over-predicts on '

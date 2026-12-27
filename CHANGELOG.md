@@ -1,6 +1,7 @@
 # Changelog
 
 ## After 3.2.0
+- Research, mostly negative result: contact angle hysteresis and oscillation were tested on three water impacts of Zhao et al. 2026 (experiments/h1_zhao_hysteresis). With the stated hysteresis the simulation gives the right outcome and the right base at rest, and without it two of three drops wrongly leave the surface. It still spreads up to 26 % too far, the shipped spreading formula is 14 % low on the one surface that tests it, and the pinned-wave frequencies are 18 to 32 % too high. The evidence level does not change. The CFD program also prints the base width, the height of the centre of mass, the apex height and the wall angle; its results are unchanged.
 - Research, negative result: the published shear-dependent spreading model was tested on the authors' own drops, digitised from their figure (experiments/r2_pnas_rheology). Shear-thinning drops miss the criterion narrowly in their lab (mean error 0.053, limit 0.050) and clearly in others; cornstarch drops spread about 17 % further than predicted. Both classes stay prototypes. Also found: the xanthan exponent printed in Table S1 is 1 - n.
 - Research, negative result: a 90 % interval calibrated on whole surfaces and liquids holds on unseen coatings only when it is 2.6 to 7 times as wide, so it fails the criterion set before the run and the current interval stays (experiments/u3_coating_interval). New check: the current interval covers 0.81 of 43 drops on ten coatings it had never met.
 - The institute name is gone from the site and the README.

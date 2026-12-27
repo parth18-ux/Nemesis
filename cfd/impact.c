@@ -67,7 +67,15 @@ event track (i += 2) {
     if (f[] > 1e-3 && f[] < 1. - 1e-3 && y + Delta/2. > r)
       r = y + Delta*(f[] - 0.5);
   if (2.*r > betamax) betamax = 2.*r, tmax = t;
-  fprintf (stderr, "D %g %g\n", t, 2.*r);  // spreading diameter D/D0 over time, read by di3/jobs.py
+  double b = 0, m = 0, mx = 0, top = 0;     // wetted base radius, volume, its first moment in height, highest liquid point
+  foreach (reduction(max:b) reduction(+:m) reduction(+:mx) reduction(max:top))
+    if (f[] > 1e-3) {
+      if (x < Delta && y + Delta*(f[] - 0.5) > b) b = y + Delta*(f[] - 0.5);
+      if (x + Delta*(f[] - 0.5) > top) top = x + Delta*(f[] - 0.5);
+      m += f[]*dv(); mx += f[]*x*dv();
+    }
+  // over time: t, spreading diameter D/D0 (these two are read by di3/jobs.py), base diameter, centre of mass height, apex height, wall angle
+  fprintf (stderr, "D %g %g %g %g %g %g\n", t, 2.*r, 2.*b, mx/m, top, thetaw);
   if (lnLl > 0 || thetar != theta0) {
     double rc = 0;  // wetted radius: interface cells touching the wall
     foreach (reduction(max:rc))

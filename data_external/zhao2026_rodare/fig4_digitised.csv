@@ -1,0 +1,31 @@
+figure,surface,quantity,label,value,unit
+4c,III,spectral peak,"[2,0]",87.5,Hz
+4c,III,spectral peak,"[4,0]",168.75,Hz
+4c,III,spectral peak,"[6,0]",281.25,Hz
+4c,II,spectral peak,"[2,0]",93.75,Hz
+4d,III,c2 maximum time,0,27.2,ms
+4d,III,c2 maximum height,0,48,pixel
+4d,III,c2 maximum time,1,39.0,ms
+4d,III,c2 maximum height,1,57,pixel
+4d,III,c2 maximum time,2,51.6,ms
+4d,III,c2 maximum height,2,49,pixel
+4d,III,c2 maximum time,3,63.9,ms
+4d,III,c2 maximum height,3,53,pixel
+4d,III,c2 maximum time,4,75.7,ms
+4d,III,c2 maximum height,4,49,pixel
+4d,III,c2 maximum time,5,87.6,ms
+4d,III,c2 maximum height,5,47,pixel
+4d,III,c2 maximum time,6,99.4,ms
+4d,III,c2 maximum height,6,46,pixel
+4d,III,c2 maximum time,7,111.3,ms
+4d,III,c2 maximum height,7,43,pixel
+4d,III,c2 maximum time,8,122.8,ms
+4d,III,c2 maximum height,8,43,pixel
+4d,III,c2 maximum time,9,134.2,ms
+4d,III,c2 maximum height,9,41,pixel
+4d,III,c2 maximum time,10,145.7,ms
+4d,III,c2 maximum height,10,40,pixel
+4d,III,c2 maximum time,11,157.6,ms
+4d,III,c2 maximum height,11,36,pixel
+4d,III,c2 maximum time,12,168.6,ms
+4d,III,c2 maximum height,12,37,pixel

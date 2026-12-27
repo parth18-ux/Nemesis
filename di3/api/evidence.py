@@ -153,7 +153,7 @@ def _experiments():
 
 
 LICENCE = {'moze2025': None, 'panjan2026': 'CC BY 4.0', 'xie2025': 'CC BY 4.0', 'rostami2025': 'CC BY 4.0', 'heitmeier2025': 'CC BY 4.0', 'kamal2024': 'CC BY 4.0',
-           'mobaseri2026': 'CC0 1.0', 'avni2026': None, 'biroun2023': 'CC BY (article)', 'basilisk_sweep': 'own data'}  # from each SOURCE.md; None = not recorded
+           'mobaseri2026': 'CC0 1.0', 'avni2026': None, 'biroun2023': 'CC BY (article)', 'mobaseri2025': 'CC BY-NC-ND 4.0 (article)', 'basilisk_sweep': 'own data'}  # from each SOURCE.md; None = not recorded
 
 
 @lru_cache(maxsize=1)

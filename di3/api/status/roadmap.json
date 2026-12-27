@@ -13,7 +13,7 @@
  {"title": "Published shear-dependent spreading (PNAS 2025)", "state": "blocked", "note": "The table of runs is in the supplement, which the site gives to people only. Needs the PDF from a browser."},
  {"title": "Zhao 2026 dataset (RODARE)", "state": "blocked", "note": "The public page gives no drop size, speed or contact angle. Needs the paper PDF."},
  {"title": "Breakup data on textured plates", "state": "blocked", "note": "Needs labelled outcomes at higher speed. Ask the Ljubljana group first.", "ref": "reports/BREAKUP_REVIEW_2026-12-27.md"},
- {"title": "Interval on unseen coatings", "state": "planned", "note": "The transfer interval covers too little on polyols and the superhydrophobic coating.", "ref": "experiments/u2_transfer_interval"},
+ {"title": "Interval on unseen coatings", "state": "blocked", "note": "Negative result: calibrating on whole surfaces reaches the coverage only with a band more than twice as wide, so it was not adopted. Needs at least 10 surfaces and 10 liquids measured in combination.", "ref": "experiments/u3_coating_interval"},
  {"title": "CFD on wetting surfaces", "state": "planned", "note": "The solver over-predicts spreading below an advancing angle of 130 degrees.", "ref": "experiments/v1_cfd_validation"},
  {"title": "Rebound against deposition", "state": "planned", "note": "Every main dataset impact rebounds, so data with deposited drops is needed first."},
  {"title": "Coalescence on a plate", "state": "planned", "note": "The free-drop law fails on sessile drops and needs a geometry term.", "ref": "experiments/c3_coalescence_cross"}

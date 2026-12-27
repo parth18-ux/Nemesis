@@ -48,7 +48,8 @@ ln beta, half-width 0.121 (u2_transfer_interval).
 | LOSO | 0.202 | 0.306 | [-0.16, 0.0077] | 0.878 | P:SHPO 0.663 |
 
 **Refuses.** Shear-dependent fluids; textured surfaces need the texture descriptors of model 1. The interval is valid pooled,
-not per group (worst groups above are under-covered).
+not per group (worst groups above are under-covered). On ten coatings it had never met (water, 43 drops) it covers
+0.814 (u3_coating_interval).
 
 ## 3. Shear-thinning or shear-thickening drops (`non_newtonian_impact`, level 4)
 

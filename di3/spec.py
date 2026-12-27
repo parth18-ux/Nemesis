@@ -41,6 +41,7 @@ several fold on other labs' data (g1_fluid_transfer: Panjan to Moze).
 
 def transfer():
     d = load(); G = _j('g2_wet_transfer/summary.json'); c = G['laanA_th_constants_all_rows']; U = _j('u2_transfer_interval/summary.json')
+    E = _j('u3_coating_interval/summary.json')['splits']['LOSO']['extra_pooled']
     row = lambda s: G['splits'][s]['laanA_th_only']; pub = lambda s: G['splits'][s]['laan_pub']
     cmp_ = lambda s: G['splits'][s]['compare']['laanA_th_only_vs_laan_pub']['ci95']
     worst = {s: U['splits'][s]['worst_group_conformal'] for s in U['splits']}
@@ -66,7 +67,8 @@ ln beta, half-width {_f(U['shipped_half_width_ln'], 3)} (u2_transfer_interval).
 {lines}
 
 **Refuses.** Shear-dependent fluids; textured surfaces need the texture descriptors of model 1. The interval is valid pooled,
-not per group (worst groups above are under-covered).
+not per group (worst groups above are under-covered). On ten coatings it had never met (water, {E['n']} drops) it covers
+{_f(E['cov_u2'])} (u3_coating_interval).
 """
 
 def others():

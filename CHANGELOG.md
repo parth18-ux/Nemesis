@@ -1,5 +1,9 @@
 # Changelog
 
+## After 3.2.0
+- Research, negative result: a 90 % interval calibrated on whole surfaces and liquids holds on unseen coatings only when it is 2.6 to 7 times as wide, so it fails the criterion set before the run and the current interval stays (experiments/u3_coating_interval). New check: the current interval covers 0.81 of 43 drops on ten coatings it had never met.
+- The institute name is gone from the site and the README.
+
 ## 3.2.0 (27 December 2026)
 Interface and evidence release. The frozen v2.1 package, the model bundles and every prediction are unchanged.
 - Look: the original black, charcoal and water-blue identity is back on the 3.1 architecture. Condensed headings, large blue metrics, SEM backgrounds, one set of design tokens, motion that respects the reduced motion setting. The light theme stays as an option.

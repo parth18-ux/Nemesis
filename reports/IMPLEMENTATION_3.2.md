@@ -36,7 +36,7 @@
 | Zhao 2026 (doi 10.1002/dro2.70047) and its RODARE data | blocked | the paper PDF: the public page has no drop size, speed or angle |
 | Viscoelastic and shear-thinning drops | refused by the router | open data with per-impact inputs; the Bonn request has no reply |
 | Breakup | no model | labelled outcomes, see BREAKUP_REVIEW_2026-12-27.md |
-| Interval on unseen coatings | planned | coverage is 0.63 on ethylene glycol and 0.66 on the superhydrophobic coating (U2) |
+| Interval on unseen coatings | tested, criterion not met (U3) | at least 10 surfaces and 10 liquids measured in combination, with the advancing angle of each pair |
 | CFD on wetting surfaces | planned | receding angles, and runs on a machine with the solver |
 | Rebound against deposition, coalescence on a plate, one rheology model | planned | data with deposited drops; a geometry term |
 | Synthetic contact angle cases in the tests | on hold | the author's go-ahead |

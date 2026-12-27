@@ -45,7 +45,7 @@ class Service:
         lo, hi = self.phi_range
         if not lo - .05 <= phi <= hi + .05: reasons.append(f'plateau fraction {phi:.2f} is outside the textured training range [{lo:.2f}, {hi:.2f}]')
         if pct >= 99: reasons.append(f'reliability model uncertainty is above the 99th percentile of held out textured surfaces ({pct:.1f})')
-        if p.theta_adv is not None and p.theta_adv < 150: reasons.append(f'advancing angle {p.theta_adv:g} deg is below the training range (157 to 167 deg)')
+        if p.theta_adv is not None and not 150 <= p.theta_adv <= 174: reasons.append(f'advancing angle {p.theta_adv:g} deg is outside the training range (157 to 167 deg)')
         return {'beta_max': float(np.exp(mu)),
                 'interval90': {'lower': float(np.exp(mu - q * sd)), 'upper': float(np.exp(mu + q * sd)), 'q': q, 'method': f'per fluid calibrated, {g} wt% glycerol family'},
                 'physics': physics(f), 'descriptors': {'phi': phi, 'depth_um': depth, 'source': prov},

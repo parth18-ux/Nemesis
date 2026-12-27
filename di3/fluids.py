@@ -160,6 +160,10 @@ class Wetting:
     theta_adv: Q
     theta_rec: Q = field(default_factory=lambda: NA('deg', 'not reported'))
     theta_static: Q = field(default_factory=lambda: NA('deg', 'not reported'))
+    def __post_init__(self):
+        a, r = self.theta_adv.value, self.theta_rec.value
+        if any(x is not None and not 0 <= x <= 180 for x in (a, r, self.theta_static.value)): raise ValueError('contact angles must lie between 0 and 180 deg')
+        if None not in (a, r) and r > a: raise ValueError('the receding angle must not exceed the advancing angle')
     def hysteresis(self):
         return None if None in (self.theta_adv.value, self.theta_rec.value) else self.theta_adv.value - self.theta_rec.value
 

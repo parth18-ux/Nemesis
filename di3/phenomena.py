@@ -17,11 +17,15 @@ def _const(path, *keys):
     for k in keys: v = v[k]
     return v
 
+def _angle(theta):
+    if not 0 < theta <= 180: raise ValueError(f'contact angle must be above 0 and at most 180 deg, got {theta}')   # also catches nan
+    return theta
+
 def spreading_beta(f, D, U, theta_adv):
     """beta_max; theta_adv is the advancing angle of this liquid on this surface (a Wetting record, not a fluid property)."""
     f.newtonian_mu()   # validated for Newtonian liquids only
     c = _const('g2_wet_transfer/summary.json', 'laanA_th_constants_all_rows'); g = f.groups(D, U)
-    p = np.sqrt(g['We'] * g['Re'] ** -.4); A = max(c['a'] + c['b'] * (1 - np.cos(np.radians(theta_adv))), .01)
+    p = np.sqrt(g['We'] * g['Re'] ** -.4); A = max(c['a'] + c['b'] * (1 - np.cos(np.radians(_angle(theta_adv)))), .01)
     return float(g['Re'] ** .2 * p / (A + p))
 
 def coalescence_neck(f, R0, t):
@@ -39,7 +43,7 @@ def splash_speed(f, D):
 def spreading_beta_rheo(f, D, U, theta_adv):
     """beta_max for Newtonian or generalised Newtonian drops at the impact's own characteristic shear rate (di3.rheo_impact)."""
     from .rheo_impact import predict
-    return predict(f, D, U, theta_adv)[0]
+    return predict(f, D, U, _angle(theta_adv))[0]
 
 THETA_MIN_RHEO = 130  # calibration domain of Mobaseri 2025; below it R1 shows strong over-prediction
 def yield_deposition(f, V, gravity=True):

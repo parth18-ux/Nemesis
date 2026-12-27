@@ -85,7 +85,7 @@ class Engine:
         if pct >= 99: reasons.append(f'predictive uncertainty above the 99th percentile of held-out-surface predictions (percentile {pct:.1f})')
         if s == 'REF-H' or d['phi'] > .95: reasons.append('smooth surface: different wetting regime from the Cassie-state textured training surfaces. REF-H stress test: RMSE 0.060, interval coverage 84.8%; contact-angle energy models do not explain the residual')
         if th is None: reasons.append('wettability not supplied: model assumes the training regime (superhydrophobic, advancing CA 157-167 deg)')
-        elif th < 150: reasons.append(f'theta_adv {th} deg is outside the training wettability range (157-167 deg); wettability is not a model input')
+        elif not 150 <= th <= 174: reasons.append(f'theta_adv {th} deg is outside the training wettability range (157-167 deg); wettability is not a model input')
         if prov['phi'] == 'user supplied': reasons.append('custom descriptors are not independently validated')
         # local sensitivity: d ln(beta) per +10% change of each physical input (holding others fixed)
         sens = {}

@@ -119,6 +119,10 @@ const T = {
   async 'video: the synthetic clip gives its known answer'(p) {
     await p.goto(base + '/video'); await button(p, /^Try the/).click(); const v = p.getByTestId('video-V'); await v.waitFor({ timeout: 60000 }); assert.ok(Math.abs(parseFloat(await v.textContent()) - 1.2) < 0.05);
   },
+  async 'video: a device that skips frames is noticed, and the answer is still right'(p) {
+    await p.goto(base + '/video'); await p.evaluate(() => { const end = performance.now() + 5000, jam = () => { const t = performance.now(); while (performance.now() - t < 150); if (t < end) setTimeout(jam, 20) }; jam() });
+    await button(p, /^Try the/).click(); const v = p.getByTestId('video-V'); await v.waitFor({ timeout: 90000 }); assert.ok(Math.abs(parseFloat(await v.textContent()) - 1.2) < 0.05, `V ${await v.textContent()}`); await p.getByText('54', { exact: true }).waitFor();
+  },
   async 'labs: physics scenario uses the API answer, plays, and refuses unsupported fluids'(p) {
     await p.goto(base + '/physics'); await button(p, 'Run scenario').click(); await p.getByTestId('scenario-beta').waitFor();
     const a = await (await post('/predict', { ...water, surface: 'D200', model: 'baseline' })).json(); assert.equal(await p.getByTestId('scenario-beta').textContent(), a.beta_max.toFixed(3));

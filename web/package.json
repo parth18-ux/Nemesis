@@ -1,7 +1,7 @@
 {
   "name": "nemesis-web",
   "private": true,
-  "version": "3.1.0",
+  "version": "3.2.0",
   "type": "module",
   "scripts": {
     "weights": "mkdir -p public/models && cp ../models_v3/image_only/image_only.L.bin public/models/",

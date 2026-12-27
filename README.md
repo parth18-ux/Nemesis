@@ -43,7 +43,8 @@ Twelve pages, each with its own address: Overview, Prediction lab, Model compari
 | `POST /api/rank`, `/inverse`, `/design`, `/recommend` | Surface design |
 | `POST /api/sem/measure` | SEM lab (30 MB and 40 million pixels at most; 4.4 MB on Vercel) |
 | `GET /api/data`, `/datasets`, `/data/{name}`, `/results/{name}` | Data explorer, Research centre |
-| `GET /api/phenomena`, `/route` | Phenomena |
+| `GET /api/validation`, `/validation/{split}`, `/leaderboard`, `/programme` | Experimental validation, Research dashboard |
+| `GET /api/phenomena`, `/route` | Phenomena, Droplet physics lab |
 | `POST /api/cfd/jobs`, `GET /api/cfd/jobs` | CFD workspace (503 without a solver) |
 | `GET /api/runs`, `/runs/{id}` | Run history |
 

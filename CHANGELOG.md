@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.2.0 (27 December 2026)
+Interface and evidence release. The frozen v2.1 package, the model bundles and every prediction are unchanged.
+- Look: the original black, charcoal and water-blue identity is back on the 3.1 architecture. Condensed headings, large blue metrics, SEM backgrounds, one set of design tokens, motion that respects the reduced motion setting. The light theme stays as an option.
+- Four laboratories share one bar: Droplet physics lab (`/physics`, new), Prediction lab (`/predict`), Experimental validation (`/validation`, new) and Research dashboard (`/dashboard`, new). All twelve earlier pages and addresses still work.
+- Prediction lab: optional live update, measured impacts over the curve, all six models on one impact, and a plain statement of what the model does not return.
+- API additions: `GET /api/validation`, `/api/validation/{split}`, `/api/leaderboard`, `/api/programme`. Metrics are recomputed from the saved predictions, with file hashes, group bootstrap intervals and the command that reproduces each one.
+- Research: a new split hides the surface and the fluid together. DI3 unified RMSE 0.061, refitted baseline 0.082, fitted Laan 0.310 (experiments/p5_unified_laan__losfo). Breakup review: no open table of labelled events, so no model (reports/BREAKUP_REVIEW_2026-12-27.md).
+- The default drop in the forms is 2.5 mm, not 2.4 mm: water was measured from 2.43 to 2.61 mm. The Prediction lab now warns when the drop size was not measured with the chosen fluid, which the reliability check does not catch.
+- Fixed: on a busy device the video page skipped frames without saying so, and the measured speed was wrong (the 1.2 m/s test clip read 3.0 m/s). It now counts frames, reads again slower, and refuses to answer if frames are still missing.
+- Fixed: a broken quote stopped `di3.leaderboard` from running.
+- Known limits: see reports/IMPLEMENTATION_3.2.md.
+
 ## 3.1.0 (December 2026)
 Web platform, rebuilt. The frozen v2.1 package, the model bundles and every prediction are unchanged.
 - `web/` was a single page of plain JavaScript, although the README called it React and TypeScript. It is now React 19 with strict TypeScript: twelve pages with their own addresses, one typed API client, dark and light themes, phone layout.

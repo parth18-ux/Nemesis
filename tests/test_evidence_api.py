@@ -29,6 +29,8 @@ def test_every_listed_model_has_a_complete_record(c):
             r = c.get(f'/api/validation/{split}', params={'model': m}).json(); x = r['ci95']
             assert len(r['rows']['measured']) == r['metrics']['n'] and x['rmse'][0] <= r['metrics']['rmse'] <= x['rmse'][1]
             assert r['record']['citation'] and len(r['record']['file_sha256']) == 64 and r['record']['reproduce']
+            mod = r['record']['reproduce'].split(' -m ')[1].split()[0]; root = V21 if 'cd ' in r['record']['reproduce'] else EXP.parent
+            assert (root / (mod.replace('.', '/') + '.py')).exists() and (m == 'cfd') == ('cfd_validate' in mod)
 
 def test_unknown_model_and_split_are_refused(c):
     assert c.get('/api/validation/loso', params={'model': 'nope'}).status_code == 404 and c.get('/api/validation/random').status_code == 422

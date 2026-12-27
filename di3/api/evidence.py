@@ -111,7 +111,8 @@ def _validation(split, model):
     other = 'fluid' if by == 'surface' else 'surface'; ext = EXTERNAL.get(model) if split == 'external' else None; key = ext[1] if ext else S['dataset']; e = d.p - d.y
     worst = d.assign(e=e).reindex(e.abs().sort_values(ascending=False).index[:8])
     grp = lambda c: [{'group': str(k)} | metrics(v) for k, v in d.groupby(c, sort=False)]
-    run = ('python -m di3.run ' + name) if summ.get('spec') else {'g2_wet_transfer': 'python -m di3.wet_transfer', 'v2_ve_impact': 'python -m di3.ve_impact', 'x1_xanthan_impact': 'python -m di3.xanthan_impact'}.get(name)
+    run = ('python -m di3.run ' + name) if summ.get('spec') else {'g2_wet_transfer': 'python -m di3.wet_transfer', 'v2_ve_impact': 'python -m di3.ve_impact', 'x1_xanthan_impact': 'python -m di3.xanthan_impact',
+                                                                      'v1_cfd_validation': 'python -m di3.cfd_validate'}.get(name)
     ds = registry.DATASETS[key]
     return {'split': split, 'model': model, 'model_label': (ext[0] if ext else LABEL[model]), 'metrics': metrics(d), 'ci95': group_ci(d, by), 'group_by': by,
             'groups': {by: grp(by), other: grp(other)}, 'worst': [{'surface': r.surface, 'fluid': r.fluid, 'measured': r.y, 'predicted': r.p, 'error': r.e} for r in worst.itertuples()],
@@ -119,7 +120,7 @@ def _validation(split, model):
             'record': {'dataset': key, 'citation': ds['ref'], 'kind': ds['kind'], 'file': rel, 'file_sha256': hashlib.sha256(f.read_bytes()).hexdigest(),
                        'fitted': ext[2] if ext else None, 'config': summ.get('spec'), 'note': summ.get('note'),
                        'code_sha256': summ.get('code_sha256'), 'env': summ.get('env'), 'commit': commits().get('files', {}).get(rel),
-                       'reproduce': run or ('python -m di3.run ' + REFIT[model] if model in REFIT else 'cd package_v2.1 && python -m pytest tests')}}
+                       'reproduce': run or ('python -m di3.run ' + REFIT[model] if model in REFIT else 'cd package_v2.1 && python -m droplet.benchmark --workers 3')}}
 
 
 @router.get('/api/validation')

@@ -13,7 +13,7 @@ from pydantic import ValidationError
 
 from .. import EXP, V21, __version__, jobs, registry
 from . import design as dz
-from . import explorer
+from . import evidence, explorer
 from .schemas import CFDIn, CompareIn, CurveIn, DesignIn, ImpactIn, InverseIn, ModelsIn, PredictIn, RecommendIn, WettabilityIn
 from .service import Service
 
@@ -38,6 +38,7 @@ async def lifespan(app):
     svc(); log.info('models_loaded', models=['unified', 'reliability', 'wettability']); yield
 
 app = FastAPI(title='Droplet Intelligence', version=__version__, lifespan=lifespan)
+app.include_router(evidence.router)
 
 @app.middleware('http')
 async def request_id(request: Request, call_next):

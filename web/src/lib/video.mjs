@@ -8,7 +8,7 @@ export async function grabFrames(file, { maxW = 640, maxFrames = 3000, onProgres
   await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(Error('This browser cannot decode the video. Convert it to H.264 MP4 or WebM, e.g. ffmpeg -i in.mp4 -c:v libx264 -pix_fmt yuv420p out.mp4')); });
   const s = Math.min(1, maxW / v.videoWidth), W = Math.round(v.videoWidth * s), H = Math.round(v.videoHeight * s);
   const c = new OffscreenCanvas(W, H), ctx = c.getContext('2d', { willReadFrequently: true });
-  const frames = [], seen = new Set();
+  let frames = [], seen = new Set();
   const grab = t => {
     if (seen.has(t) || frames.length >= maxFrames) return;
     seen.add(t); ctx.drawImage(v, 0, 0, W, H);
@@ -17,11 +17,17 @@ export async function grabFrames(file, { maxW = 640, maxFrames = 3000, onProgres
     frames.push({ t, g });
   };
   if ('requestVideoFrameCallback' in v) {
-    v.playbackRate = .5;
-    await new Promise((res, rej) => {
-      const cb = (_, meta) => { grab(meta.mediaTime); onProgress?.(v.currentTime / v.duration); if (!v.ended && frames.length < maxFrames) v.requestVideoFrameCallback(cb); };
-      v.requestVideoFrameCallback(cb); v.onended = res; v.onerror = rej; v.play().catch(rej);
-    });
+    // A busy device skips frames while playing, and a skipped frame makes the speed wrong. So count them, and play again slower.
+    for (const rate of [.5, .2, .0625]) {
+      frames = []; seen = new Set(); let shown = 0, first; const before = v.getVideoPlaybackQuality?.().droppedVideoFrames ?? 0;
+      v.currentTime = 0; v.playbackRate = rate;
+      await new Promise((res, rej) => {
+        const cb = (_, meta) => { first ??= meta.presentedFrames; shown = meta.presentedFrames - first + 1; grab(meta.mediaTime); onProgress?.(v.currentTime / v.duration); if (!v.ended && frames.length < maxFrames) v.requestVideoFrameCallback(cb); };
+        v.requestVideoFrameCallback(cb); v.onended = res; v.onerror = rej; v.play().catch(rej);
+      });
+      if (frames.length >= maxFrames || Math.max(shown - frames.length, (v.getVideoPlaybackQuality?.().droppedVideoFrames ?? 0) - before) <= 0) break;
+      if (rate === .0625) throw Error('This device skipped frames while reading the video, so the speed would be wrong. Close other tabs or apps and try again.');
+    }
   } else {
     const fpsFile = 30;
     for (let t = .5 / fpsFile; t < v.duration && frames.length < maxFrames; t += 1 / fpsFile) {

@@ -1,0 +1,4 @@
+[
+ {"key": "citations", "label": "Citations verified", "ok": true, "date": "2026-12-20", "detail": "19 paper references checked against the publishers' records (reports/programme/B4_CITATION_CHECK.md)"},
+ {"key": "tags", "label": "Release tags on GitHub", "ok": false, "date": "2026-12-27", "detail": "v2.1-frozen and v3.0.0 are not created yet; the commits are listed in reports/RELEASE_TAGS.md"}
+]

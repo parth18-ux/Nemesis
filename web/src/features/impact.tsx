@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api/client';
 import type { ImpactIn, ModelKey } from '../api/types';
-import { NumberField, SelectField } from '../components/ui';
+import { NumberField, SelectField, Slider } from '../components/ui';
 import { useQuery } from '../hooks/useApi';
 import { sig } from '../utils/format';
 import { check, groups, LIMITS, presets, toSI } from './fluids';
@@ -13,7 +13,7 @@ export interface ImpactState {
 }
 
 export const DEFAULT_IMPACT: ImpactState = {
-  fluid: '0', D_mm: 2.4, V: 1.2, rho: 997.2375, mu_mPas: 0.943923, sigma_mNm: 72.46, surface: 'D200',
+  fluid: '0', D_mm: 2.5, V: 1.2, rho: 997.2375, mu_mPas: 0.943923, sigma_mNm: 72.46, surface: 'D200',
   spacing: 300, depth: 25, phi: 0.45, texvol: 13.75, phi_sd: 0,
 };
 
@@ -91,7 +91,7 @@ export function ImpactFields({ s, set, support }: { s: ImpactState; set: (p: Par
       <legend>Impact</legend>
       <div className="field">
         <label htmlFor="v-slider"><span>{LIMITS.V.label}</span>{' '}<span className="unit">{sig(s.V, 3)} m/s</span></label>
-        <input id="v-slider" type="range" min={0.3} max={2.5} step={0.01} value={Number.isFinite(s.V) ? s.V : 1} onChange={e => set({ V: Number(e.target.value) })} />
+        <Slider id="v-slider" min={0.3} max={2.5} step={0.01} value={Number.isFinite(s.V) ? s.V : 1} onChange={V => set({ V })} />
       </div>
       <div className="fields two">
         <NumberField label="V" limit={LIMITS.V} value={s.V} onChange={V => set({ V })} />
@@ -132,3 +132,16 @@ export function LiveGroups({ s }: { s: ImpactState }) {
   const g = useMemo(() => { const f = toSI(s); return groups(s.D_mm, s.V, f.rho, f.mu, f.sigma) }, [s]);
   return <div className="xs faint mono">Re {sig(g.Re)} · We {sig(g.We)} · Oh {sig(g.Oh)} <span className="faint">(the API recomputes these)</span></div>;
 }
+
+export interface Measured { row_id: number; D: number; V: number; beta: number; tc: number; eta: number }
+/** Measured impacts on this surface with this fluid (Može et al.). Only a fluid preset has a match; nothing is interpolated. */
+export function useMeasured(surface?: string, fluid?: string) {
+  const ok = !!surface && surface !== 'custom' && !!fluid && fluid !== 'custom';
+  return useQuery<Measured[]>(ok ? `measured:${surface}:${fluid}` : null, async signal => {
+    const r = await api.data({ surface, glycerol: Number(fluid), sort: 'V', page: 1, per_page: 500 }, { signal });
+    return { ...r, data: r.data.rows as unknown as Measured[] };
+  });
+}
+
+/** The preset whose properties were sent, so results stay tied to their own inputs. */
+export const fluidOf = (b: ImpactIn, fluids: ReturnType<typeof presets>) => fluids.find(f => Math.abs(f.mu_mPas / 1000 - b.mu) < 1e-9 && Math.abs(f.rho - b.rho) < 1e-6 && Math.abs(f.sigma_mNm / 1000 - b.sigma) < 1e-9);

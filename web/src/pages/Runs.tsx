@@ -55,7 +55,7 @@ export default function Runs() {
           {list.error && <div className="panel-b"><ErrorBox error={list.error} what="Run history" onRetry={list.reload} /></div>}
           {list.loading && !list.data && <div className="panel-b"><Loading lines={5} /></div>}
           {list.data && !list.data.length && <Empty>No runs stored yet. <Link to="/predict">Make a prediction</Link> and it will appear here.</Empty>}
-          {!!list.data?.length && <div className="table-wrap" style={{ maxHeight: 560 }}><table className="tbl">
+          {!!list.data?.length && <div tabIndex={0} className="table-wrap" style={{ maxHeight: 560 }}><table className="tbl">
             <thead><tr><th><span className="sr-only">Compare</span></th><th>Run</th><th>Type</th><th>State</th><th>Outcome</th><th>When</th></tr></thead>
             <tbody>{list.data.map(r => <tr key={r.id} className={r.id === id ? 'sel' : undefined}>
               <td>{comparable(r) && <input type="checkbox" aria-label={`Compare run ${r.id}`} checked={sel.some(x => x.id === r.id)} onChange={e => setSel(s => e.target.checked ? [...s, r] : s.filter(x => x.id !== r.id))} />}</td>
@@ -74,7 +74,7 @@ function CompareRuns({ runs, onClear }: { runs: Run[]; onClear: () => void }) {
   const row = (label: string, vals: string[]) => <tr key={label}><td>{label}</td>{vals.map((v, i) => <td key={i} className="num" style={differ(vals) ? { color: 'var(--accent-strong)', fontWeight: 500 } : undefined}>{v}</td>)}</tr>;
   return (
     <Panel title={`Comparing ${runs.length} runs`} sub="Rows that differ are highlighted" actions={<button className="btn sm" onClick={onClear}>Clear</button>} flush>
-      <div className="table-wrap"><table className="tbl"><thead><tr><th />{runs.map(r => <th key={r.id} className="num">{r.id}</th>)}</tr></thead><tbody>
+      <div tabIndex={0} className="table-wrap"><table className="tbl"><thead><tr><th />{runs.map(r => <th key={r.id} className="num">{r.id}</th>)}</tr></thead><tbody>
         {row('βmax', p.map(x => fmt(x.beta_max, 3)))}
         {row('90% interval', p.map(x => `${fmt(intervalOf(x).lower, 3)} to ${fmt(intervalOf(x).upper, 3)}`))}
         {row('Model', runs.map(modelOf))}
@@ -114,7 +114,7 @@ function Opened({ id, onClose }: { id: string; onClose: () => void }) {
 function Body({ run: r }: { run: Run }) {
   if (r.kind === 'cfd') return <JobView job={r} />;
   if (r.status === 'failed') return <Alert tone="bad" title="Run failed"><pre className="code">{r.error}</pre></Alert>;
-  const table = (head: string[], rows: string[][]) => <div className="table-wrap" style={{ maxHeight: 380 }}><table className="tbl"><thead><tr>{head.map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((x, i) => <tr key={i}>{x.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
+  const table = (head: string[], rows: string[][]) => <div tabIndex={0} className="table-wrap" style={{ maxHeight: 380 }}><table className="tbl"><thead><tr>{head.map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((x, i) => <tr key={i}>{x.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
   const iv = (x: { lower: number; upper: number }) => `${fmt(x.lower, 3)} to ${fmt(x.upper, 3)}`;
   switch (r.kind) {
     case 'predict': return <PredictionView p={r.result as Prediction} modelKey={(r.params.model as ModelKey) ?? 'baseline'} />;

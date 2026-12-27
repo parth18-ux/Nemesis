@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { api } from '../api/client';
 import type { SemResult } from '../api/types';
 import { Icon } from '../components/Icon';
-import { Alert, Badge, Empty, ErrorBox, EvidenceBadge, KV, Loading, NumberField, PageHead, Panel, RunLink, Segmented, Tabs } from '../components/ui';
+import { Alert, Badge, Empty, ErrorBox, EvidenceBadge, KV, Loading, NumberField, PageHead, Panel, RunLink, Segmented, Tabs, Zoomable } from '../components/ui';
 import { toSI } from '../features/fluids';
 import { useImpact } from '../features/impact';
 import { useAction, useQuery } from '../hooks/useApi';
@@ -52,7 +52,7 @@ export default function Sem() {
   const [tab, setTab] = useState<'server' | 'browser' | 'gallery'>('server');
   return (
     <>
-      <PageHead eyebrow="Surfaces" title="SEM measurement laboratory">
+      <PageHead eyebrow="Models and surfaces" title="SEM measurement laboratory">
         Measure the plateau fraction φ (the flat, untextured share of the surface) from a top-view SEM image. The texture threshold was fixed on the
         Može et al. SEM images and has not been validated on other microscopes or imaging conditions. A successful measurement does not make a
         prediction made with it independently validated.
@@ -135,13 +135,13 @@ function ServerMeasure() {
           {img.url && img.d && (
             <div className="grid g2">
               <figure style={{ margin: 0 }}><div style={{ position: 'relative' }}>
-                <img src={img.url} alt="Uploaded SEM image" style={{ borderRadius: 6, width: '100%' }} />
+                <img src={img.url} alt="Uploaded SEM image" style={{ width: '100%' }} />
                 {crop > 0 && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: `${Math.min(100, crop / img.d.height * 100)}%`, background: 'repeating-linear-gradient(45deg, rgba(240,127,127,.45) 0 6px, rgba(240,127,127,.15) 6px 12px)', borderTop: '2px solid var(--bad)', borderRadius: '0 0 6px 6px' }} />}</div>
                 <figcaption className="xs faint">Input</figcaption>
               </figure>
               <figure style={{ margin: 0 }}>
-                {r?.mask_png ? <img src={r.mask_png} alt="Texture mask: dark is laser track, light is flat plateau" style={{ borderRadius: 6, width: '100%', imageRendering: 'pixelated' }} />
-                  : <div className="empty" style={{ aspectRatio: `${img.d.width} / ${Math.max(1, img.d.height - crop)}`, border: '1px dashed var(--line)', borderRadius: 6 }}>Texture mask appears after measurement</div>}
+                {r?.mask_png ? <img src={r.mask_png} alt="Texture mask: dark is laser track, light is flat plateau" style={{ width: '100%', imageRendering: 'pixelated' }} />
+                  : <div className="empty" style={{ aspectRatio: `${img.d.width} / ${Math.max(1, img.d.height - crop)}`, border: '1px dashed var(--line)' }}>Texture mask appears after measurement</div>}
                 <figcaption className="xs faint">Texture mask (middle setting): dark = laser track, light = plateau</figcaption>
               </figure>
             </div>
@@ -221,7 +221,7 @@ function BrowserReader() {
       <div className="stack">
         <Panel title="Result" sub="Computed in this browser">
           {out.error && <Alert tone="bad">{out.error}</Alert>}
-          {img.url && <img src={img.url} alt="Selected SEM image" style={{ borderRadius: 6, maxHeight: 280, objectFit: 'contain', marginBottom: 12 }} />}
+          {img.url && <img src={img.url} alt="Selected SEM image" style={{ maxHeight: 280, objectFit: 'contain', marginBottom: 12 }} />}
           {!p && !out.error && <Empty>Choose an image and read it.</Empty>}
           {p && out.phi !== undefined && <div className="stack">
             <div className="row" style={{ gap: 28, alignItems: 'flex-end' }}>
@@ -247,7 +247,7 @@ function Gallery() {
     <div className="stack">
       <Panel title={`Dataset SEM views of ${sel}`} sub="43×, 100× and 350× · Može et al. (2025)">
         <div className="thumbs" style={{ marginBottom: 16 }}>{names.map(n => <button key={n} className="thumb" aria-pressed={n === sel} onClick={() => setSel(n)}><img src={`/sem/${n}_43.jpg`} alt="" loading="lazy" /><div><span>{n}</span><span className="mono">φ {fmt(surf.data?.[n].phi, 2)}</span></div></button>)}</div>
-        <div className="grid g3">{[43, 100, 350].map(m => <figure key={m} style={{ margin: 0 }}><img src={`/sem/${sel}_${m}.jpg`} alt={`${sel} SEM at ${m} times`} loading="lazy" style={{ borderRadius: 6 }} /><figcaption className="xs faint">{sel} · {m}×</figcaption></figure>)}</div>
+        <div className="grid g3">{[43, 100, 350].map(m => <figure key={m} style={{ margin: 0 }}><Zoomable src={`/sem/${sel}_${m}.jpg`} alt={`${sel} SEM at ${m} times`} /><figcaption className="xs faint">{sel} · {m}×</figcaption></figure>)}</div>
       </Panel>
       <Panel title="SEM CNN + GP (experimental model)" sub="GET /api/results/summary">
         {summary.loading && <Loading lines={3} />}{summary.error && <ErrorBox error={summary.error} what="SEM model summary" />}

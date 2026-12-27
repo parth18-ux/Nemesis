@@ -4,7 +4,7 @@
 //   npm run e2e -- sem     only journeys whose name contains "sem"
 //   E2E_URL=https://…      run against a deployment instead of starting a server (a Vercel share link works too)
 import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -29,8 +29,8 @@ const browser = await chromium.launch(process.env.E2E_URL && process.env.HTTPS_P
 const door = await browser.newContext(); await (await door.newPage()).goto(target.href); const storageState = await door.storageState();
 const get = async path => (await door.request.get(base + '/api' + path)).json();
 const post = (path, body) => door.request.post(base + '/api' + path, { data: body });
-const water = { D_mm: 2.4, V: 1.2, rho: 997.2375, mu: 0.000943923, sigma: 0.07246 };
-const PAGES = ['/', '/predict', '/compare', '/wettability', '/design', '/design?tab=inverse', '/design?tab=design', '/design?tab=recommend', '/design?tab=catalogue', '/sem', '/data', '/research', '/research?tab=studies', '/research?tab=methods', '/phenomena', '/cfd', '/video', '/runs'];
+const water = { D_mm: 2.5, V: 1.2, rho: 997.2375, mu: 0.000943923, sigma: 0.07246 };
+const PAGES = ['/', '/physics', '/predict', '/validation', '/validation?split=losfo', '/validation?split=external&model=biroun', '/dashboard', '/compare', '/wettability', '/design', '/design?tab=inverse', '/design?tab=design', '/design?tab=recommend', '/design?tab=catalogue', '/sem', '/data', '/research', '/research?tab=studies', '/research?tab=methods', '/phenomena', '/cfd', '/video', '/runs'];
 const button = (p, name) => p.getByRole('button', { name }).first();
 const predict = async p => { await button(p, /^Predict β/).click(); await p.getByTestId('beta').waitFor() };
 
@@ -43,10 +43,10 @@ const T = {
     await p.getByRole('img', { name: /against impact velocity/ }).waitFor();
     const run = p.getByText('Stored as run').first().getByRole('link'); await run.click();
     await p.getByRole('heading', { name: /^Prediction / }).waitFor(); assert.equal(await p.getByTestId('beta').textContent(), a.beta_max.toFixed(3));
-    await button(p, 'Open in prediction lab').click(); await p.waitForURL(/\/predict$/); assert.equal(await p.getByLabel(/^D₀/).inputValue(), '2.4');
+    await button(p, 'Open in prediction lab').click(); await p.waitForURL(/\/predict$/); assert.equal(await p.getByLabel(/^D₀/).inputValue(), '2.5');
   },
   async 'prediction: custom surface and out of domain warning'(p) {
-    await p.goto(base + '/predict'); await p.getByLabel('Model').selectOption('unified_laan'); await p.getByLabel('Surface', { exact: true }).selectOption('custom');
+    await p.goto(base + '/predict'); await p.getByRole('combobox', { name: 'Model', exact: true }).selectOption('unified_laan'); await p.getByRole('combobox', { name: 'Surface', exact: true }).selectOption('custom');
     await p.getByLabel(/^V /).fill('5'); await predict(p);
     await p.getByText('Outside validated domain').first().waitFor(); await p.getByText('Why the reliability check flags this').waitFor();
   },
@@ -90,7 +90,7 @@ const T = {
     await button(p, 'Measure φ').click(); await p.getByText('Measurement failed').waitFor(); assert.equal(await p.getByTestId('phi').count(), 0);
   },
   async 'data: filter, page and export'(p) {
-    await p.goto(base + '/data'); await p.getByLabel('Surface').selectOption('D200'); await p.getByLabel('Fluid').selectOption('0');
+    await p.goto(base + '/data'); await p.getByRole('combobox', { name: 'Surface', exact: true }).selectOption('D200'); await p.getByRole('combobox', { name: 'Fluid', exact: true }).selectOption('0');
     const n = (await get('/data?surface=D200&glycerol=0&per_page=1')).total; await p.getByRole('button', { name: `CSV (${n})` }).waitFor();
     const [d] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: `CSV (${n})` }).click()]);
     assert.equal(readFileSync(await d.path(), 'utf8').trim().split('\n').length, n + 1);
@@ -101,8 +101,8 @@ const T = {
     assert.ok(await p.locator('.katex').count() > 5);
   },
   async 'phenomena: an unsupported fluid is refused with the reason'(p) {
-    await p.goto(base + '/phenomena'); await p.getByLabel('Fluid behaviour').selectOption('viscoelastic'); await button(p, 'Check').click(); await p.getByText('Refused').waitFor();
-    await p.getByLabel('Fluid behaviour').selectOption('newtonian'); await button(p, 'Check').click(); await p.getByText(/^Accepted/).waitFor();
+    await p.goto(base + '/phenomena'); await p.getByRole('combobox', { name: 'Fluid behaviour', exact: true }).selectOption('viscoelastic'); await button(p, 'Check').click(); await p.getByText('Refused').waitFor();
+    await p.getByRole('combobox', { name: 'Fluid behaviour', exact: true }).selectOption('newtonian'); await button(p, 'Check').click(); await p.getByText(/^Accepted/).waitFor();
   },
   async 'cfd: says when no solver is installed and shows the saved sweep'(p) {
     const { services } = await get('/health'); await p.goto(base + '/cfd'); await p.getByTestId('cfd-beta').waitFor(); await p.getByText('Precomputed simulation').waitFor();
@@ -112,12 +112,35 @@ const T = {
   },
   async 'runs: compare two predictions, open a missing one'(p) {
     for (const V of ['0.8', '1.4']) { await p.goto(base + '/predict'); await p.getByLabel(/^V /).fill(V); await predict(p) }
-    await p.goto(base + '/runs'); await p.getByLabel('Run type').selectOption('predict'); const c = p.getByRole('checkbox'); await c.nth(1).waitFor(); await c.nth(0).check(); await c.nth(1).check();
+    await p.goto(base + '/runs'); await p.getByRole('combobox', { name: 'Run type', exact: true }).selectOption('predict'); const c = p.getByRole('checkbox'); await c.nth(1).waitFor(); await c.nth(0).check(); await c.nth(1).check();
     await p.getByText('Comparing 2 runs').waitFor();
     await p.goto(base + '/runs?open=000000000000'); await p.getByText('This run is no longer stored').waitFor();
   },
   async 'video: the synthetic clip gives its known answer'(p) {
     await p.goto(base + '/video'); await button(p, /^Try the/).click(); const v = p.getByTestId('video-V'); await v.waitFor({ timeout: 60000 }); assert.ok(Math.abs(parseFloat(await v.textContent()) - 1.2) < 0.05);
+  },
+  async 'video: a device that skips frames is noticed, and the answer is still right'(p) {
+    await p.goto(base + '/video'); await p.evaluate(() => { const end = performance.now() + 5000, jam = () => { const t = performance.now(); while (performance.now() - t < 150); if (t < end) setTimeout(jam, 20) }; jam() });
+    await button(p, /^Try the/).click(); const v = p.getByTestId('video-V'); await v.waitFor({ timeout: 90000 }); assert.ok(Math.abs(parseFloat(await v.textContent()) - 1.2) < 0.05, `V ${await v.textContent()}`); await p.getByText('54', { exact: true }).waitFor();
+  },
+  async 'labs: physics scenario uses the API answer, plays, and refuses unsupported fluids'(p) {
+    await p.goto(base + '/physics'); await button(p, 'Run scenario').click(); await p.getByTestId('scenario-beta').waitFor();
+    const a = await (await post('/predict', { ...water, surface: 'D200', model: 'baseline' })).json(); assert.equal(await p.getByTestId('scenario-beta').textContent(), a.beta_max.toFixed(3));
+    await button(p, /Maximum spread/).click(); await p.getByText(`= ${a.beta_max.toFixed(3)} D₀`).waitFor(); await p.getByText('Schematic motion').waitFor(); await p.getByRole('table', { name: /Closest measured/ }).waitFor();
+    await p.getByRole('combobox', { name: 'Fluid behaviour', exact: true }).selectOption('viscoelastic'); await p.getByText('No supported model for this fluid').waitFor(); assert.ok(await button(p, 'Run scenario').isDisabled());
+  },
+  async 'labs: every validation split shows the API metrics, record and export'(p) {
+    for (const s of ['loso', 'lofo', 'losfo', 'refh', 'external']) {
+      await p.goto(`${base}/validation?split=${s}`); const a = await get(`/validation/${s}`); await p.getByTestId('v-rmse').waitFor(); assert.equal(await p.getByTestId('v-rmse').textContent(), a.metrics.rmse.toFixed(4), s);
+      await p.getByRole('img', { name: /identity line/ }).waitFor(); await p.getByText(a.record.file, { exact: true }).waitFor();
+    }
+    const [d] = await Promise.all([p.waitForEvent('download'), button(p, 'Export CSV').click()]); assert.match(d.suggestedFilename(), /^external_/);
+  },
+  async 'labs: dashboard lists leaderboard, datasets, experiments, tests and roadmap'(p) {
+    const [a, l] = await Promise.all([get('/programme'), get('/leaderboard')]); await p.goto(base + '/dashboard'); await p.getByRole('heading', { name: 'Research roadmap' }).waitFor();
+    const best = l.rows.filter(r => r.target === 'beta' && r.split === 'LOSO').sort((x, y) => x.rmse - y.rmse)[0]; await p.getByRole('cell', { name: best.rmse.toFixed(4) }).first().waitFor();
+    assert.equal(await p.locator('#datasets tbody tr').count(), a.datasets.length); await p.getByLabel('Filter experiments').fill('losfo'); assert.equal(await p.locator('#experiments tbody tr').count(), 3);
+    await button(p, 'p5_unified_laan__losfo').click(); await p.getByText('python -m di3.run p5_unified_laan__losfo').waitFor(); assert.equal(await p.locator('.lane li').count(), a.roadmap.length); assert.ok(a.checks.every(c => c.ok || c.key === 'tags'), JSON.stringify(a.checks.filter(c => !c.ok)));
   },
   async 'mobile: menu, Escape and navigation at 390 px, no sideways scroll on any page'(p) {
     await p.setViewportSize({ width: 390, height: 844 }); await p.goto(base + '/'); const nav = p.getByRole('navigation', { name: 'Main' });
@@ -126,13 +149,17 @@ const T = {
     await button(p, 'Open navigation').click(); await nav.getByRole('link', { name: 'Data explorer' }).click(); await p.waitForURL(/data$/); await nav.waitFor({ state: 'hidden' });
     for (const u of PAGES) { await p.goto(base + u); await p.waitForLoadState('networkidle'); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `sideways scroll on ${u}`) }
   },
+  async 'tablet: no sideways scroll on any page at 820 px'(p) {
+    await p.setViewportSize({ width: 820, height: 1180 });
+    for (const u of PAGES) { await p.goto(base + u); await p.waitForLoadState('networkidle'); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `sideways scroll on ${u}`) }
+  },
   async 'keyboard: skip link and tab arrows'(p) {
     await p.goto(base + '/design'); await p.getByRole('tab').first().waitFor(); await p.evaluate(() => document.activeElement.blur()); await p.keyboard.press('Tab');
     await p.getByRole('tab', { name: 'Rank measured surfaces' }).focus(); await p.keyboard.press('ArrowRight'); await p.waitForURL(/tab=inverse/);
     assert.equal(await p.evaluate(() => document.activeElement.textContent), 'Spread to surface');
   },
   ...Object.fromEntries(['dark', 'light'].map(theme => [`accessibility: axe WCAG A and AA on every page, ${theme}`, async p => {
-    await p.addInitScript(t => localStorage.setItem('theme', t), theme); const bad = new Set();
+    await p.addInitScript(t => localStorage.setItem('di-theme', t), theme); await p.emulateMedia({ reducedMotion: 'reduce' }); /* no fades: contrast is judged at full opacity */ const bad = new Set();
     for (const u of PAGES) {
       await p.goto(base + u); await p.waitForLoadState('networkidle'); await p.evaluate(axe);
       const r = await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }));
@@ -142,16 +169,17 @@ const T = {
   }])),
 };
 
-const todo = Object.entries(T).filter(([n]) => !only.length || only.some(o => n.includes(o))); let failed = 0;
+const todo = Object.entries(T).filter(([n]) => !only.length || only.some(o => n.includes(o))); let failed = 0; const results = [];
 async function worker() {
   for (let t; (t = todo.shift());) {
     const ctx = await browser.newContext({ storageState, viewport: { width: 1360, height: 900 }, acceptDownloads: true }), p = await ctx.newPage(), start = Date.now(), errs = [];
     p.setDefaultTimeout(20000); p.on('pageerror', e => errs.push(e.message));
-    try { await t[1](p); assert.deepEqual(errs, [], 'uncaught page errors'); console.log(`ok   ${t[0]} (${Date.now() - start} ms)`) }
-    catch (e) { failed++; console.log(`FAIL ${t[0]}\n     ${String(e.message).split('\n').slice(0, 60).join('\n     ')}`) }
+    try { await t[1](p); assert.deepEqual(errs, [], 'uncaught page errors'); console.log(`ok   ${t[0]} (${Date.now() - start} ms)`); results.push({ name: t[0], state: 'pass', reason: null }) }
+    catch (e) { failed++; results.push({ name: t[0], state: 'fail', reason: String(e.message).split('\n')[0] }); console.log(`FAIL ${t[0]}\n     ${String(e.message).split('\n').slice(0, 60).join('\n     ')}`) }
     await ctx.close();
   }
 }
 const total = todo.length; await Promise.all([worker(), worker(), worker()]);
 await browser.close(); server?.kill(); if (tmp) rmSync(tmp, { recursive: true, force: true });
+const out = process.argv.find(a => a.startsWith('--json='))?.slice(7); if (out) writeFileSync(out, JSON.stringify(results, null, 1)); // read by di3/status.py
 console.log(`${total - failed} of ${total} journeys passed`); process.exit(failed ? 1 : 0);

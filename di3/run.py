@@ -54,11 +54,12 @@ REGISTRY = {
  'b2_eta_xgb_lin': (('di3.baselines', 'Linear', {'spec': ('di3.candidates', 'XGB', {})}), 'B2 rebound efficiency: XGBoost fitted on eta itself', 'eta'),
 }
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('names', nargs='+', help='registry names; add __lofo for leave one fluid out'); p.add_argument('--workers', type=int, default=4); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('names', nargs='+', help='registry names; add __lofo for leave one fluid out, __losfo for unseen surface and fluid together'); p.add_argument('--workers', type=int, default=4); a = p.parse_args()
     for n in a.names:
-        lofo = n.endswith('__lofo'); spec, note, *tg = REGISTRY[n.removesuffix('__lofo')]
-        run(n, spec, a.workers, note + (' [leave one fluid out]' if lofo else ''), *(tg or ['beta']), key='gly' if lofo else 'surface')
-        if n != 'v21_baseline_refit' and not tg and not lofo:
+        base, _, split = n.partition('__'); spec, note, *tg = REGISTRY[base]
+        key, tag = {'': ('surface', ''), 'lofo': ('gly', ' [leave one fluid out]'), 'losfo': ('combo', ' [unseen surface and unseen fluid together]')}[split]
+        run(n, spec, a.workers, note + tag, *(tg or ['beta']), key=key)
+        if n != 'v21_baseline_refit' and not tg and not split:
             c = compare(n); print(n, 'vs baseline', json.dumps(c), flush=True)
             from .engine import EXP
             s = json.loads((EXP / n / 'summary.json').read_text()); s['vs_baseline'] = c; (EXP / n / 'summary.json').write_text(json.dumps(s, indent=2, default=float))

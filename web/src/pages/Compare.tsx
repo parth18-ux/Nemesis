@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import { api } from '../api/client';
 import { ALL_MODELS, intervalOf, isV21, type ImpactIn, type ModelKey } from '../api/types';
 import { IntervalRows } from '../charts/charts';
@@ -30,9 +31,9 @@ export default function Compare() {
   const base = rows.find(r => r.model === 'baseline');
   return (
     <>
-      <PageHead eyebrow="Predict" title="Model comparison">
+      <PageHead eyebrow="Models and surfaces" title="Model comparison">
         The same impact through every model. A single prediction cannot show that one model is better: that needs held-out
-        evaluation, which is in the Research centre. Differences here are shown against the selected baseline.
+        evaluation, which is in <Link to="/validation">Experimental validation</Link>. Differences here are shown against the selected baseline.
       </PageHead>
       <div className="split">
         <form className="panel" onSubmit={submit} aria-label="Comparison inputs">
@@ -56,7 +57,7 @@ export default function Compare() {
             {cmp.error && <ErrorBox error={cmp.error} what="Comparison" />}
             {!cmp.data && !cmp.busy && !cmp.error && <Empty>Choose models and press Compare.</Empty>}
             {cmp.busy && !cmp.data && <Loading label="Running every model" lines={5} />}
-            {rows.length > 0 && <div style={{ opacity: cmp.busy ? .55 : 1 }}>
+            {rows.length > 0 && <div className={cmp.busy ? 'busy' : undefined}>
               <IntervalRows ariaLabel="Predicted beta max per model with 90% intervals" xLabel="βmax"
                 rows={rows.map(r => { const iv = intervalOf(r); return { label: MODEL_LABEL[r.model], value: r.beta_max, lo: iv.lower, hi: iv.upper, tone: TONE[MODEL_EVIDENCE[r.model].level] } })}
                 refLine={base ? { x: base.beta_max, label: 'baseline' } : undefined} />
@@ -65,7 +66,7 @@ export default function Compare() {
           </Panel>
           {rows.length > 0 && (
             <Panel title="Details" flush>
-              <div className="table-wrap">
+              <div tabIndex={0} className="table-wrap">
                 <table className="tbl">
                   <thead><tr><th>Model</th><th>Evidence</th><th className="num">βmax</th><th className="num">90% interval</th><th className="num">Width</th><th className="num">Δ vs baseline</th><th>Reliability</th><th>Version</th></tr></thead>
                   <tbody>{rows.map(r => {

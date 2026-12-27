@@ -89,8 +89,8 @@ function Moze() {
       </div>
       {d.error && <div className="panel-b"><ErrorBox error={d.error} what="Data" onRetry={d.reload} /></div>}
       {d.loading && !d.data && <div className="panel-b"><Loading lines={6} /></div>}
-      {d.data && <div style={{ opacity: d.loading ? .55 : 1 }}>
-        <div className="table-wrap"><table className="tbl"><caption className="sr-only">Može et al. impacts</caption>
+      {d.data && <div className={d.loading ? 'busy' : undefined}>
+        <div tabIndex={0} className="table-wrap"><table className="tbl"><caption className="sr-only">Može et al. impacts</caption>
           <thead><tr>{COLS.moze.map(c => <th key={c.key} className={c.num ? 'num' : undefined}>{c.label}</th>)}</tr></thead>
           <tbody>{d.data.rows.map(r => <tr key={`${r.split}${r.row_id}`}>{COLS.moze.map(c => <td key={c.key} className={c.num ? 'num' : undefined}>{cell(r[c.key], c, r)}</td>)}</tr>)}</tbody>
         </table></div>

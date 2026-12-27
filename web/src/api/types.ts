@@ -115,3 +115,32 @@ export function intervalOf(p: AnyPrediction) { return 'interval' in p ? p.interv
 export function withinDomain(p: Pick<AnyPrediction, 'reliability'>) {
   const s = p.reliability.status; return s === 'within_measured_support' || s === 'within_validated_domain';
 }
+
+// di3/api/evidence.py
+export type Split = 'loso' | 'lofo' | 'losfo' | 'refh' | 'external';
+export interface Metrics { n: number; rmse: number; mae: number; bias: number; r2: number | null; coverage90: number | null }
+export interface SplitInfo { label: string; short: string; dataset: string; definition: string; train: string; test: string; limits: string[]; models: Record<string, string>; citation: string }
+export type ValidationIndex = Record<Split, SplitInfo>;
+export type GroupKey = 'surface' | 'fluid';
+export interface Validation {
+  split: Split; model: string; model_label: string; metrics: Metrics; group_by: GroupKey;
+  ci95: { rmse: [number, number]; mae: [number, number]; bias: [number, number]; groups: number; unit: GroupKey; draws: number; seed: number } | null;
+  groups: Record<GroupKey, (Metrics & { group: string })[]>;
+  worst: { surface: string; fluid: string; measured: number; predicted: number; error: number }[];
+  rows: { measured: number[]; predicted: number[]; surface: string[]; fluid: string[] };
+  record: { dataset: string; citation: string; kind: string; file: string; file_sha256: string; fitted: string | null; config: unknown; note: string | string[] | null; code_sha256: string | null; env: Record<string, string> | null; commit: string | null; reproduce: string };
+}
+export interface LeaderRow {
+  target: 'beta' | 'eta' | 'tc'; split: 'LOSO' | 'LOFO' | 'LOSFO'; model: string; label: string; group: string; rmse: number; mae: number; r2: number; worst_rmse: number; coverage90: number;
+  refh_rmse: number | null; refh_cov90_cal: number | null; deployed: boolean; note: string | null; commit: string | null; [k: string]: string | number | boolean | null;
+}
+export interface Leaderboard { dataset: string; citation: string; dataset_sha256: string; rows: LeaderRow[] }
+export interface TestSuite { name: string; pass: number; fail: number; skip: number; notable: { name: string; state: 'fail' | 'skip'; reason: string | null }[] }
+export interface Programme {
+  version: string; deployed_experiment: string; head: string | null;
+  datasets: (RegistryDataset & { key: string; licence: string | null; files: number; sha256: string | null; used_by: string[]; source_note: boolean })[];
+  experiments: { name: string; note: string | null; target: string | null; split: string | null; config: unknown; code_sha256: string | null; wall_s: number | null; rmse: number | null; recomputed: boolean | null; commit: string | null; path: string; report: string | null }[];
+  checks: { key: string; label: string; ok: boolean; detail: string; how: string }[];
+  tests: { date: string; commit: string; suites: TestSuite[] } | null;
+  roadmap: { title: string; state: 'done' | 'active' | 'blocked' | 'planned'; note: string; ref?: string }[] | null;
+}

@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-27",
+ "commit": "15f913c",
+ "suites": [
+  {
+   "name": "Python: API, models, frozen v2.1 parity",
+   "pass": 85,
+   "fail": 0,
+   "skip": 15,
+   "notable": [
+    {
+     "name": "tests.test_fluids::test_card_models_reproduce_their_experiments",
+     "state": "skip",
+     "reason": "could not import 'openpyxl': No module named 'openpyxl'"
+    },
+    {
+     "name": "tests.test_sem_api::test_reproduces_descriptors[D200]",
+     "state": "skip",
+     "reason": "Mo\u017ee TIFFs not present"
+    },
+    {
+     "name": "tests.test_sem_api::test_reproduces_descriptors[REF-H]",
+     "state": "skip",
+     "reason": "Mo\u017ee TIFFs not present"
+    },
+    {
+     "name": "tests.test_sem_api::test_pitch_and_guard",
+     "state": "skip",
+     "reason": "Mo\u017ee TIFFs not present"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_descriptor_uncertainty_widens",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_design_in_domain",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_export_matches_training_code",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_integrity",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_interval_order_and_fluid_q",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_invalid",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_low_theta_warns",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_recommend",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_refh_flagged",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_server",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    },
+    {
+     "name": "tests_v3.test_platform.T::test_textured_in_domain",
+     "state": "skip",
+     "reason": "run python -m di3.platform.export first"
+    }
+   ]
+  },
+  {
+   "name": "Web: components, client, routing",
+   "pass": 51,
+   "fail": 0,
+   "skip": 0,
+   "notable": []
+  },
+  {
+   "name": "Browser: journeys on the real API",
+   "pass": 24,
+   "fail": 0,
+   "skip": 0,
+   "notable": []
+  }
+ ]
+}

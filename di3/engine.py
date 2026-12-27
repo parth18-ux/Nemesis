@@ -31,7 +31,10 @@ def _fit(task):
     spec, held, target, key = task
     with threadpool_limits(limits=1):
         t, r = data(target)
+        if key == 'combo': t['combo'] = t.surface + '|' + t.gly.astype(str)
         train = t[t[key] != held] if held != '__all__' else t
+        if key == 'combo':  # unseen surface and unseen fluid together: training shares neither with the test rows
+            sf, g = held.split('|'); train = train[(train.surface != sf) & (train.gly != int(g))]
         test = t[t[key] == held] if held != '__all__' else r
         t0 = time.time(); m = make(spec).fit(train); fit_s = time.time() - t0
         t0 = time.time(); mu, sd = m.predict(test); pred_s = time.time() - t0
@@ -66,9 +69,10 @@ def bootstrap_delta(y, pa, pb, groups, draws=4000, seed=23):
             'p_a_better': float(np.mean(dlt < 0)), 'surface_wins': f'{wins}/{len(u)}'}
 
 def run(name, spec, workers=4, note='', target='beta', key='surface'):
-    """key: 'surface' = leave one surface out (LOSO), 'gly' = leave one fluid out (LOFO)."""
+    """key: 'surface' = leave one surface out (LOSO), 'gly' = leave one fluid out (LOFO),
+    'combo' = predict each surface and fluid pair from rows that share neither (LOSFO)."""
     out = EXP / name; out.mkdir(parents=True, exist_ok=True)
-    t, r = data(target); r = r if key == 'surface' else r.iloc[:0]; tasks = [(spec, s, target, key) for s in sorted(t[key].unique().tolist())] + [(spec, '__all__', target, key)] * (len(r) > 0)
+    t, r = data(target); t['combo'] = t.surface + '|' + t.gly.astype(str); r = r if key == 'surface' else r.iloc[:0]; tasks = [(spec, s, target, key) for s in sorted(t[key].unique().tolist())] + [(spec, '__all__', target, key)] * (len(r) > 0)
     t0 = time.time(); res = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
         for f in as_completed([pool.submit(_fit, x) for x in tasks]):

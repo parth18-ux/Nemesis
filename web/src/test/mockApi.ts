@@ -6,13 +6,18 @@ import curve from './fixtures/curve.json';
 import data from './fixtures/data.json';
 import datasets from './fixtures/datasets.json';
 import health from './fixtures/health.json';
+import leaderboard from './fixtures/leaderboard.json';
 import metadata from './fixtures/metadata.json';
 import models from './fixtures/models.json';
 import phenomena from './fixtures/phenomena.json';
 import predict from './fixtures/predict.json';
+import programme from './fixtures/programme.json';
+import route from './fixtures/route.json';
 import surfaces from './fixtures/surfaces.json';
+import validation from './fixtures/validation.json';
+import validationIndex from './fixtures/validation_index.json';
 
-export const fixtures = { compare, curve, data, datasets, health, metadata, models, phenomena, predict, surfaces };
+export const fixtures = { compare, curve, data, datasets, health, metadata, models, phenomena, predict, surfaces, leaderboard, programme, route, validation, validationIndex };
 
 export interface Call { method: string; path: string; query: URLSearchParams; body: any }
 type Answer = { status?: number; json: unknown; headers?: Record<string, string> };
@@ -22,6 +27,9 @@ const ROUTES: Record<string, Handler> = {
   'GET /health': () => ({ json: health }), 'GET /metadata': () => ({ json: metadata }), 'GET /models': () => ({ json: models }),
   'GET /surfaces': () => ({ json: surfaces }), 'GET /phenomena': () => ({ json: phenomena }), 'GET /datasets': () => ({ json: datasets }),
   'GET /data': () => ({ json: data }), 'GET /runs': () => ({ json: [] }),
+  'GET /leaderboard': () => ({ json: leaderboard }), 'GET /programme': () => ({ json: programme }), 'GET /route': () => ({ json: route }), 'GET /validation': () => ({ json: validationIndex }),
+  // one recorded split stands in for all of them
+  ...Object.fromEntries(['loso', 'lofo', 'losfo', 'refh', 'external'].map(s => [`GET /validation/${s}`, (c: Call) => ({ json: { ...validation, split: s, model: c.query.get('model') } })])),
   'POST /predict': () => ({ json: predict, headers: { 'x-run-id': 'run1' } }),
   'POST /predict/curve': () => ({ json: curve, headers: { 'x-run-id': 'run2' } }),
   'POST /compare': () => ({ json: compare, headers: { 'x-run-id': 'run3' } }),

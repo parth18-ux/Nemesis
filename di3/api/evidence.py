@@ -49,7 +49,9 @@ SHOWN = (DEPLOYED, 'v21_baseline_refit', 'p3_laan', 'p5_unified', 'ref_xgboost',
 EXTERNAL = {
     'g2': ('Laan with contact angle, unseen fluid family', 'panjan2026', 'Two constants fitted on the other fluid families of Panjan et al.', 'g2_wet_transfer'),
     'laan': ('Published Laan formula on Panjan et al.', 'panjan2026', 'Nothing fitted. The spread used for the interval comes from the other fluid families.', 'g2_wet_transfer'),
-    'cfd': ('Basilisk simulation on Panjan et al.', 'panjan2026', 'Simulation, nothing fitted. One prediction per condition, no interval.', 'v1_cfd_validation'),
+    'cfd': ('Basilisk simulation, fixed wall angle (first version)', 'panjan2026', 'Simulation, nothing fitted. One prediction per condition, no interval.', 'v1_cfd_validation'),
+    'cfd_wetting': ('Basilisk simulation, moving contact line, wetting surfaces', 'panjan2026',
+                    'Simulation, no constant fitted to a spreading factor. Impacts it had never been run on; no interval.', 'v4_cfd_wetting'),
     'avni': ('Published Laan formula on viscoelastic drops', 'avni2026', 'Nothing fitted. Zero-shear viscosity used. Shown because it fails: these fluids are refused by the platform.', 'v2_ve_impact'),
     'biroun': ('Shear-thinning model on xanthan drops', 'biroun2023', 'Published model, nothing refitted. Shown because it fails: these fluids are refused by the platform.', 'x1_xanthan_impact'),
 }
@@ -67,10 +69,11 @@ def _models(split):
 def _load(split, model):
     """One frame with y, p, sd (log, NaN if the model gives none), surface, fluid; plus the file it came from."""
     if split == 'external':
-        name = EXTERNAL[model][3]; f = EXP / name / ('runs.csv' if model == 'cfd' else 'predictions.csv'); d = pd.read_csv(f); sd = np.nan
+        name = EXTERNAL[model][3]; f = EXP / name / {'cfd': 'runs.csv', 'cfd_wetting': 'test_runs.csv'}.get(model, 'predictions.csv'); d = pd.read_csv(f); sd = np.nan
         if model in ('g2', 'laan'):
             c = 'LOFFO_laanA_th_only' if model == 'g2' else 'LOFFO_laan_pub'; p, sd = np.exp(d[c + '_mu']), d[c + '_sd']
         elif model == 'cfd': p = d.beta_cfd
+        elif model == 'cfd_wetting': d = d[d.new].reset_index(drop=True); p = d.beta_body
         elif model == 'biroun': p, d['surface'] = d.r1, 'Superhydrophobic coating'
         else:
             q = np.sqrt(d.We * d.Re ** -.4); p, d['surface'] = d.Re ** .2 * q / (1.24 + q), d.substrate  # Laan et al. 2014
@@ -112,7 +115,8 @@ def _validation(split, model):
     worst = d.assign(e=e).reindex(e.abs().sort_values(ascending=False).index[:8])
     grp = lambda c: [{'group': str(k)} | metrics(v) for k, v in d.groupby(c, sort=False)]
     run = ('python -m di3.run ' + name) if summ.get('spec') else {'g2_wet_transfer': 'python -m di3.wet_transfer', 'v2_ve_impact': 'python -m di3.ve_impact', 'x1_xanthan_impact': 'python -m di3.xanthan_impact',
-                                                                      'v1_cfd_validation': 'python -m di3.cfd_validate'}.get(name)
+                                                                      'v1_cfd_validation': 'python -m di3.cfd_validate',
+                                                                      'v4_cfd_wetting': 'python -m di3.cfd_wetting test'}.get(name)
     ds = registry.DATASETS[key]
     return {'split': split, 'model': model, 'model_label': (ext[0] if ext else LABEL[model]), 'metrics': metrics(d), 'ci95': group_ci(d, by), 'group_by': by,
             'groups': {by: grp(by), other: grp(other)}, 'worst': [{'surface': r.surface, 'fluid': r.fluid, 'measured': r.y, 'predicted': r.p, 'error': r.e} for r in worst.itertuples()],

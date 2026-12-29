@@ -23,8 +23,8 @@ from .external import panjan
 OUT = EXP / 'v1_cfd_validation'
 FLUIDS, SURFACES, LEVEL, G = ['water', 'EtOH', 'water-gly60'], ['P:HPO', 'P:SHPO', 'P:SS'], 8, 9.81
 
-def conditions():
-    d = panjan(); d = d[d.fluid.isin(FLUIDS) & d.surface.isin(SURFACES)]
+def conditions(d=None):
+    if d is None: d = panjan(); d = d[d.fluid.isin(FLUIDS) & d.surface.isin(SURFACES)]
     c = d.groupby(['fluid', 'surface', 'D', 'V']).agg(beta=('beta', 'mean'), beta_sd=('beta', 'std'), n=('beta', 'size'), rho=('rho', 'first'),
                                                      mu=('mu', 'first'), sigma=('sigma', 'first'), theta=('theta', 'first')).reset_index()
     pick = []

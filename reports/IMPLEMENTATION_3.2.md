@@ -41,7 +41,7 @@
 | Viscoelastic and shear-thinning drops | refused by the router | open data with per-impact inputs; the Bonn request has no reply |
 | Breakup | no model | labelled outcomes, see BREAKUP_REVIEW_2026-12-27.md |
 | Interval on unseen coatings | tested, criterion not met (U3) | at least 10 surfaces and 10 liquids measured in combination, with the advancing angle of each pair |
-| CFD on wetting surfaces | planned | receding angles, and runs on a machine with the solver |
+| CFD on wetting surfaces | improved, limits met (V4): 13.4 to 8.4 % mean absolute error | water on glass and slow impacts are still off; the measured angles and speeds of the Zhao drops |
 | Rebound against deposition, coalescence on a plate, one rheology model | planned | data with deposited drops; a geometry term |
 | Release tags | open | created by the author on GitHub (RELEASE_TAGS.md) |
 

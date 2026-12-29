@@ -100,8 +100,8 @@ export interface SemResult {
   warning: string; image_px?: [number, number]; mask_png?: string;
 }
 
-export interface CFDIn extends FluidIn { theta: number; theta_rec?: number; ln_ratio: number; level: number; t_end: number }
-export interface CFDResult { beta_max: number; t_max: number; Re: number; We: number; kind: 'simulated'; series: { t: number[]; D_D0: number[] }; time_unit: string; solver: string }
+export interface CFDIn extends FluidIn { theta: number; theta_rec?: number; ln_ratio?: number; level: number; t_end: number }
+export interface CFDResult { beta_max: number; beta_max_any_liquid?: number; ln_ratio?: number; t_max: number; Re: number; We: number; kind: 'simulated'; series: { t: number[]; D_D0: number[] }; time_unit: string; solver: string }
 
 export type RunKind = 'predict' | 'curve' | 'wettability' | 'compare' | 'rank' | 'design' | 'inverse' | 'recommend' | 'sem' | 'cfd';
 export interface Run {

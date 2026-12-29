@@ -1,10 +1,10 @@
 {
- "date": "2026-12-27",
- "commit": "93aaa6a",
+ "date": "2026-12-29",
+ "commit": "e6e32fd",
  "suites": [
   {
    "name": "Python: API, models, frozen v2.1 parity",
-   "pass": 109,
+   "pass": 114,
    "fail": 0,
    "skip": 14,
    "notable": [
@@ -82,7 +82,7 @@
   },
   {
    "name": "Web: components, client, routing",
-   "pass": 54,
+   "pass": 55,
    "fail": 0,
    "skip": 0,
    "notable": []

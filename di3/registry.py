@@ -92,9 +92,11 @@ PHENOMENA = [
        'with stated hysteresis (h1, criteria set before the run) the simulation gives the right outcome and base at rest, and fails without '
        'hysteresis, but it spreads up to 26 % too far; pinned-wave frequencies are 18 to 32 % too high.'),
     _p('cfd', 'CFD of impact', 4, ['newtonian'], 'Basilisk axisymmetric VOF (cfd/)', ['basilisk_sweep'],
-       ['experiments/p4_cfd/cfd_runs.csv', 'experiments/p4_cfd_feature/summary.json', 'experiments/v1_cfd_validation/summary.json'],
-       'Simulated, labelled as such. Against Panjan experiments (v1, nothing fitted) good on non-wetting surfaces, over-predicts on '
-       'wetting surfaces and at high We; less accurate than the two-constant G2 model. Does not improve the learned model.'),
+       ['experiments/p4_cfd/cfd_runs.csv', 'experiments/p4_cfd_feature/summary.json', 'experiments/v1_cfd_validation/summary.json',
+        'experiments/v4_cfd_wetting/summary.json'],
+       'Simulated, labelled as such. Mean error about 5 % on non-wetting surfaces (v1) and, with a moving contact line, 8 % on 80 new impacts on '
+       'wetting surfaces (v4, limits set before the run); all from one laboratory. Water on glass is 46 % too wide, and a finer grid moves single cases by up to '
+       '10 %. The slip length of 1 nm is assumed. Does not improve the learned model.'),
     _p('non_newtonian_impact', 'Maximum spreading of shear-thinning or shear-thickening drops', 4, ['newtonian', 'shear_thinning', 'shear_thickening'],
        'Mobaseri, Kumar and Cheng 2025: characteristic shear rate + Pade approximant (di3.rheo_impact)', ['panjan2026', 'moze2025', 'biroun2023', 'mobaseri2025'],
        ['experiments/r1_rheo_impact/summary.json', 'experiments/u1_dst_impact/summary.json', 'experiments/x1_xanthan_impact/summary.json',

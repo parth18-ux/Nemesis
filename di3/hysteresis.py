@@ -73,8 +73,8 @@ def rayleigh(D, n):
     n = np.asarray(n); return np.sqrt(n * (n - 1) * (n + 2) * SIGMA / (RHO * (D / 2) ** 3)) / (2 * np.pi)
 
 
-def simulate(D0_mm, U, adv, rec, level=8, t_ms=40.):
-    n = cfd_numbers(D0_mm, U, RHO, MU, SIGMA, adv, level, t_ms * U / D0_mm, rec); ms = D0_mm / U
+def simulate(D0_mm, U, adv, rec, level=8, t_ms=40., **line):
+    n = cfd_numbers(D0_mm, U, RHO, MU, SIGMA, adv, level, t_ms * U / D0_mm, rec, **line); ms = D0_mm / U
     p = subprocess.run([CFD_BIN, *map(str, n['args'])], capture_output=True, text=True, timeout=1800, check=True)
     s = np.array([x.split()[1:7] for x in p.stderr.splitlines() if x.startswith('D ')], float)
     s = pd.DataFrame(s * [ms, D0_mm, D0_mm, D0_mm, D0_mm, 1], columns=['t', 'width', 'base', 'hcm', 'apex', 'wall_angle'])

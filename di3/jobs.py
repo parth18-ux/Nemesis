@@ -43,10 +43,10 @@ def recent(kind=None, n=50):
         ids = [x[0] for x in c.execute(q, (kind, n) if kind else (n,))]
     return [get(i) for i in ids]
 
-def cfd_numbers(D_mm, V, rho, mu, sigma, theta, level, t_end, theta_rec=None, ln_ratio=0.):
+def cfd_numbers(D_mm, V, rho, mu, sigma, theta, level, t_end, theta_rec=None, ln_ratio=0., tau=0.):
     D = D_mm / 1000.; We = rho * V**2 * D / sigma; Re = rho * V * D / mu
     return dict(Re=Re, We=We, args=[Re, We, theta, level, G * D / V**2, RHO_AIR / rho, MU_AIR / (rho * V * D), t_end,
-                                       theta if theta_rec is None else theta_rec, ln_ratio])
+                                       theta if theta_rec is None else theta_rec, ln_ratio, tau])
 
 def record(kind, params, result):
     """Store a finished synchronous run (prediction, comparison, SEM measurement) so it can be listed and reloaded."""

@@ -20,6 +20,8 @@ def test_metrics_equal_the_published_results(c):
     g2 = json.loads((EXP / 'g2_wet_transfer/summary.json').read_text())['splits']['LOFFO']['laanA_th_only']; e = c.get('/api/validation/external', params={'model': 'g2'}).json()['metrics']
     assert e['rmse'] == pytest.approx(g2['rmse']) and e['coverage90'] == pytest.approx(g2['cov90'])
     v1 = json.loads((EXP / 'v1_cfd_validation/summary.json').read_text())['cfd']['rmse']; assert c.get('/api/validation/external', params={'model': 'cfd'}).json()['metrics']['rmse'] == pytest.approx(v1)
+    v4 = json.loads((EXP / 'v4_cfd_wetting/summary.json').read_text())['test']['new']; m = c.get('/api/validation/external', params={'model': 'cfd_wetting'}).json()['metrics']
+    assert m['rmse'] == pytest.approx(v4['rmse']) and m['n'] == v4['n'] == 80
 
 def test_every_listed_model_has_a_complete_record(c):
     ix = c.get('/api/validation').json(); assert set(ix) == {'loso', 'lofo', 'losfo', 'refh', 'external'}
@@ -30,7 +32,7 @@ def test_every_listed_model_has_a_complete_record(c):
             assert len(r['rows']['measured']) == r['metrics']['n'] and x['rmse'][0] <= r['metrics']['rmse'] <= x['rmse'][1]
             assert r['record']['citation'] and len(r['record']['file_sha256']) == 64 and r['record']['reproduce']
             mod = r['record']['reproduce'].split(' -m ')[1].split()[0]; root = V21 if 'cd ' in r['record']['reproduce'] else EXP.parent
-            assert (root / (mod.replace('.', '/') + '.py')).exists() and (m == 'cfd') == ('cfd_validate' in mod)
+            assert (root / (mod.replace('.', '/') + '.py')).exists() and m.startswith('cfd') == ('cfd_' in mod)
 
 def test_unknown_model_and_split_are_refused(c):
     assert c.get('/api/validation/loso', params={'model': 'nope'}).status_code == 404 and c.get('/api/validation/random').status_code == 422

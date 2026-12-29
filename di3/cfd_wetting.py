@@ -6,7 +6,7 @@ new: the wall angle follows Cox-Voinov, theta^3 = theta_adv^3 + 9 Ca ln(x / 1 nm
      0.05 D0/U0, and only the main liquid body counts. Used for advancing angles below 130 deg. No constant is fitted to a spreading factor.
 
 Panjan 2026 are real experiments; every simulated number is marked as simulated and never used as data.
-Run: python -m di3.cfd_wetting dev | test   (needs cfd/impact);  python -m di3.cfd_wetting  scores the saved runs again."""
+Run: python -m di3.cfd_wetting dev | test | slip   (needs cfd/impact);  python -m di3.cfd_wetting  scores the saved runs again."""
 import json
 import subprocess
 import sys
@@ -20,21 +20,16 @@ from . import EXP, hysteresis
 from .cfd_validate import conditions as v1_conditions
 from .cfd_validate import stats
 from .external import panjan
-from .jobs import CFD_BIN, cfd_numbers
+from .jobs import CFD_BIN, SLIP, TAU, WETTING, cfd_numbers, line_ln_ratio
 
 OUT = EXP / 'v4_cfd_wetting'
-SLIP, TAU, WETTING, LIMIT_S = 1e-9, .05, 130., 900      # m, D0/U0, deg, wall clock per run
+LIMIT_S = 900      # wall clock per run
 
 GRID = ['EG P:SS', 'IPA P:HPO', 'water-EtOH8.5 P:HPO', 'water-gly20 P:SS', 'water P:Glass', 'water P:Alu-Hib']
 
 
-def ln_ratio(D, level):
-    """Cox-Voinov logarithm between the 1 nm slip length and half a cell of the 4 D0 wide grid."""
-    return float(np.log(4 * D / 2 ** level / 2 / SLIP))
-
-
-def simulate(r, level, new):
-    n = cfd_numbers(r.D * 1e3, r.V, r.rho, r.mu, r.sigma, r.theta, level, 4, ln_ratio=ln_ratio(r.D, level) if new else 0., tau=TAU if new else 0.)
+def simulate(r, level, new, slip=SLIP):
+    n = cfd_numbers(r.D * 1e3, r.V, r.rho, r.mu, r.sigma, r.theta, level, 4, ln_ratio=line_ln_ratio(r.D, 0, level) - np.log(slip / SLIP) if new else 0., tau=TAU if new else 0.)
     t0, cut = time.time(), False
     try: log = subprocess.run([CFD_BIN, *map(str, n['args'])], capture_output=True, text=True, timeout=LIMIT_S).stderr
     except subprocess.TimeoutExpired as e: log, cut = e.stderr.decode(), True          # thrown-off droplets make the steps tiny; the maximum is long past
@@ -77,10 +72,34 @@ def run_test():
     zhao()
 
 
+def slip():
+    """Outside the plan, on the grid cases that do not throw droplets for long: the assumed slip length ten times smaller and larger, and the
+    impact speed changed in its 9th and 6th digit, which shows how far a single run can be trusted."""
+    c = pd.read_csv(OUT / 'grid_runs.csv'); c = c[c.new & (c.fluid != 'water-gly20')]
+    jobs = [(r, x, e) for r in c.itertuples(index=False) for x, e in ((SLIP / 10, 0), (SLIP * 10, 0), (SLIP, 0), (SLIP, 1e-9), (SLIP, 1e-6))]
+    with ThreadPoolExecutor(4) as ex: b = list(ex.map(lambda j: simulate(j[0]._replace(V=j[0].V * (1 + j[2])), 8, True, j[1])['beta_body'], jobs))
+    pd.DataFrame([{'fluid': r.fluid, 'surface': r.surface, 'V': r.V, 'slip_m': x, 'speed_change': e, 'beta_body': y} for (r, x, e), y in zip(jobs, b, strict=True)]
+                 ).to_csv(OUT / 'slip_runs.csv', index=False, float_format='%.6g')
+
+
+def exploratory(test, g):
+    """Outside the plan: slow against fast impacts, the two-constant formula G2 on the impacts it has a prediction for, and the finer grid's accuracy."""
+    t = test[test.new].reset_index(drop=True); We = t.rho * t.V ** 2 * t.D / t.sigma; st = lambda d: stats(d.beta.values, d.beta_body.values)  # noqa: E731
+    G = pd.read_csv(EXP / 'g2_wet_transfer/predictions.csv').groupby(['fluid', 'surface', 'D', 'V']).LOFO_laanA_th_only_mu.mean()
+    k = test_conditions().merge(G.reset_index(), on=['fluid', 'surface', 'D', 'V'], how='left').LOFO_laanA_th_only_mu; has = k.notna().values
+    s = pd.read_csv(OUT / 'slip_runs.csv').merge(g, on=['fluid', 'surface']); change = s.beta_body / s.beta_body_8 - 1
+    abs_change = lambda q: {'mean_abs': float(change[q].abs().mean()), 'max_abs': float(change[q].abs().max())}  # noqa: E731
+    return {'We_up_to_20': st(t[We <= 20]), 'We_above_20': st(t[We > 20]), 'without_glass': st(t[t.surface != 'P:Glass']),
+            'same_impacts_as_G2': {'simulation': st(t[has]), 'G2_leave_one_fluid_out': stats(t.beta[has].values, np.exp(k[has].values))},
+            'grid_cases_mape_pct': {f'level_{n}': float((g[f'beta_body_{n}'] / g.beta_9 - 1).abs().mean() * 100) for n in (8, 9)},
+            'slip_length_change': {f'{x:g} m': abs_change(s.slip_m == x) for x in (SLIP / 10, SLIP * 10)},
+            'same_case_input_changed_in_last_digits': abs_change(s.slip_m == SLIP)}
+
+
 def zhao():
     """The three impacts of Zhao et al. 2026 again (seen before, so reported and not judged): largest base diameter with the new line."""
     m = {s: hysteresis.measure(d) for s, d in hysteresis.records().items()}
-    line = {s: {'tau': TAU, 'ln_ratio': ln_ratio(x['D0_mm'] / 1e3, 8) if x['theta_adv'] < WETTING else 0.} for s, x in m.items()}
+    line = {s: {'tau': TAU, 'ln_ratio': line_ln_ratio(x['D0_mm'] / 1e3, x['theta_adv'], 8)} for s, x in m.items()}
     with ThreadPoolExecutor(3) as ex:
         r = list(ex.map(lambda s: hysteresis.simulate(m[s]['D0_mm'], hysteresis.U0, m[s]['theta_adv'], m[s]['theta_adv'] - hysteresis.CAH[s], t_ms=12., **line[s])[0], m))
     pd.DataFrame([{'surface': s, 'measured_mm': m[s]['base_first_max_mm'], 'base_max_mm': x['base_max_mm'], 't_max_ms': x['t_max_ms']} for s, x in zip(m, r, strict=True)]
@@ -96,6 +115,7 @@ def summarise():
                                    for x in zip(g.fluid, g.surface, g.V, g.beta_9, g.beta_body_8, g.beta_body_9, change, strict=True)],
                           'zhao_reported_only': pd.read_csv(OUT / 'zhao_runs.csv').assign(error=lambda z: z.base_max_mm / z.measured_mm - 1).to_dict('records'),
           'runs_cut_at_time_limit': int(test.cut.sum() + grid.cut.sum())}
+    f['exploratory'] = exploratory(test, g)
     f['criteria'] = judge(f); f['passed'] = all(f['criteria'].values())
     (OUT / 'summary.json').write_text(json.dumps(f, indent=1)); return f
 
@@ -109,5 +129,6 @@ def judge(f):
 
 if __name__ == '__main__':
     if 'dev' in sys.argv: sweep(v1_conditions(), (8,), 'dev_runs.csv')
-    elif 'test' in sys.argv: run_test()
+    elif 'test' in sys.argv: run_test(); slip()
+    elif 'slip' in sys.argv: slip()
     if 'dev' not in sys.argv: print(json.dumps(summarise(), indent=1))

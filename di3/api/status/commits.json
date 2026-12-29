@@ -1,5 +1,5 @@
 {
-"head": "93aaa6a",
+"head": "e6e32fd",
 "files": {
 "experiments/b1_clanet_fit/loso_predictions.csv": "7933533",
 "experiments/b1_clanet_fit/refh_predictions.csv": "7933533",
@@ -232,6 +232,7 @@
 "experiments/v2_ve_impact/predictions.csv": "442494d",
 "experiments/v2_ve_impact/summary.json": "442494d",
 "experiments/v3_ve_correction/summary.json": "f89a598",
+"experiments/v4_cfd_wetting/dev_runs.csv": "e6e32fd",
 "experiments/x1_xanthan_impact/predictions.csv": "81477bf",
 "experiments/x1_xanthan_impact/summary.json": "81477bf",
 "experiments/y1_yield_stress/predictions.csv": "d5ec518",

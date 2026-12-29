@@ -32,7 +32,8 @@ class CFDIn(Fluid):
     level: int = Field(8, ge=7, le=9, description='Max grid refinement level (8 used in Results 4; 6 and below proved unreliable, Week 3)')
     t_end: float = Field(4, gt=0, le=10, description='End time in units of D/V')
     theta_rec: Optional[float] = Field(None, gt=0, le=180, description='Receding angle, deg (default: same as theta)')
-    ln_ratio: float = Field(0, ge=0, le=20, description='Cox-Voinov ln(L/l); 0 = static angle')
+    ln_ratio: Optional[float] = Field(None, ge=0, le=20,
+                                      description='Cox-Voinov ln(L/l); 0 = static angle; default: from the grid and a 1 nm slip length below 130 deg, static above')
 
     @model_validator(mode='after')
     def _rec(self):

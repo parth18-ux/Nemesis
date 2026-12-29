@@ -121,6 +121,10 @@ function Studies() {
         <p className="small muted">{d.cases} simulated impacts compared with Panjan et al. measurements, nothing fitted.</p>
         <Bars ariaLabel="CFD error against simple models" rows={[{ label: 'Basilisk CFD', value: d.cfd.rmse, tone: 'var(--sim)' }, { label: 'Published Laan', value: d.laan_pub_same_rows.rmse }, { label: 'Laan with contact angle', value: d.laanA_th_LOFO_same_rows.rmse, highlight: true }]} format={v => fmt(v, 3)} />
         <p className="xs faint">RMSE in β units on the same impacts. The simulation is less accurate than the two-constant formula here.</p></>}</R></Study>
+      <Study title="CFD with a moving contact line" k="cfd"><R name="v4_cfd_wetting">{d => <>
+        <p className="small muted">{d.test.new.n} impacts on wetting surfaces that the simulation had never been run on, pass limits set first. No constant is fitted to a spreading factor.</p>
+        <Bars ariaLabel="CFD error before and after the moving contact line" rows={[{ label: 'First version', value: d.test.old.rmse }, { label: 'Main liquid body only', value: d.test.old_main_body.rmse }, { label: 'And a moving contact line', value: d.test.new.rmse, tone: 'var(--sim)' }]} format={v => fmt(v, 3)} />
+        <p className="xs faint">RMSE in β units. The mean error falls from {fmt(d.test.old.mape_pct, 1)} % to {fmt(d.test.new.mape_pct, 1)} %. Largest miss: water on glass, {fmt(d.test.new_by_pair['water P:Glass'].mape_pct, 0)} %.</p></>}</R></Study>
     </div>
   );
 }

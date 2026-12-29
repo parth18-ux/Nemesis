@@ -17,7 +17,7 @@ function cfdErrors(s: ImpactState, x: Extra) {
   const e = impactErrors({ ...s, surface: 'D200' }, 'baseline');
   if (!(x.theta > 30 && x.theta <= 180)) e.push('contact angle must be above 30 and at most 180°');
   if (Number.isFinite(x.theta_rec) && !(x.theta_rec > 0 && x.theta_rec <= x.theta)) e.push('receding angle must be above 0 and not exceed the contact angle');
-  if (!(x.ln_ratio >= 0 && x.ln_ratio <= 20)) e.push('Cox-Voinov ln(L/l) must be between 0 and 20');
+  if (Number.isFinite(x.ln_ratio) && !(x.ln_ratio >= 0 && x.ln_ratio <= 20)) e.push('Cox-Voinov ln(L/l) must be between 0 and 20');
   if (!(x.t_end > 0 && x.t_end <= 10)) e.push('end time must be above 0 and at most 10 D₀/V');
   return e;
 }
@@ -26,7 +26,7 @@ export default function Cfd() {
   const { fluids, release } = useReference();
   const health = useQuery('health', s => api.health({ signal: s }));
   const [s, set] = useImpact();
-  const [x, setX] = useState<Extra>({ theta: 160, theta_rec: NaN, ln_ratio: 0, level: 8, t_end: 4 });
+  const [x, setX] = useState<Extra>({ theta: 160, theta_rec: NaN, ln_ratio: NaN, level: 8, t_end: 4 });
   const [tab, setTab] = useState<'saved' | 'jobs'>('saved');
   const [open, setOpen] = useState<string | null>(null);
   const [nonce, setNonce] = useState(0);
@@ -36,7 +36,8 @@ export default function Cfd() {
   const noSolver = cfd?.available === false || sub.error?.status === 503;
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); if (errors.length || sub.busy || noSolver) return;
-    const b: CFDIn = { D_mm: s.D_mm, V: s.V, ...toSI(s), theta: x.theta, ln_ratio: x.ln_ratio, level: x.level, t_end: x.t_end };
+    const b: CFDIn = { D_mm: s.D_mm, V: s.V, ...toSI(s), theta: x.theta, level: x.level, t_end: x.t_end };
+    if (Number.isFinite(x.ln_ratio)) b.ln_ratio = x.ln_ratio;
     if (Number.isFinite(x.theta_rec)) b.theta_rec = x.theta_rec;
     const r = await sub.run(b); if (r) { setOpen(r.data.id); setTab('jobs'); setNonce(n => n + 1) }
   };
@@ -44,6 +45,7 @@ export default function Cfd() {
     <>
       <PageHead eyebrow="Simulation and records" title="CFD simulation workspace">
         An axisymmetric Basilisk volume of fluid simulation of a drop hitting a smooth wall, with a static or Cox-Voinov dynamic contact angle.
+        Below 130° the angle follows the moving contact line by default. The spread is that of the main body of liquid, without droplets thrown off the rim.
         Everything on this page is simulated. It is never mixed with measurements.
       </PageHead>
       {noSolver && <div style={{ marginBottom: 16 }}><Alert tone="warn" title="Live simulation is not available on this server">
@@ -55,7 +57,7 @@ export default function Cfd() {
           <fieldset className="fields two"><legend>Wall</legend>
             <NumberField label="Contact angle" unit="°" value={x.theta} onChange={theta => setX({ ...x, theta })} />
             <NumberField label="Receding angle" unit="°" value={x.theta_rec} onChange={theta_rec => setX({ ...x, theta_rec })} optional hint="blank = same" />
-            <NumberField label="Cox-Voinov ln(L/l)" unit="0 to 20" value={x.ln_ratio} onChange={ln_ratio => setX({ ...x, ln_ratio })} hint="0 = static angle" />
+            <NumberField label="Cox-Voinov ln(L/l)" unit="0 to 20" value={x.ln_ratio} onChange={ln_ratio => setX({ ...x, ln_ratio })} optional hint="blank = automatic, 0 = static" />
           </fieldset>
           <fieldset className="fields two"><legend>Numerics</legend>
             <SelectField label="Grid level" value={String(x.level)} onChange={v => setX({ ...x, level: +v })}>{[7, 8, 9].map(l => <option key={l}>{l}</option>)}</SelectField>
@@ -169,7 +171,7 @@ export function JobView({ job }: { job: Run }) {
           {gp.error && <ErrorBox error={gp.error} what="Model comparison" />}
         </>}
         <KV rows={[...(r ? [['Solver', r.solver], ['Re', sig(r.Re)], ['We', sig(r.We)], ['Time of βmax', `${fmt(r.t_max, 2)} D₀/V`]] as [string, string][] : []),
-          ['Contact angle', `${p.theta}°`], ['Receding angle', p.theta_rec ? `${p.theta_rec}°` : 'same'], ['Cox-Voinov ln(L/l)', String(p.ln_ratio)], ['Grid level', String(p.level)], ['End time', `${p.t_end} D₀/V`]]} />
+          ['Contact angle', `${p.theta}°`], ['Receding angle', p.theta_rec ? `${p.theta_rec}°` : 'same'], ['Cox-Voinov ln(L/l)', r?.ln_ratio != null ? (r.ln_ratio ? fmt(r.ln_ratio, 2) : '0, static angle') : p.ln_ratio == null ? 'automatic' : String(p.ln_ratio)], ['Grid level', String(p.level)], ['End time', `${p.t_end} D₀/V`]]} />
       </div>
     </Panel>
   );

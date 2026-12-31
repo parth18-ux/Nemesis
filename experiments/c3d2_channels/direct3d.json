@@ -1,0 +1,39 @@
+{
+ "surface": "D400",
+ "We": 50.8,
+ "Re": 3206,
+ "measured": 2.4139,
+ "axisym_level8_noslip": 2.41805,
+ "axisym_level9_noslip": 2.531513,
+ "runs": {
+  "6": {
+   "cell_um": 78.1,
+   "wall_hours": 0.26230555555555557,
+   "max_cells": 25691,
+   "beta_wetted": 1.7595,
+   "spread_any": 1.969,
+   "t_end": 1.475,
+   "threads": 2,
+   "stopped": "end time 1.5 reached, spread still growing slowly"
+  },
+  "7": {
+   "cell_um": 39.1,
+   "wall_hours": 1.4436388888888887,
+   "max_cells": 93969,
+   "beta_wetted": 1.3716,
+   "spread_any": 1.9138,
+   "t_end": 1.066,
+   "threads": 2,
+   "stopped": "stopped by hand at t 1.07 (time cap); pressure solver no longer converging (over 30 warnings), spread still growing slowly"
+  }
+ },
+ "level7_note": "At level 7 the wetted diameter stays far below the widest because a thin air film stays under parts of the drop, and the pressure solver stopped converging after $t\\approx0.8$; the run was stopped at $t = 1.07$ with the widest diameter still growing by about 1\\% per 0.05 time units.",
+ "slipcell_D100_level7": 0.17517,
+ "post_hoc_no_d50": {
+  "noslip": 0.0771,
+  "slip": 0.0679
+ },
+ "level9_core_hours": 2600,
+ "level9_desktop_days": 7,
+ "note": "Simulation, not measurement. Level 7 wall time is the sum of two segments (fresh start to t 0.25, then restart from the saved state). Level 6 was rerun from scratch on the final code so both levels report the same two diameters."
+}

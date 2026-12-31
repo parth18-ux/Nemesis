@@ -4,7 +4,8 @@
    wall_layer: cells with z < wall_layer under the drop footprint (radius < wetted radius + 0.2) are kept at the finest level.
    pitch, groove (in D0): crossed grooves of that width every pitch, centred on x = k pitch and y = k pitch; in the Cassie state
    the grooves are shear free and the plateaus no slip. pitch = 0 gives a plain no-slip wall.
-   Prints: level, wall seconds, steps, last dt, max cells, beta_max (2 x largest wetted radius), its time.
+   Prints: level, wall seconds, steps, last dt, max cells, wetted beta_max (cells touching the wall) and the widest liquid
+   diameter at any height (what a side-view camera measures, as in cfd/impact.c), each with its time.
    Note: the first C3D cost runs (PR 28) put the wall conditions on the y = 0 face by mistake; see C3D2_REPORT.md. */
 #include "grid/octree.h"
 #include "navier-stokes/centered.h"
@@ -15,7 +16,7 @@
 double Re = 3000, We = 50, theta0 = 165, layer = 0.05, TEND = 0.3, pitch = 0, groove = 0;
 int LEVEL = 6;
 long maxcells = 0; int nsteps = 0; double lastdt = 0;
-double betamax = 0, tbeta = 0, rfoot = 0.3;
+double betamax = 0, tbeta = 0, rfoot = 0.3, spreadmax = 0, tspread = 0;  // wetted diameter, and widest liquid at any height
 char ckpt[256] = "";
 vector h[];
 h.t[back] = contact_angle (theta0*pi/180.);
@@ -42,7 +43,7 @@ int main (int argc, char * argv[])
   f.height = h;
   TOLERANCE = 1e-4;
   run();
-  printf ("level %d seconds %.1f steps %d dt %g maxcells %ld betamax %.4f tmax %.4f\n", LEVEL, perf.t, nsteps, lastdt, maxcells, betamax, tbeta);
+  printf ("level %d seconds %.1f steps %d dt %g maxcells %ld betamax_wetted %.4f t %.4f spread_any %.4f t %.4f\n", LEVEL, perf.t, nsteps, lastdt, maxcells, betamax, tbeta, spreadmax, tspread);
 }
 
 event init (t = 0)
@@ -65,12 +66,16 @@ event adapt (i++) {
 }
 
 event track (i += 5) {
-  double r = 0;
-  foreach (reduction(max:r))
-    if (z < Delta && f[] > 1e-3 && sqrt(sq(x) + sq(y)) > r) r = sqrt(sq(x) + sq(y));
+  double r = 0, ra = 0;
+  foreach (reduction(max:r) reduction(max:ra)) if (f[] > 1e-3) {
+    double rr = sqrt(sq(x) + sq(y));
+    if (z < Delta && rr > r) r = rr;
+    if (rr > ra) ra = rr;
+  }
   if (2.*r > betamax) betamax = 2.*r, tbeta = t;
-  rfoot = max(rfoot, r + 0.2);
-  fprintf (stderr, "D %g %g\n", t, 2.*r);
+  if (2.*ra > spreadmax) spreadmax = 2.*ra, tspread = t;
+  rfoot = max(rfoot, max(r, ra) + 0.2);
+  fprintf (stderr, "D %g %g %g\n", t, 2.*r, 2.*ra);
 }
 
 event checkpoint (t += 0.05) { if (*ckpt) dump (file = ckpt); }
@@ -78,4 +83,4 @@ event checkpoint (t += 0.05) { if (*ckpt) dump (file = ckpt); }
 event logfile (i += 20) { fprintf (stderr, "LOG %d t %g dt %g wall %.1f cells %ld beta %g\n", i, t, dt, perf.t, maxcells, betamax); }
 
 event stop (t = TEND) {}
-event maxspread (t += 0.05) { if (t > 0.3 && t - tbeta > 0.2) return 1; }  // stop 0.2 D0/V0 after the wetted diameter last grew
+event maxspread (t += 0.05) { if (t > 0.3 && t - max(tbeta, tspread) > 0.2) return 1; }  // stop 0.2 D0/V0 after either diameter last grew

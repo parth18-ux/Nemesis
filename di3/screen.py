@@ -54,7 +54,45 @@ class Ens:  # five MLP seeds, averaged
     def fit(self, X, y): [m.fit(X, y) for m in self.ms]; return self
     def predict(self, X): return np.mean([m.predict(X) for m in self.ms], 0)
 
-def build(kind, p): return Ens(p) if kind == 'ens' else estimator(kind, p)
+class FTT:
+    """FT-Transformer (Gorishniy et al. 2021), re-implemented here: the October code is not in the repository. Per-feature linear
+    tokens + CLS, pre-norm transformer layers, head on CLS; standardised inputs and target; Adam, early stop on a 10 % split."""
+    def __init__(self, p, seed=23): self.p, self.seed = p, seed
+    def fit(self, X, y):
+        import torch; from torch import nn
+        torch.manual_seed(self.seed); torch.set_num_threads(1); p = self.p; d = p.get('d', 32)
+        self.mx, self.sx, self.my, self.sy = X.mean(0), X.std(0) + 1e-9, y.mean(), y.std()
+        Xt = torch.tensor((X - self.mx) / self.sx, dtype=torch.float32); yt = torch.tensor((y - self.my) / self.sy, dtype=torch.float32)
+        class Net(nn.Module):
+            def __init__(s, k):
+                super().__init__(); s.w = nn.Parameter(torch.randn(k, d) * .1); s.b = nn.Parameter(torch.zeros(k, d)); s.cls = nn.Parameter(torch.zeros(1, 1, d))
+                L = nn.TransformerEncoderLayer(d, p.get('heads', 4), 2 * d, p.get('dropout', .1), batch_first=True, norm_first=True)
+                s.enc = nn.TransformerEncoder(L, p.get('layers', 2)); s.head = nn.Sequential(nn.LayerNorm(d), nn.ReLU(), nn.Linear(d, 1))
+            def forward(s, x):
+                t = x[:, :, None] * s.w + s.b; t = torch.cat([s.cls.expand(len(x), -1, -1), t], 1); return s.head(s.enc(t)[:, 0]).squeeze(-1)
+        g = torch.Generator().manual_seed(self.seed); idx = torch.randperm(len(Xt), generator=g); nv = max(1, len(Xt) // 10)
+        va, tr = idx[:nv], idx[nv:]; net = Net(X.shape[1]); opt = torch.optim.AdamW(net.parameters(), p.get('lr', 1e-3), weight_decay=p.get('wd', 1e-5))
+        best, state, bad = 1e9, None, 0
+        for ep in range(p.get('epochs', 400)):
+            net.train()
+            for b in tr[torch.randperm(len(tr), generator=g)].split(128):
+                opt.zero_grad(); loss = ((net(Xt[b]) - yt[b]) ** 2).mean(); loss.backward(); opt.step()
+            net.eval()
+            with torch.no_grad(): v = float(((net(Xt[va]) - yt[va]) ** 2).mean())
+            if v < best - 1e-6: best, state, bad = v, {k: t.clone() for k, t in net.state_dict().items()}, 0
+            else:
+                bad += 1
+                if bad >= p.get('patience', 30): break
+        net.load_state_dict(state); self.net = net.eval(); return self
+    def predict(self, X):
+        import torch
+        with torch.no_grad(): out = self.net(torch.tensor((X - self.mx) / self.sx, dtype=torch.float32)).numpy()
+        return out * self.sy + self.my
+
+FIXED['ftt'] = dict(d=32, layers=2)  # Table 4: d = 32, 2 layers
+SPACE['ftt'] = dict(d=[16, 32, 64], layers=[1, 2, 3], lr=[3e-4, 1e-3, 3e-3], dropout=[0., .1, .2], wd=[1e-5, 1e-3])
+
+def build(kind, p): return Ens(p) if kind == 'ens' else FTT(p) if kind == 'ftt' else estimator(kind, p)
 
 def inner(kind, p, X, y, g):
     """Out-of-fold ln predictions over GroupKFold(4) by surface."""
@@ -80,11 +118,14 @@ class Learner:
 
 if __name__ == '__main__':
     from .engine import run, compare, EXP
+    import os
+    N = int(os.environ.get('DI3_SCREEN_N', 20))  # Q5: larger search, saved under q5_<kind>_tuned<N>
     kinds = sys.argv[1:] or list(FIXED)
     for k in kinds:
         for tuned in ([False, True] if k in SPACE else [False]):
-            n = f"q1_{k}_{'tuned' if tuned else 'fixed'}"
+            if N != 20 and not tuned: continue
+            n = f"q1_{k}_{'tuned' if tuned else 'fixed'}" if N == 20 else f"q5_{k}_tuned{N}"
             if (EXP / n / 'summary.json').exists(): continue
-            run(n, ('di3.screen', 'Learner', {'kind': k, 'tuned': tuned}), 4, f'Q1 screen: {k}, ' + ('nested random search' if tuned else 'Table 4 settings'))
+            run(n, ('di3.screen', 'Learner', {'kind': k, 'tuned': tuned, 'n_iter': N}), 4, f'Q1 screen: {k}, ' + (f'nested random search, {N} configurations' if tuned else 'Table 4 settings'))
             s = json.loads((EXP / n / 'summary.json').read_text()); s['vs_baseline'] = compare(n)
             (EXP / n / 'summary.json').write_text(json.dumps(s, indent=2, default=float)); print(n, s['vs_baseline'], flush=True)

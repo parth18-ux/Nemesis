@@ -1,6 +1,7 @@
 /* Axisymmetric droplet impact on a flat wall with a static contact angle (DI3 Pillar 4, low fidelity CFD).
    Units: D0 = 1, V0 = 1, rho_liquid = 1. Wall at x = 0, axis at y = 0.
-   Usage: ./impact Re We theta_deg level gD_over_V2 rho_gas mu_gas [TEND] [theta_rec_deg] [lnLl] [tau]
+   Usage: ./impact Re We theta_deg level gD_over_V2 rho_gas mu_gas [TEND] [theta_rec_deg] [lnLl] [tau] [slip]
+   Slip (C3D2): Navier slip length of the wall in D0 (effective slip of a Cassie texture); 0 = no slip, as before.
    Dynamic angle (DI3 Week 3): with lnLl > 0 the wall angle follows Cox-Voinov, theta_d^3 = theta^3 +- 9 Ca_cl lnLl,
    using theta_deg when the contact line advances and theta_rec_deg when it recedes (hysteresis). lnLl = 0 keeps the
    static angle theta_deg, identical to the Results 4 runs.
@@ -20,12 +21,12 @@
 
 double Re = 1000, We = 50, theta0 = 160, gst = 0, rg = 1.2e-3, mg = 1e-5;
 double thetar = -1, lnLl = 0, thetaw = 160;  // receding angle, Cox-Voinov log ratio, current wall angle (deg)
-double rcl = 0, tcl = 0, ucl = 0, tau = 0;   // contact line radius, time of last update, smoothed speed, averaging time
+double rcl = 0, tcl = 0, ucl = 0, tau = 0, slip = 0;   // contact line radius, time of last update, smoothed speed, averaging time
 int LEVEL = 9;
 double TEND = 4.;
 vector h[];
 h.t[left] = contact_angle (thetaw*pi/180.);
-u.t[left] = dirichlet (0);
+u.t[left] = dirichlet (slip > 0. ? u.t[]*slip/(slip + Delta/2.) : 0.);  // Navier slip (C3D2); slip = 0 keeps no slip
 u.n[left] = dirichlet (0);
 
 double betamax = 0, tmax = 0, bodymax = 0, tbody = 0;
@@ -39,6 +40,7 @@ int main (int argc, char * argv[])
     if (argc > 9) thetar = atof(argv[9]);
     if (argc > 10) lnLl = atof(argv[10]);
     if (argc > 11) tau = atof(argv[11]);
+    if (argc > 12) slip = atof(argv[12]);
   }
   if (thetar < 0) thetar = theta0;
   thetaw = theta0;

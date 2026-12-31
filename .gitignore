@@ -31,3 +31,4 @@ paper_build/
 poster_build/
 build/
 dist/
+catboost_info/

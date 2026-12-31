@@ -1,0 +1,19 @@
+{
+ "level": 8,
+ "n": 60,
+ "mae_noslip": 0.07670239295333332,
+ "mae_slip": 0.08830946489333333,
+ "mape_noslip": 0.031959103955934896,
+ "mape_slip": 0.03698762601302856,
+ "bias_noslip": -0.026169891479999995,
+ "bias_slip": 0.028493725186666687,
+ "delta_ci95": [
+  -0.015408151453833273,
+  0.05644948913050007
+ ],
+ "limits": {
+  "mae_lower_with_slip": false,
+  "ci_below_zero": false
+ },
+ "passed": false
+}

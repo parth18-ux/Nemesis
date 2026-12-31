@@ -1,0 +1,26 @@
+{
+ "phi_image_interpolated": 0.07838832454265915,
+ "phi_geometric": 0.3203560000000001,
+ "depth_um": 23.9,
+ "n_scored": 6,
+ "rmse": 0.05856723594620687,
+ "bias_pred_minus_obs": 0.05435311038713231,
+ "inside_90": 6,
+ "rmse_laan_published": 0.2825014007766909,
+ "rmse_jereb": 0.15769362650073182,
+ "shift_pm_0015": {
+  "plus": 0.044994753191507836,
+  "minus": 0.07270291904726124
+ },
+ "sensitivity_phi": {
+  "geometric_0.320": 0.05373920738796338,
+  "D100_image": 0.05892182186351439,
+  "D200_image": 0.05406538474305755
+ },
+ "limits": {
+  "rmse_le_0.080": true,
+  "inside_ge_5_of_6": true,
+  "not_worse_than_laan": true
+ },
+ "passed": true
+}

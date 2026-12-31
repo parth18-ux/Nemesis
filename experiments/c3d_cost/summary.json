@@ -1,0 +1,38 @@
+{
+ "runs": {
+  "6": {
+   "seconds": 108.2,
+   "steps": 79,
+   "maxcells": 35617,
+   "peak_mb": 70.76953125,
+   "betamax_t03": 1.1499
+  },
+  "7": {
+   "seconds": 1603.6,
+   "steps": 166,
+   "maxcells": 171592,
+   "peak_mb": 279.33203125,
+   "betamax_t03": 1.2424
+  }
+ },
+ "growth_per_level": {
+  "seconds": 14.820702402957485,
+  "steps": 2.1012658227848102,
+  "maxcells": 4.817699413201561,
+  "peak_mb": 3.9470662913285866
+ },
+ "projected": {
+  "level8_hours_to_t2": 44.0119969877456,
+  "level9_hours_to_t03": 97.84330642728581,
+  "level9_hours_to_t2": 652.2887095152388,
+  "level9_peak_gb": 4.24981107339079,
+  "speedup_needed_for_12h": 54.35739245960323,
+  "core_hours_per_impact_level9": 2609.154838060955
+ },
+ "limits": {
+  "level9_le_12h": false,
+  "level9_mem_le_12gb": true
+ },
+ "note": "Flat wall, quarter domain, 4 OpenMP threads; level 8 not run (prereg: stop when the next level is already unaffordable). Pillars would add cost, so these are lower bounds.",
+ "affordable": false
+}
